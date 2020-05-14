@@ -375,9 +375,15 @@ class API {
             $data = Query::get( $query );
             if( is_wp_error( $data ) ) {
                 $error_message = $data->get_error_message();
-                Helper::send_error(__( "Something Went Wrong: " . $error_message, 'templately' ));
+                // $error_code = $data->get_error_code();
+                Helper::send_error( __( 'Something went wrong: ' . $error_message, 'templately' ) );
             }
             if( $origin === 'remote' ) {
+                if( isset( $data['data'], $data['data']['itemContent'], $data['data']['itemContent']['status'] ) ) {
+                    if( $data['data']['itemContent']['status'] == 'error' ) {
+                        Helper::send_error( $data['data']['itemContent']['message'] );
+                    }
+                }
                 if( isset( $data['data'], $data['data']['itemContent'], $data['data']['itemContent']['data'] ) ) {
                     $data = json_decode( $data['data']['itemContent']['data'], true );
                     return $data;
@@ -1320,6 +1326,10 @@ class API {
         }
         if( isset( $response['data'], $response['data']['workspaceDetails'] ) ) {
             return $response['data']['workspaceDetails'];
+        } else {
+            if( isset( $response['data'] ) && ! isset( $response['data']['workspaceDetails'] ) ) {
+                return null;
+            }
         }
         Helper::send_error( __( "Something went wrong regarding loading your workspace. Try again or contact with Templately Support.", 'templately' ) );
     }

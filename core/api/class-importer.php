@@ -19,7 +19,7 @@ class Importer extends Source_Local {
 	 * @return array Remote Template data.
 	 */
 	public function get_data( array $args, $context = 'display' ) {
-        $data = API::get_template_content( $args, true );
+		$data = API::get_template_content( $args, true );
 		if ( is_wp_error( $data ) ) {
 			return $data;
 		}

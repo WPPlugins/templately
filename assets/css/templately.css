@@ -858,7 +858,8 @@ div.templately-manage-accounts h1 {
     -ms-flex: 1 1;
     flex: 1 1;
     margin-left: 10px;
-    padding: 20px; }
+    padding: 20px;
+    overflow-y: auto; }
     .templately-workspace > div.templately-workspace-content .templately-workspace-header {
       margin-bottom: 20px; }
       .templately-workspace > div.templately-workspace-content .templately-workspace-header h1 {
@@ -927,10 +928,16 @@ div.templately-manage-accounts h1 {
       color: #fff;
       border-radius: 50%;
       cursor: pointer; }
+      .templately-workspace .templately-workspace-file-add > .twfa-action.twfa-add > button:focus {
+        outline: none;
+        -webkit-box-shadow: none;
+        box-shadow: none; }
 
 #templatelyAdmin .templately-workspace > div.templately-workspace-content {
   margin-left: 30px;
   padding: 0 20px 20px; }
+  #templatelyAdmin .templately-workspace > div.templately-workspace-content > .templately-pagination {
+    padding-top: 0px; }
 
 .templately-workspace-sidebar {
   width: 270px;
@@ -2284,15 +2291,43 @@ button.templately-cloud-trash {
   .templately-delete-modal .templately-delete-cancel:hover {
     background-color: #e74c3c; }
 
-.templately-switcher__control {
-  min-width: 150px;
+.templately-switcher__control:not(.templately-switcher__menu), .templately-switcher__menu:not(.templately-switcher__menu) {
+  min-width: 180px;
   margin-right: 20px; }
+
+.templately-switcher__control .templately-switcher__single-value,
+.templately-switcher__control .templately-switcher__option, .templately-switcher__menu .templately-switcher__single-value,
+.templately-switcher__menu .templately-switcher__option {
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-align: center;
+  align-items: center; }
+  .templately-switcher__control .templately-switcher__single-value span.tswitcher-icon,
+  .templately-switcher__control .templately-switcher__option span.tswitcher-icon, .templately-switcher__menu .templately-switcher__single-value span.tswitcher-icon,
+  .templately-switcher__menu .templately-switcher__option span.tswitcher-icon {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain; }
+    .templately-switcher__control .templately-switcher__single-value span.tswitcher-icon.tswitch-elementor,
+    .templately-switcher__control .templately-switcher__option span.tswitcher-icon.tswitch-elementor, .templately-switcher__menu .templately-switcher__single-value span.tswitcher-icon.tswitch-elementor,
+    .templately-switcher__menu .templately-switcher__option span.tswitcher-icon.tswitch-elementor {
+      background-image: url(data:image/png;base64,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); }
+    .templately-switcher__control .templately-switcher__single-value span.tswitcher-icon.tswitch-gutenberg,
+    .templately-switcher__control .templately-switcher__option span.tswitcher-icon.tswitch-gutenberg, .templately-switcher__menu .templately-switcher__single-value span.tswitcher-icon.tswitch-gutenberg,
+    .templately-switcher__menu .templately-switcher__option span.tswitcher-icon.tswitch-gutenberg {
+      background-image: url(data:image/png;base64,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); }
 
 .templately-table {
   width: 100%;
   -ms-flex-preferred-size: 100%;
   flex-basis: 100%;
-  text-align: left; }
+  text-align: left;
+  overflow-y: auto; }
   .templately-table * {
     -webkit-box-sizing: border-box;
     box-sizing: border-box; }
@@ -2373,9 +2408,12 @@ button.templately-cloud-trash {
     margin: 0;
     padding: 0;
     overflow-y: auto;
-    height: calc( 100% - 40px); }
-    .templately-table > .templately-table-body > div:last-child .templately-table-col > .templately-sw-cxt-menu,
-    .templately-table > .templately-table-body > div:nth-last-child(2) .templately-table-col > .templately-sw-cxt-menu {
+    height: calc( 100% - 60px); }
+    .templately-table > .templately-table-body > div:nth-child(6) .templately-table-col > .templately-sw-cxt-menu,
+    .templately-table > .templately-table-body > div:nth-child(7) .templately-table-col > .templately-sw-cxt-menu,
+    .templately-table > .templately-table-body > div:nth-child(8) .templately-table-col > .templately-sw-cxt-menu,
+    .templately-table > .templately-table-body > div:nth-child(9) .templately-table-col > .templately-sw-cxt-menu,
+    .templately-table > .templately-table-body > div:nth-child(10) .templately-table-col > .templately-sw-cxt-menu {
       bottom: 100%;
       top: auto; }
   .templately-table .templately-table-row.templately-table-head {

@@ -861,11 +861,54 @@ div.templately-manage-accounts h1 {
     padding: 20px;
     overflow-y: auto; }
     .templately-workspace > div.templately-workspace-content .templately-workspace-header {
+      display: -ms-flexbox;
+      display: flex;
+      -ms-flex-align: center;
+      align-items: center;
+      text-align: left;
       margin-bottom: 20px; }
       .templately-workspace > div.templately-workspace-content .templately-workspace-header h1 {
+        -ms-flex: 1 1;
+        flex: 1 1;
         font-weight: 500;
         font-size: 24px;
         color: #031d3c; }
+      .templately-workspace > div.templately-workspace-content .templately-workspace-header .templately-cloud-searchbox {
+        width: 20%;
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-align: center;
+        align-items: center;
+        background-color: #fff;
+        border-radius: 42px;
+        overflow: hidden; }
+        .templately-workspace > div.templately-workspace-content .templately-workspace-header .templately-cloud-searchbox .templately-cloud-search-clear {
+          cursor: pointer;
+          width: 41px;
+          height: 41px;
+          border-radius: 50%;
+          line-height: 41px;
+          text-align: center;
+          border: 1px solid #fff;
+          background-color: #ff7f7f; }
+          .templately-workspace > div.templately-workspace-content .templately-workspace-header .templately-cloud-searchbox .templately-cloud-search-clear svg {
+            fill: #FFF; }
+          .templately-workspace > div.templately-workspace-content .templately-workspace-header .templately-cloud-searchbox .templately-cloud-search-clear.tsearch {
+            background-color: #f2f2f2; }
+            .templately-workspace > div.templately-workspace-content .templately-workspace-header .templately-cloud-searchbox .templately-cloud-search-clear.tsearch svg {
+              fill: #000; }
+        .templately-workspace > div.templately-workspace-content .templately-workspace-header .templately-cloud-searchbox .templately-cloud-search {
+          -ms-flex: 1 1;
+          flex: 1 1; }
+        .templately-workspace > div.templately-workspace-content .templately-workspace-header .templately-cloud-searchbox input {
+          width: 100%;
+          padding: 6px 15px;
+          border: 0px; }
+        .templately-workspace > div.templately-workspace-content .templately-workspace-header .templately-cloud-searchbox input:focus, .templately-workspace > div.templately-workspace-content .templately-workspace-header .templately-cloud-searchbox .templately-cloud-search-clear:focus {
+          outline: none;
+          -webkit-box-shadow: none;
+          box-shadow: none;
+          border: 0px; }
   .templately-workspace .templately-workspace-file-add {
     display: -ms-flexbox;
     display: flex;

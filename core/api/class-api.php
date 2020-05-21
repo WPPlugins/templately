@@ -954,15 +954,17 @@ class API {
         $api_key = DB::get_option( '_templately_api_key', false );
         if( ! empty( $api_key ) ) {
             $file_type = isset( $_POST[ 'fileType' ] ) ? trim( $_POST['fileType'] ) : 'elementor';
+            $search = isset( $_POST[ 'search' ] ) ? trim( $_POST['search'] ) : '';
             $per_page = isset( $_POST[ 'per_page' ] ) ? intval( $_POST['per_page'] ) : 12;
             $pagenum = isset( $_POST[ 'page' ] ) ? intval( $_POST['page'] ) : 1;
 
             $query = \sprintf(
-                '{ myCloud( api_key: "%s", cloud_files_page: %s, cloud_files_per_page: %s, file_type: "%s" ) { limit, usages, name, files {  data{ id, name, thumbnail, file_type, created_at }, current_page, total_page } } }',
+                '{ myCloud( api_key: "%s", cloud_files_page: %s, cloud_files_per_page: %s, file_type: "%s"%s ) { limit, usages, name, files {  data{ id, name, thumbnail, file_type, created_at }, current_page, total_page } } }',
                 $api_key,
                 $pagenum,
                 $per_page,
-                $file_type
+                $file_type,
+                ! empty( $search ) ? ', files_search: "'. $search .'"' : ''
             );
             $data = Query::get( $query );
             if( is_wp_error( $data ) ) {
@@ -1113,7 +1115,7 @@ class API {
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( 'Something went wrong loading workspace. Try again reloading.', 'templately' ) );
+            Helper::send_error( __( 'Something went wrong loading WorkSpace. Try again reloading.', 'templately' ) );
         }
 
         if( isset( $response['data'], $response['data']['workspaces'] ) && ! $shared ) {
@@ -1125,7 +1127,7 @@ class API {
         }
 
 
-        Helper::send_error( __( 'Something went wrong loading workspace. Try again or contact with Templately Support.', 'templately' ) );
+        Helper::send_error( __( 'Something went wrong loading WorkSpace. Try again or contact with Templately Support.', 'templately' ) );
     }
 
     protected function create_workspace(){
@@ -1147,13 +1149,13 @@ class API {
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( 'Something went wrong regarding create workspace. Try again.', 'templately' ) );
+            Helper::send_error( __( 'Something went wrong regarding create WorkSpace. Try again.', 'templately' ) );
         }
 
         if( isset( $response['data'], $response['data']['createWorkspace'] ) ) {
             return $response['data']['createWorkspace'];
         }
-        Helper::send_error( __( 'Something went wrong regarding create workspace. Try again or contact with Templately Support.', 'templately' ) );
+        Helper::send_error( __( 'Something went wrong regarding create WorkSpace. Try again or contact with Templately Support.', 'templately' ) );
     }
 
     protected function edit_workspace(){
@@ -1180,7 +1182,7 @@ class API {
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( 'Something went wrong regarding edit workspace. Try again.', 'templately' ) );
+            Helper::send_error( __( 'Something went wrong regarding edit WorkSpace. Try again.', 'templately' ) );
         }
 
         if( isset( $response['data'], $response['data']['editWorkspace'], $response['data']['editWorkspace']['data'] ) ) {
@@ -1188,7 +1190,7 @@ class API {
         }
 
 
-        Helper::send_error( __( 'Something went wrong regarding edit workspace. Try again or contact with Templately Support.', 'templately' ) );
+        Helper::send_error( __( 'Something went wrong regarding edit WorkSpace. Try again or contact with Templately Support.', 'templately' ) );
     }
 
     protected function create_or_edit_workspace( $edit = false ){
@@ -1227,7 +1229,7 @@ class API {
         }
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( "Something went wrong regarding $action workspace. Try again.", 'templately' ) );
+            Helper::send_error( __( "Something went wrong regarding $action WorkSpace. Try again.", 'templately' ) );
         }
         
         if( $edit === false && isset( $response['data'], $response['data']['createWorkspace'] ) ) {
@@ -1236,7 +1238,7 @@ class API {
         if( $edit && isset( $response['data'], $response['data']['editWorkspace'] ) ) {
             return $response['data']['editWorkspace'];
         }
-        Helper::send_error( __( "Something went wrong regarding $action workspace. Try again or contact with Templately Support.", 'templately' ) );
+        Helper::send_error( __( "Something went wrong regarding $action WorkSpace. Try again or contact with Templately Support.", 'templately' ) );
     }
 
     protected function delete_workspace(){
@@ -1258,12 +1260,12 @@ class API {
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( 'Something went wrong regarding delete workspace. Try again.', 'templately' ) );
+            Helper::send_error( __( 'Something went wrong regarding delete WorkSpace. Try again.', 'templately' ) );
         }
         if( isset( $response['data'], $response['data']['deleteWorkspace'], $response['data']['deleteWorkspace']['status'] ) ) {
             return $response['data']['deleteWorkspace']['status'];
         }
-        Helper::send_error( __( 'Something went wrong regarding delete workspace. Try again or contact with Templately Support.', 'templately' ) );
+        Helper::send_error( __( 'Something went wrong regarding delete WorkSpace. Try again or contact with Templately Support.', 'templately' ) );
     }
     protected function copy_or_move(){
         $api_key = DB::get_option('_templately_api_key', false);
@@ -1277,7 +1279,7 @@ class API {
         }
         $workspace_id = isset( $_POST['workspace_id'] ) ? intval( $_POST['workspace_id'] ) : false;
         if( $workspace_id === false ) {
-            Helper::send_error( __( 'No Workspace is selected, where the item will ' . $action . ' to.', 'templately' ) );
+            Helper::send_error( __( 'No WorkSpace is selected, where the item will ' . $action . ' to.', 'templately' ) );
         }
         $query = sprintf( 
             'mutation { copyOrMoveToWorkspace ( api_key: "%s", my_cloud_file_id: %s, workspace_id: %s, action: "%s" ){ status, message } }', 
@@ -1288,13 +1290,13 @@ class API {
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( "Something went wrong regarding $action to workspace. Try again.", 'templately' ) );
+            Helper::send_error( __( "Something went wrong regarding $action to WorkSpace. Try again.", 'templately' ) );
         }
 
         if( isset( $response['data'], $response['data']['copyOrMoveToWorkspace'], $response['data']['copyOrMoveToWorkspace']['status'] ) ) {
             return $response['data']['copyOrMoveToWorkspace']['status'];
         }
-        Helper::send_error( __( "Something went wrong regarding $action to workspace. Try again or contact with Templately Support.", 'templately' ) );
+        Helper::send_error( __( "Something went wrong regarding $action to WorkSpace. Try again or contact with Templately Support.", 'templately' ) );
     }
     protected function workspace_details() {
         $api_key = DB::get_option('_templately_api_key', false);
@@ -1322,7 +1324,7 @@ class API {
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( "Something went wrong regarding loading your workspace. Try again.", 'templately' ) );
+            Helper::send_error( __( "Something went wrong regarding loading your WorkSpace. Try again.", 'templately' ) );
         }
         if( isset( $response['data'], $response['data']['workspaceDetails'] ) ) {
             return $response['data']['workspaceDetails'];
@@ -1331,7 +1333,7 @@ class API {
                 return null;
             }
         }
-        Helper::send_error( __( "Something went wrong regarding loading your workspace. Try again or contact with Templately Support.", 'templately' ) );
+        Helper::send_error( __( "Something went wrong regarding loading your WorkSpace. Try again or contact with Templately Support.", 'templately' ) );
     }
     protected function cloud_usage_limit() {
         $api_key = DB::get_option('_templately_api_key', false);

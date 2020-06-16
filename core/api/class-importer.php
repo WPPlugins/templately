@@ -5,7 +5,7 @@ namespace Templately;
 use Elementor\TemplateLibrary\Source_Local;
 use Elementor\TemplateLibrary\Classes\Images;
 use Elementor\Core\Settings\Page\Model;
-use Elementor\Plugin;
+use Elementor\Plugin as ElementorPlugin;
 
 class Importer extends Source_Local {
 	/**
@@ -23,13 +23,13 @@ class Importer extends Source_Local {
 		if ( is_wp_error( $data ) ) {
 			return $data;
 		}
-		Plugin::$instance->editor->set_edit_mode( true );
+		ElementorPlugin::$instance->editor->set_edit_mode( true );
 
 		$data['content'] = $this->replace_elements_ids( $data['content'] );
 		$data['content'] = $this->process_export_import_content( $data['content'], 'on_import' );
 
 		$post_id  = $args['editor_post_id'];
-		$document = Plugin::$instance->documents->get( $post_id );
+		$document = ElementorPlugin::$instance->documents->get( $post_id );
 		if ( $document ) {
 			$data['content'] = $document->get_elements_raw_data( $data['content'], true );
 		}        
@@ -100,7 +100,7 @@ class Importer extends Source_Local {
 
 		$template_data = wp_parse_args( $template_data, $defaults );
 
-		$document = Plugin::$instance->documents->create(
+		$document = ElementorPlugin::$instance->documents->create(
 			$template_data['type'],
 			[
 				'post_title' => $template_data['post_title'],

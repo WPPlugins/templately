@@ -68,13 +68,12 @@ class Autoloader {
         if (0 !== strpos($class, __NAMESPACE__ . '\\')) {
             return;
         }
-        // $relative_class_name = substr( $class, strripos( $class, '\\' ) + 1, strlen( $class ) ); // OLD WAY
-        $relative_class_name = preg_match('/.*\\\\([\\w]+)/', $class, $matches);
-        if (count($matches) > 1) {
+        $relative_class_name = preg_match( '/.*\\\\([\\w]+)/', $class, $matches );
+        if( count( $matches ) > 1 ){
             $relative_class_name = $matches[1];
         }
-        if (!class_exists($relative_class_name)) {
-            self::load_class($relative_class_name);
+        if( ! class_exists( $class ) ){
+            self::load_class( $relative_class_name );
         }
     }
 

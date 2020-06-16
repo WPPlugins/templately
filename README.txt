@@ -4,7 +4,7 @@ Donate link: https://templately.com
 Tags: templates, elementor, template-cloud, template, clouds, elementor templates, gutenberg, gutenberg templates, wordpress cloud, cloud backup
 Requires at least: 4.0
 Tested up to: 5.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,14 @@ Yes, it will work with any standard WordPress theme.
 5. MyCloud saved items
 
 == Changelog ==
+
+= 1.1.0 - 16-06-2020 =
+
+- Added: Auto install option for dependency plugins
+- Enhancement : Login/Sign Up Process
+- Fixed : Cloud Search Pagination issue
+- Lots of minor bugfix and improvements
+
 
 = 1.0.2 - 21-05-2020 =
 

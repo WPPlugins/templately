@@ -1,8 +1,8 @@
-<?php 
+<?php
 
 namespace Templately;
 
-use Elementor\Plugin;
+use Elementor\Plugin as ElementorPlugin;
 use Elementor\TemplateLibrary\Source_Local;
 
 class API {
@@ -38,7 +38,7 @@ class API {
         Loader::add_action( 'wp_ajax_get_templately', $this, 'get_templately' );
     }
     /**
-     * Get API Key 
+     * Get API Key
      * @return void
      */
     public function get_api(){
@@ -50,6 +50,8 @@ class API {
      * @return void
      */
     public function get_templately(){
+        RequirementInstaller::raise_limits();
+
         if( empty( $_POST ) || ! check_admin_referer( 'templately_nonce', 'nonce' ) ) {
             Helper::send_error( __( 'Something went wrong. Nonce Issue.' , 'templately') );
         }
@@ -61,99 +63,102 @@ class API {
         $this->trigger_time = DB::get_option('_templately_trigger', false);
 
         switch( $content_type ) {
-            case 'platform_exists' : 
+            case 'install_requirements' :
+                $data = $this->install_requirements();
+                break;
+            case 'platform_exists' :
                 $data = $this->platform_exists();
                 break;
-            case 'verification_done' : 
+            case 'verification_done' :
                 $data = $this->verification_done();
                 break;
-            case 'blocks' : 
+            case 'blocks' :
                 $data = $this->get_items();
                 break;
-            case 'pages' : 
+            case 'pages' :
                 $data = $this->get_items( 'pages' );
                 break;
-            case 'packs' : 
+            case 'packs' :
                 $data = $this->get_items( 'packs' );
                 break;
-            case 'search' : 
+            case 'search' :
                 $data = $this->getItemsOrPacks();
                 break;
-            case 'check_dependency' : 
+            case 'check_dependency' :
                 $data = $this->check_dependency();
                 break;
-            case 'template_content' : 
+            case 'template_content' :
                 $origin = isset( $_POST['source'] ) ? sanitize_text_field( $_POST['source'] ) : 'remote';
                 $data = $this->insert_template( $origin );
                 break;
-            case 'save_template' : 
+            case 'save_template' :
                 $args = $this->ready_args( $_POST );
                 $data = $this->save_template( $args );
                 break;
-            case 'push_to_cloud' : 
+            case 'push_to_cloud' :
                 $id = isset( $_POST['id'] ) ? intval( $_POST['id'] ) : null;
                 $file_type = isset( $_POST['file_type'] ) ? sanitize_text_field( $_POST['file_type'] ) : 'elementor';
                 $data = $this->push_to_cloud( $id, $file_type );
                 break;
-            case 'remove_from_cloud' : 
+            case 'remove_from_cloud' :
                 $id = isset( $_POST['id'] ) ? intval( $_POST['id'] ) : null;
                 $data = $this->remove_from_cloud( $id );
                 break;
-            case 'delete_template' : 
+            case 'delete_template' :
                 $data = $this->delete_template();
                 break;
-            case 'clouds_sync' : 
+            case 'clouds_sync' :
                 $data = $this->clouds_sync();
                 break;
-            case 'template_export' : 
+            case 'template_export' :
                 $data = $this->template_export();
                 break;
-            case 'get_item' : 
+            case 'get_item' :
                 $data = $this->get_item();
                 break;
-            case 'set_favourite' : 
+            case 'set_favourite' :
                 $data = $this->set_favourite();
                 break;
-            case 'set_unfavourite' : 
+            case 'set_unfavourite' :
                 $data = $this->set_favourite( true );
                 break;
-            case 'import_to_library' : 
+            case 'import_to_library' :
                 $data = $this->import_to_library();
                 break;
-            case 'create_page' : 
+            case 'create_page' :
                 $data = $this->create_page();
                 break;
-            case 'get_workspace' : 
+            case 'get_workspace' :
                 $data = $this->get_workspace();
                 break;
-            case 'edit_workspace' : 
+            case 'edit_workspace' :
                 $data = $this->create_or_edit_workspace( true );
                 break;
-            case 'add_files_to_workspace' : 
+            case 'add_files_to_workspace' :
                 $data = $this->add_files_to_workspace( true );
                 break;
-            case 'delete_workspace' : 
+            case 'delete_workspace' :
                 $data = $this->delete_workspace();
                 break;
-            case 'create_workspace' : 
+            case 'create_workspace' :
                 $data = $this->create_or_edit_workspace();
                 break;
-            case 'workspace_details' : 
+            case 'workspace_details' :
                 $data = $this->workspace_details();
                 break;
-            case 'copy_or_move' : 
+            case 'copy_or_move' :
                 $data = $this->copy_or_move();
                 break;
-            case 'cloud_usage_limit' : 
+            case 'cloud_usage_limit' :
                 $data = $this->cloud_usage_limit();
                 break;
-            case 'create_user' : 
+            case 'create_user' :
                 $data = $this->create_user();
                 break;
-            case 'login_user' : 
+            case 'login_user' :
                 $data = $this->login_user();
                 break;
-            case 'logout' : 
+            case 'logout' :
                 $data = $this->logout();
                 break;
         }
@@ -161,7 +166,7 @@ class API {
         Helper::send_success($data);
     }
     /**
-     * Collect IP from request. 
+     * Collect IP from request.
      */
     private static function get_ip() {
         $ip = '127.0.0.1'; // Local IP
@@ -212,7 +217,7 @@ class API {
             DB::update_option( '_templately_cloud_last_activity', $args[ 'workspaceActivity' ] );
         }
 
-        $saved_template = Plugin::$instance->templates_manager->save_template( $args );
+        $saved_template = ElementorPlugin::$instance->templates_manager->save_template( $args );
         $connected = DB::get_option( '_templately_connected', false );
         if( $connected ) {
             if( is_array( $saved_template ) && isset( $saved_template['template_id'] ) ) {
@@ -236,8 +241,7 @@ class API {
         $query = '{ groupedCategories { item_categories { id, name, parent }, page_categories{ id, name, parent }, pack_categories{ id, name, parent } } }';
         $data = Query::get( $query );
         if( is_wp_error( $data ) ) {
-            $error_message = $data->get_error_message();
-            Helper::send_error(__( "Something Went Wrong: " . $error_message, 'templately' ));
+            Helper::send_error( $data->get_error_code() . ': ' . $data->get_error_message() );
         }
         $parentChildListedCategories = $newCategories = $new_category_list = [];
         if( ! empty( $data['data']['groupedCategories'] ) ) {
@@ -265,9 +269,9 @@ class API {
                 $new_category_list[ $k ] = [];
                 foreach( $v as $kk => $vv ) {
                     if( $kk === 'id' || $kk === 'parent' ) {
-                        $new_category_list[ $k ][] = intval( $vv ); 
+                        $new_category_list[ $k ][] = intval( $vv );
                     } else {
-                        $new_category_list[ $k ][] =  $vv; 
+                        $new_category_list[ $k ][] =  $vv;
                     }
                 }
             }
@@ -297,14 +301,18 @@ class API {
             $pagenum,
             $per_page,
             esc_attr( $platform ),
-            ( $type === 'packs' ) ? '' : 'dependencies{ id, name, slug, icon },'
+            ( $type === 'packs' ) ? '' : 'dependencies{ id, name, slug, icon, is_pro, link, plugin_file, plugin_original_slug },'
         );
 
         $data = Query::get( $query );
         if( is_wp_error( $data ) ) {
-            $error_message = $data->get_error_message();
-            Helper::send_error(__( "Something Went Wrong: " . $error_message, 'templately' ));
+            Helper::send_error( $data->get_error_code() . ': ' . $data->get_error_message() );
         }
+
+        if( isset( $data['errors'], $data['errors'][0], $data['errors'][0]['message'] ) ) {
+            Helper::send_error( $data['errors'][0]['message'] );
+        }
+
         if( isset( $data['data'], $data['data'][ $type ] ) ) {
             return $data['data'][ $type ];
         }
@@ -329,8 +337,7 @@ class API {
 
         $data = Query::get( $query );
         if( is_wp_error( $data ) ) {
-            $error_message = $data->get_error_message();
-            Helper::send_error(__( "Something Went Wrong: " . $error_message, 'templately' ));
+            Helper::send_error( $data->get_error_code() . ': ' . $data->get_error_message() );
         }
         if( isset( $data['data'], $data['data'][ 'getItemsAndPacks' ] ) ) {
             return $data['data'][ 'getItemsAndPacks' ]['data'];
@@ -374,18 +381,31 @@ class API {
             }
             $data = Query::get( $query );
             if( is_wp_error( $data ) ) {
-                $error_message = $data->get_error_message();
-                // $error_code = $data->get_error_code();
-                Helper::send_error( __( 'Something went wrong: ' . $error_message, 'templately' ) );
+                Helper::send_error( $data->get_error_code() . ': ' . $data->get_error_message() );
             }
             if( $origin === 'remote' ) {
                 if( isset( $data['data'], $data['data']['itemContent'], $data['data']['itemContent']['status'] ) ) {
                     if( $data['data']['itemContent']['status'] == 'error' ) {
                         Helper::send_error( $data['data']['itemContent']['message'] );
                     }
+                    if( $data['data']['itemContent']['status'] == 'required-pro-acc' ) {
+                        Helper::send_error( array(
+                            'errorCode' => 'required_pro',
+                            'message' => $data['data']['itemContent']['message'],
+                        ) );
+                    }
                 }
+
                 if( isset( $data['data'], $data['data']['itemContent'], $data['data']['itemContent']['data'] ) ) {
                     $data = json_decode( $data['data']['itemContent']['data'], true );
+                    if( isset( $args[ 'is_editor' ] ) && $args[ 'is_editor' ] == true ) {
+                        return $data;
+                    } else {
+                        // Helper::send_error( array(
+                        //     'errorCode' => 'required_elementor_pro',
+                        //     'message' => __( "Type: {$data['type']} needs Elementor Pro to import.", 'templately' ),
+                        // ) );
+                    }
                     return $data;
                 }
             }
@@ -419,11 +439,15 @@ class API {
         if( is_null( $id ) ) {
             Helper::send_error( __( 'Templates ID Not Found.', 'templately' ) );
         }
-        $default_args = array( 
+        $is_editor = isset( $_POST['is_editor'] ) ? $_POST['is_editor'] === "true" : null;
+        $default_args = array(
             'editor_post_id' => false,
             'item_id' => $id,
             'origin' => $origin
         );
+        if( ! is_null( $is_editor ) ) {
+            $default_args['is_editor'] = $is_editor;
+        }
         if( isset( $_POST['file_type'] ) && ! empty( $_POST['file_type'] )) {
             $default_args['file_type'] = sanitize_text_field( $_POST['file_type'] );
         }
@@ -453,15 +477,14 @@ class API {
             Helper::send_error( __( "API Key is not found, try to re-login.", 'templately' ) );
         }
         if( $item_type === 'elementor' ) {
-            $data = wp_slash( \json_encode( 
-                $data, JSON_UNESCAPED_LINE_TERMINATORS | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE 
+            $data = wp_slash( \json_encode(
+                $data, JSON_UNESCAPED_LINE_TERMINATORS | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE
             ) );
         }
 
         $response = Query::push( $name, $data, $api_key, $item_type, $args );
         if( is_wp_error( $response ) ) {
-            $error_message = $response->get_error_message();
-            Helper::send_error( $error_message );
+            Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
         }
         if( isset( $response['errors'] ) ) {
             Helper::send_error( $response['errors'][0]['message'] );
@@ -497,7 +520,7 @@ class API {
                 Helper::send_error( __( 'ID not found to push the item in cloud.', 'templately' ) );
             }
             $data = Query::getFromLibrary( $id );
-            if( ! empty( $data ) && isset( $data['content'] ) && ! empty( $data['content'] ) ) {                
+            if( ! empty( $data ) && isset( $data['content'] ) && ! empty( $data['content'] ) ) {
                 $name = \get_the_title( $id );
                 return $this->cloud_push( $name, $data, $item_type, $args );
             }
@@ -529,8 +552,7 @@ class API {
         $response = Query::remove_cloud_item( $id, $api_key, $from );
 
         if( is_wp_error( $response ) ) {
-            $error_message = $response->get_error_message();
-            Helper::send_error( $error_message );
+            Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
         }
 
         if( $from === 'cloud' ) {
@@ -551,7 +573,7 @@ class API {
                 });
                 DB::update_option( '_templately_cloud_map', array_values( $new_cloud_map ) );
             }
-            
+
             $users_data = DB::get_option('_templately_connect_data', []);
             if( array_key_exists( 'clouds', $users_data ) && array_key_exists( 'files', $users_data['clouds'] ) ) {
                 $new_users_data = array_filter( $users_data['clouds']['files'], function( $value ) use( $id ) {
@@ -560,7 +582,7 @@ class API {
                 $users_data['clouds']['files'] = array_values( $new_users_data );
                 DB::update_option( '_templately_connect_data', $users_data );
             }
-    
+
             return $id;
         }
 
@@ -577,8 +599,8 @@ class API {
         if( $id === null ) {
             Helper::send_error( __( 'Something went wrong.' , 'templately') );
         }
-        return Plugin::$instance->templates_manager->export_template( array(
-            'source' => 'local', 
+        return ElementorPlugin::$instance->templates_manager->export_template( array(
+            'source' => 'local',
             'template_id' => $id
         ) );
     }
@@ -589,17 +611,37 @@ class API {
     protected function check_dependency(){
         $dependencies = json_decode( wp_unslash( $_POST['dependency'] ) );
         $not_active_plugin_list = [];
+        $all_plugins = Helper::get_plugins();
+        if( ! \is_plugin_active( 'elementor/elementor.php' ) ) {
+            $elementor_plugin = new \stdClass();
+            $elementor_plugin->name = __('Elementor', 'templately');
+            $elementor_plugin->plugin_file = 'elementor/elementor.php';
+            $elementor_plugin->slug = 'elementor';
+            $elementor_plugin->is_pro = false;
+            $not_active_plugin_list[] = $elementor_plugin;
+        }
+
         if( ! empty( $dependencies ) && is_array( $dependencies ) ) {
             foreach( $dependencies as $dependency ) {
-                if( is_null( $dependency->slug ) ) {
+                if( is_null( $dependency->plugin_file ) ) {
                     continue;
                 }
-                if( ! \is_plugin_active( $dependency->slug ) ) {
-                    $not_active_plugin_list[] = $dependency->name;
+                if( ! \is_plugin_active( $dependency->plugin_file ) ) {
+                    if( $dependency->is_pro ) {
+                        if( isset( $all_plugins[ $dependency->plugin_file ] ) ) {
+                            unset( $dependency->is_pro );
+                            $dependency->message = __('You have the plugin installed.', 'templately');
+                            $not_active_plugin_list[] = $dependency;
+                        } else {
+                            $not_active_plugin_list[] = $dependency;
+                        }
+                    } else {
+                        $not_active_plugin_list[] = $dependency;
+                    }
                 }
             }
         }
-        Helper::send_error( array(
+        Helper::send_success( array(
             'dependency' => $not_active_plugin_list
         ) );
     }
@@ -616,26 +658,25 @@ class API {
 
         $query = '';
         if( $type === 'block' ) {
-            $query = '{ items( slug: "'. $slug .'" ) { data { slug, rating, type, downloads, dependencies{ id, icon, name, slug }, live_url, name, id, retina_ready, documentation_ready, features, favourite_count, thumbnail, price, author{ display_name, name, profile_photo, joined }, tags{ name }, category{ name, id } } } }';
+            $query = '{ items( slug: "'. $slug .'" ) { data { slug, rating, type, downloads, dependencies{ id, icon, name, slug, is_pro, link, plugin_file, plugin_original_slug }, live_url, name, id, retina_ready, documentation_ready, features, favourite_count, thumbnail, price, author{ display_name, name, profile_photo, joined }, tags{ name }, category{ name, id } } } }';
         }
-        if( $type === 'pack' ) { 
-            $query = '{ 
-                packs( slug: "'. $slug .'" ) { 
+        if( $type === 'pack' ) {
+            $query = '{
+                packs( slug: "'. $slug .'" ) {
                     data { name, id, slug, rating, downloads, favourite_count, thumbnail, price, author{ display_name, name, profile_photo, joined }, tags{ name }, category{ name },
                     items {
-                        slug, type, live_url, name, downloads, rating, id, dependencies{ id, icon, name, slug }, retina_ready, documentation_ready, features, favourite_count, thumbnail, price, tags{ name }, category{ name, id } } }
-                } 
+                        slug, type, live_url, name, downloads, rating, id, dependencies{ id, icon, name, slug, is_pro, link, plugin_file, plugin_original_slug }, retina_ready, documentation_ready, features, favourite_count, thumbnail, price, tags{ name }, category{ name, id } } }
+                }
             }';
         }
 
         if( $type === 'page' ) {
-            $query = '{ pages( slug: "'. $slug .'" ) { data { slug, type, rating, downloads, dependencies{ id, icon, name, slug }, live_url, name, id, retina_ready, documentation_ready, features, favourite_count, thumbnail, price, author{ display_name, name, joined, profile_photo }, tags{ name }, category{ name, id } } } }';
+            $query = '{ pages( slug: "'. $slug .'" ) { data { slug, type, rating, downloads, dependencies{ id, icon, name, slug, is_pro, link, plugin_file, plugin_original_slug }, live_url, name, id, retina_ready, documentation_ready, features, favourite_count, thumbnail, price, author{ display_name, name, joined, profile_photo }, tags{ name }, category{ name, id } } } }';
         }
 
         $data = Query::get( $query );
         if( \is_wp_error( $data ) ) {
-            $error_message = $data->get_error_message();
-            Helper::send_error( $error_message );
+            Helper::send_error( $data->get_error_code() . ': ' . $data->get_error_message() );
         }
         if( $type === 'block' ) {
             if( isset( $data['data'], $data['data']['items'] ) ) {
@@ -647,7 +688,7 @@ class API {
                 return $data['data']['pages']['data'];
             }
         }
-        if( $type === 'pack' ) { 
+        if( $type === 'pack' ) {
             if( isset( $data['data'], $data['data']['packs'] ) ) {
                 return $data['data']['packs']['data'];
             }
@@ -666,16 +707,19 @@ class API {
         $title = isset( $_POST[ 'title' ] ) ? trim( sanitize_text_field( $_POST[ 'title' ] ) ) : '';
 
         $importer = new Importer;
-        $template = $importer->get_data( array( 
+        $template = $importer->get_data( array(
             'editor_post_id' => false,
             'item_id' => $id
         ) );
         $imported_template = $importer->import_templately( $template );
-        if( ! is_wp_error( $imported_template ) || ! is_array( $imported_template ) ) {
+        if( is_wp_error( $imported_template ) ) {
+            Helper::send_error( 'Error Code: ' . $imported_template->get_error_code() . ', Message: ' . $imported_template->get_error_message() );
+        }
+        if( ! is_wp_error( $imported_template ) && is_array( $imported_template ) ) {
             return array(
                 'post_id' => $imported_template['template_id'],
                 'edit_link' => get_edit_post_link( $imported_template['template_id'], 'internal' ),
-                'elementor_edit_link' => Plugin::$instance->documents->get( $imported_template['template_id'] )->get_edit_url(),
+                'elementor_edit_link' => ElementorPlugin::$instance->documents->get( $imported_template['template_id'] )->get_edit_url(),
                 'visit' => $imported_template['url']
             );
         }
@@ -696,7 +740,7 @@ class API {
         $platform = isset( $_POST[ 'platform' ] ) ? trim( $_POST[ 'platform' ] ) : 'elementor';
         if( $platform === 'elementor' ) {
             $importer = new Importer;
-            $template_data = $importer->get_data( array( 
+            $template_data = $importer->get_data( array(
                 'editor_post_id' => false,
                 'item_id' => $id
             ) );
@@ -722,14 +766,19 @@ class API {
             }
         }
 
+        if( is_wp_error( $inserted_ID ) ) {
+            Helper::send_error( 'Error Code: ' . $inserted_ID->get_error_code() . ', Message: ' . $inserted_ID->get_error_message() );
+        }
+
         if ( $inserted_ID && ! is_wp_error( $inserted_ID ) ) {
 			return array(
                 'post_id' => $inserted_ID,
                 'edit_link' => get_edit_post_link( $inserted_ID, 'internal' ),
-                'elementor_edit_link' => $platform === 'elementor' ? Plugin::$instance->documents->get( $inserted_ID )->get_edit_url() : false,
+                'elementor_edit_link' => $platform === 'elementor' ? ElementorPlugin::$instance->documents->get( $inserted_ID )->get_edit_url() : false,
                 'visit' => get_permalink( $inserted_ID )
             );
 		}
+
         Helper::send_error( __('Something went wrong!', 'templately') );
     }
     /**
@@ -747,7 +796,7 @@ class API {
                 $errors['api_key'] = __( 'API Key Field Cannot be Empty.', 'templately' );
             }
             $query = \sprintf(
-                'mutation{ connectWithApiKey( api_key : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, first_name, last_name, name, profile_photo, api_key, email, favourites { id, type }, joined, plan, plan_expire_at }}}',
+                'mutation{ connectWithApiKey( api_key : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, first_name, last_name, name, profile_photo, api_key, my_cloud { limit, usages, name, last_pushed, files{ data { id, name, thumbnail }, current_page, total_page }}, email, favourites { id, type }, joined, plan, plan_expire_at }}}',
                 $api_key,
                 \home_url('/'),
                 self::get_ip()
@@ -762,7 +811,7 @@ class API {
                 $errors['password'] = __( 'Password Field Cannot be Empty.', 'templately' );
             }
             $query = \sprintf(
-                'mutation{ connect( email : "%s", password : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, first_name, last_name, name, plan, plan_expire_at, profile_photo, api_key, email, favourites { id, type }, joined, my_cloud { limit, usages, name, files{ data { id, name, thumbnail }, current_page, total_page }}}}}',
+                'mutation{ connect( email : "%s", password : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, first_name, last_name, name, plan, plan_expire_at, profile_photo, api_key, email, favourites { id, type }, joined, my_cloud { limit, usages, name, last_pushed, files{ data { id, name, thumbnail }, current_page, total_page }}}}}',
                 $email,
                 $password,
                 \home_url('/'),
@@ -771,8 +820,10 @@ class API {
         }
         $api_response = Query::get( $query );
         if( is_wp_error( $api_response ) ) {
-            $error_message = $api_response->get_error_message();
-            Helper::send_error( __('Something went wrong: ' . $error_message, 'templately') );
+            Helper::send_error( $api_response->get_error_code() . ': ' . $api_response->get_error_message() );
+        }
+        if( isset( $api_response['errors'] ) ) {
+            Helper::send_error( __( 'Something went wrong. Maybe Invalid Credentials.' , 'templately') );
         }
         if( $withApi ) {
             $api_response = $api_response['data']['connectWithApiKey'];
@@ -825,9 +876,16 @@ class API {
         );
         $api_response = Query::get( $query );
         if( is_wp_error( $api_response ) ) {
-            $error_message = $api_response->get_error_message();
-            Helper::send_error( __('Something went wrong: ' . $error_message, 'templately') );
+            Helper::send_error( $api_response->get_error_code() . ': ' . $api_response->get_error_message() );
         }
+
+        if( isset( $api_response['errors'] ) ) {
+            if( isset( $api_response['errors'][0]['extensions'] ) && isset( $api_response['errors'][0]['extensions']['validation'] ) ) {
+                Helper::send_error( $api_response['errors'][0]['extensions']['validation'] );
+            }
+            Helper::send_error( 'Something went wrong.' );
+        }
+
         $api_response = $api_response['data']['createUser'];
         if( isset( $api_response['status'] ) && $api_response['status'] !== 'success' ) {
             Helper::send_error( $api_response['message'] );
@@ -898,6 +956,11 @@ class API {
                 $user_clouds['usages'] = $user_data['user']['my_cloud']['usages'];
                 $user_clouds['name'] = $user_data['user']['my_cloud']['name'];
                 $user_cloud_files = [];
+
+                if( isset( $user_data['user']['my_cloud']['last_pushed'] ) ) {
+                    DB::update_option('_templately_cloud_last_activity', $user_data['user']['my_cloud']['last_pushed'] );
+                }
+
                 array_walk( $user_data['user']['my_cloud']['files'], function( $value ) use ( &$user_cloud_files ) {
                     //TODO: mycloud
                 });
@@ -959,7 +1022,7 @@ class API {
             $pagenum = isset( $_POST[ 'page' ] ) ? intval( $_POST['page'] ) : 1;
 
             $query = \sprintf(
-                '{ myCloud( api_key: "%s", cloud_files_page: %s, cloud_files_per_page: %s, file_type: "%s"%s ) { limit, usages, name, files {  data{ id, name, thumbnail, file_type, created_at }, current_page, total_page } } }',
+                '{ myCloud( api_key: "%s", cloud_files_page: %s, cloud_files_per_page: %s, file_type: "%s"%s ) { limit, usages, name, last_pushed, files {  data{ id, name, thumbnail, file_type, created_at }, current_page, total_page } } }',
                 $api_key,
                 $pagenum,
                 $per_page,
@@ -968,13 +1031,15 @@ class API {
             );
             $data = Query::get( $query );
             if( is_wp_error( $data ) ) {
-                $error_message = $data->get_error_message();
-                Helper::send_error( $error_message );
+                Helper::send_error( $data->get_error_code() . ': ' . $data->get_error_message() );
             }
             if( isset( $data['data'], $data['data']['myCloud'] ) ) {
                 $user_data = DB::get_option( '_templately_connect_data', false );
                 $user_data['clouds'] = $data['data']['myCloud'];
                 DB::update_option( '_templately_connect_data', $user_data );
+                if( isset( $data['data']['myCloud']['last_pushed'] ) ) {
+                    DB::update_option('_templately_cloud_last_activity', $data['data']['myCloud']['last_pushed'] );
+                }
                 return $data['data']['myCloud']['files'];
             } else {
                 // TODO: in future will be handled.
@@ -992,6 +1057,9 @@ class API {
         DB::delete_option( '_templately_connected' );
         DB::delete_option( '_templately_connect_data' );
         DB::delete_option( '_templately_connect_email' );
+        DB::delete_option( '_templately_cloud_last_activity' );
+        DB::delete_option( '_templately_categories' );
+        DB::delete_option( '_templately_cloud_map' );
         Helper::send_success( __('Logged Out', 'templately') );
     }
     /**
@@ -1003,6 +1071,11 @@ class API {
             unset( $data[ 'is_verified' ] );
         }
         return DB::update_option( '_templately_connect_data', $data );
+    }
+    protected function install_requirements(){
+        $requirements = isset( $_POST['requirements'] ) ? \json_decode( \wp_unslash( $_POST['requirements'] ), true ) : false;
+        return RequirementInstaller::get_instance()->install_plugin( $requirements );
+        die;
     }
     /**
      * Platform Exists or Not
@@ -1052,8 +1125,7 @@ class API {
         }
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            $error_message = $response->get_error_message();
-            Helper::send_error( $error_message );
+            Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
         }
         if( isset( $response['data']['favourite'] ) ) {
             $response = $response['data']['favourite'];
@@ -1104,18 +1176,18 @@ class API {
         $file_type = isset( $_POST['file_type'] ) ? trim( $_POST['file_type'] ) : 'elementor';
         $per_page = isset( $_POST['per_page'] ) ? intval( $_POST['per_page'] ) : 11;
 
-        $query = sprintf( 
-            '{ %s ( page: %s, per_page: %s, api_key: "%s", file_type: "%s" ){ data{ id, name, slug %s }, total_page, current_page } }', 
+        $query = sprintf(
+            '{ %s ( page: %s, per_page: %s, api_key: "%s", file_type: "%s" ){ data{ id, name, slug %s }, total_page, current_page } }',
             $shared ? 'sharedWorkspaces' : 'workspaces',
-            $pagenum, 
-            $per_page, 
+            $pagenum,
+            $per_page,
             $api_key,
             $file_type,
             $pagenum !== -1 ? ', sharedWith{ name, email, profile_photo, id }, owner{ id, name, joined, display_name }, pending_invitations' : ''
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( 'Something went wrong loading WorkSpace. Try again reloading.', 'templately' ) );
+            Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
         }
 
         if( isset( $response['data'], $response['data']['workspaces'] ) && ! $shared ) {
@@ -1125,7 +1197,6 @@ class API {
         if( isset( $response['data'], $response['data']['sharedWorkspaces'] ) && $shared ) {
             return $response['data']['sharedWorkspaces'];
         }
-
 
         Helper::send_error( __( 'Something went wrong loading WorkSpace. Try again or contact with Templately Support.', 'templately' ) );
     }
@@ -1141,15 +1212,15 @@ class API {
         }
         $share_with = isset( $_POST['share_with'] ) ? trim( $_POST['share_with'] ) : '';
 
-        $query = sprintf( 
-            'mutation { createWorkspace ( api_key: "%s", name: "%s", share_with: "%s" ){ status, message, workspace{ id, name, slug, sharedWith{ id, name, profile_photo }, owner{ id, name, profile_photo }, pending_invitations } } }', 
+        $query = sprintf(
+            'mutation { createWorkspace ( api_key: "%s", name: "%s", share_with: "%s" ){ status, message, workspace{ id, name, slug, sharedWith{ id, name, profile_photo }, owner{ id, name, profile_photo }, pending_invitations } } }',
             $api_key,
             $title,
             $share_with
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( 'Something went wrong regarding create WorkSpace. Try again.', 'templately' ) );
+            Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
         }
 
         if( isset( $response['data'], $response['data']['createWorkspace'] ) ) {
@@ -1172,17 +1243,17 @@ class API {
         $share_with = ( isset( $_POST['share_with'] ) && ! empty( $_POST['share_with'] ) ) ? trim( $_POST['share_with'] ) : '';
         $remove = ( isset( $_POST['remove'] ) && ! empty( $_POST['remove'] ) ) ? trim( $_POST['remove'] ) : '';
 
-        $query = sprintf( 
-            'mutation { editWorkspace ( id: %s, api_key: "%s", name: "%s", share_with: "%s", remove: "%s" ){ status } }', 
+        $query = sprintf(
+            'mutation { editWorkspace ( id: %s, api_key: "%s", name: "%s", share_with: "%s", remove: "%s" ){ status } }',
             $id,
             $api_key,
-            $name, 
-            $share_with, 
+            $name,
+            $share_with,
             $remove
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( 'Something went wrong regarding edit WorkSpace. Try again.', 'templately' ) );
+            Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
         }
 
         if( isset( $response['data'], $response['data']['editWorkspace'], $response['data']['editWorkspace']['data'] ) ) {
@@ -1204,8 +1275,8 @@ class API {
         }
         $share_with = isset( $_POST['share_with'] ) ? trim( $_POST['share_with'] ) : '';
 
-        $query = sprintf( 
-            'mutation { createWorkspace ( api_key: "%s", name: "%s", share_with: "%s" ){ status, message, workspace{ id, name, slug, sharedWith{ id, name, profile_photo }, owner{ id, name, profile_photo }, pending_invitations } } }', 
+        $query = sprintf(
+            'mutation { createWorkspace ( api_key: "%s", name: "%s", share_with: "%s" ){ status, message, workspace{ id, name, slug, sharedWith{ id, name, profile_photo }, owner{ id, name, profile_photo }, pending_invitations } } }',
             $api_key,
             $title,
             \wp_slash( \json_encode( \explode(',', $share_with ) ) )
@@ -1218,8 +1289,8 @@ class API {
                 Helper::send_error( __( 'Workspace not found.', 'templately' ) );
             }
             $remove = ( isset( $_POST['remove'] ) && ! empty( $_POST['remove'] ) ) ? trim( $_POST['remove'] ) : '';
-            $query = sprintf( 
-                'mutation { editWorkspace ( api_key: "%s", name: "%s", id: %s %s %s ){ status, workspace{ id, name, slug, sharedWith{ id, name, profile_photo }, files{ data{ id, my_cloud_id, name, file_type, owner{ id, name, profile_photo }, created_at, last_modified }, current_page, total_page }, owner{ id, name, profile_photo }, pending_invitations } } }', 
+            $query = sprintf(
+                'mutation { editWorkspace ( api_key: "%s", name: "%s", id: %s %s %s ){ status, workspace{ id, name, slug, sharedWith{ id, name, profile_photo }, files{ data{ id, my_cloud_id, name, file_type, owner{ id, name, profile_photo }, created_at, last_modified }, current_page, total_page }, owner{ id, name, profile_photo }, pending_invitations } } }',
                 $api_key,
                 $title,
                 $id,
@@ -1229,9 +1300,9 @@ class API {
         }
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( "Something went wrong regarding $action WorkSpace. Try again.", 'templately' ) );
+            Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
         }
-        
+
         if( $edit === false && isset( $response['data'], $response['data']['createWorkspace'] ) ) {
             return $response['data']['createWorkspace'];
         }
@@ -1252,15 +1323,15 @@ class API {
         }
         $withFiles = isset( $_POST['withFiles'] ) ? boolval( intval( $_POST['withFiles'] ) ) : false;
 
-        $query = sprintf( 
-            'mutation { deleteWorkspace ( id: %s, api_key: "%s" %s ){ status } }', 
+        $query = sprintf(
+            'mutation { deleteWorkspace ( id: %s, api_key: "%s" %s ){ status } }',
             $id,
             $api_key,
             $withFiles ? ', delete_files: true' : ''
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( 'Something went wrong regarding delete WorkSpace. Try again.', 'templately' ) );
+            Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
         }
         if( isset( $response['data'], $response['data']['deleteWorkspace'], $response['data']['deleteWorkspace']['status'] ) ) {
             return $response['data']['deleteWorkspace']['status'];
@@ -1281,8 +1352,8 @@ class API {
         if( $workspace_id === false ) {
             Helper::send_error( __( 'No WorkSpace is selected, where the item will ' . $action . ' to.', 'templately' ) );
         }
-        $query = sprintf( 
-            'mutation { copyOrMoveToWorkspace ( api_key: "%s", my_cloud_file_id: %s, workspace_id: %s, action: "%s" ){ status, message } }', 
+        $query = sprintf(
+            'mutation { copyOrMoveToWorkspace ( api_key: "%s", my_cloud_file_id: %s, workspace_id: %s, action: "%s" ){ status, message } }',
             $api_key,
             $cloud_file_id,
             $workspace_id,
@@ -1290,7 +1361,7 @@ class API {
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( "Something went wrong regarding $action to WorkSpace. Try again.", 'templately' ) );
+            Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
         }
 
         if( isset( $response['data'], $response['data']['copyOrMoveToWorkspace'], $response['data']['copyOrMoveToWorkspace']['status'] ) ) {
@@ -1313,8 +1384,8 @@ class API {
         $files_per_page = isset( $_POST['per_page'] ) ? intval( $_POST['per_page'] ) : 10;
         $files_page = isset( $_POST['page'] ) ? intval( $_POST['page'] ) : 1;
 
-        $query = sprintf( 
-            '{ workspaceDetails ( api_key: "%s", slug: "%s", files_page: %s, files_per_page: %s, file_type: "%s" %s ){ id, name, slug, files{ data { id, name, my_cloud_id, file_type, owner{ id, name, profile_photo }, created_at, last_modified }, current_page, total_page }, sharedWith{ name, id, profile_photo }, owner{ id, name, profile_photo }, pending_invitations } }', 
+        $query = sprintf(
+            '{ workspaceDetails ( api_key: "%s", slug: "%s", files_page: %s, files_per_page: %s, file_type: "%s" %s ){ id, name, slug, files{ data { id, name, my_cloud_id, file_type, owner{ id, name, profile_photo }, created_at, last_modified }, current_page, total_page }, sharedWith{ name, id, profile_photo }, owner{ id, name, profile_photo }, pending_invitations } }',
             $api_key,
             $slug,
             $files_page,
@@ -1324,7 +1395,7 @@ class API {
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( "Something went wrong regarding loading your WorkSpace. Try again.", 'templately' ) );
+            Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
         }
         if( isset( $response['data'], $response['data']['workspaceDetails'] ) ) {
             return $response['data']['workspaceDetails'];
@@ -1341,13 +1412,13 @@ class API {
             Helper::send_error( __( 'You need to re-logged in.', 'templately' ) );
         }
 
-        $query = sprintf( 
-            '{ myCloudUsage( api_key: "%s" ){ data, status } }', 
+        $query = sprintf(
+            '{ myCloudUsage( api_key: "%s" ){ data, status } }',
             $api_key
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( "Something went wrong regarding collecting your usage limit. Try again.", 'templately' ) );
+            Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
         }
         if( isset( $response['data'], $response['data']['myCloudUsage'] ) ) {
             return $response['data']['myCloudUsage'];
@@ -1359,7 +1430,7 @@ class API {
         if( empty( $api_key ) ) {
             Helper::send_error( __( 'You need to re-logged in.', 'templately' ) );
         }
-        
+
         $workspace_id = isset( $_POST['workspace_id'] ) ? intval( $_POST['workspace_id'] ) : false;
         if( $workspace_id === false ) {
             Helper::send_error( __( 'Workspace Not Found.', 'templately' ) );
@@ -1368,15 +1439,15 @@ class API {
         if( $files === false ) {
             Helper::send_error( __( 'Workspace Not Found.', 'templately' ) );
         }
-        $query = sprintf( 
-            'mutation { addFileToWorkspace( api_key: "%s", workspace_id: %d, files: %s ){ data, status } }', 
+        $query = sprintf(
+            'mutation { addFileToWorkspace( api_key: "%s", workspace_id: %d, files: %s ){ data, status } }',
             $api_key,
             $workspace_id,
             \json_encode( $files )
         );
         $response = Query::get( $query );
         if( is_wp_error( $response ) ) {
-            Helper::send_error( __( "Something went wrong regarding adding files to your Workspace. Try again.", 'templately' ) );
+            Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
         }
         if( isset( $response['data'], $response['data']['addFileToWorkspace'] ) ) {
             return $response['data']['addFileToWorkspace'];

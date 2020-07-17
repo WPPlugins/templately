@@ -72,6 +72,9 @@ class API {
             case 'verification_done' :
                 $data = $this->verification_done();
                 break;
+            case 'get_dependencies' :
+                $data = $this->get_dependencies();
+                break;
             case 'blocks' :
                 $data = $this->get_items();
                 break;
@@ -282,6 +285,26 @@ class API {
         DB::update_option( '_templately_categories', $new_category_list );
         return $new_category_list;
     }
+    public function get_dependencies(){
+        $dependencies = DB::get_option('_templately_dependencies', false);
+        if( $dependencies !== false ) {
+            return $dependencies;
+        }
+        $query = '{ dependencies{ id, name, icon, is_pro, platform } }';
+        $data = Query::get( $query );
+        if( is_wp_error( $data ) ) {
+            Helper::send_error( $data->get_error_code() . ': ' . $data->get_error_message() );
+        }
+        if( isset( $data['errors'], $data['errors'][0], $data['errors'][0]['message'] ) ) {
+            Helper::send_error( $data['errors'][0]['message'] );
+        }
+        if( isset( $data['data'], $data['data'][ 'dependencies' ] ) ) {
+            DB::update_option('_templately_dependencies', $data['data'][ 'dependencies' ]);
+            return $data['data'][ 'dependencies' ];
+        }
+
+        Helper::send_error(__( 'Something went wrong with fetching dependencies data.' , 'templately' ));
+    }
     /**
      * Get all items for every type
      *
@@ -293,14 +316,34 @@ class API {
         $pagenum = isset( $_POST['pagenum'] ) ? intval( $_POST['pagenum'] ) : 1;
         $platform = isset( $_POST['platform'] ) ? strtolower( $_POST['platform'] ) : 'elementor';
         $per_page = isset( $_POST['per_page'] ) ? intval( $_POST['per_page'] ) : 48;
+        $package_type = isset( $_POST['plan_type'] ) ? trim( strtolower( $_POST['plan_type'] ) ) : false;
         $platform = $platform === 'templately' ? 'elementor' : $platform;
+        $dependencies = isset( $_POST['dependencies'] ) ? json_encode( trim( $_POST['dependencies'] ) ) : false;
+
+        switch( $package_type ) {
+            case "all":
+                $plan_type = 1;
+                break;
+            case "starter":
+                $plan_type = 2;
+                break;
+            case "pro":
+                $plan_type = 3;
+                break;
+            default:
+                $plan_type = 1;
+                break;
+        }
+
         $query = sprintf(
-            '{ %s( %s page: %s, per_page: %s, platform: "%s" ) { total_page, current_page, data { id, name, rating, type, slug, favourite_count, %s thumbnail, price, author{ display_name, name, joined }, category{ id, name } } } }',
+            '{ %s( %s page: %s, per_page: %s, platform: "%s"%s%s ) { total_page, current_page, data { id, name, rating, type, slug, favourite_count, %s thumbnail, price, author{ display_name, name, joined }, category{ id, name } } } }',
             $type,
             ( $category_id ) ? 'category_id: '. $category_id . ',' : '',
             $pagenum,
             $per_page,
             esc_attr( $platform ),
+            ($plan_type === 1 || $plan_type === false ) ? '' : "plan_type: $plan_type",
+            ($dependencies == false || $dependencies == '') ? '' : "dependencies: $dependencies",
             ( $type === 'packs' ) ? '' : 'dependencies{ id, name, slug, icon, is_pro, link, plugin_file, plugin_original_slug },'
         );
 
@@ -1045,7 +1088,7 @@ class API {
                 // TODO: in future will be handled.
             }
         }
-        Helper::send_error( __( 'You have logged in first via your admin dashboard.', 'templately' ) );
+        Helper::send_error( __( 'You have to logged in first via your admin dashboard.', 'templately' ) );
     }
     /**
      * This Method is responsible for Disconnect user.
@@ -1056,6 +1099,7 @@ class API {
         DB::delete_option( '_templately_api_key' );
         DB::delete_option( '_templately_connected' );
         DB::delete_option( '_templately_connect_data' );
+        DB::delete_option( '_templately_dependencies' );
         DB::delete_option( '_templately_connect_email' );
         DB::delete_option( '_templately_cloud_last_activity' );
         DB::delete_option( '_templately_categories' );

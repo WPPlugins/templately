@@ -519,11 +519,11 @@ class API {
         if( empty( $api_key ) ) {
             Helper::send_error( __( "API Key is not found, try to re-login.", 'templately' ) );
         }
-        if( $item_type === 'elementor' ) {
-            $data = wp_slash( \json_encode(
-                $data, JSON_UNESCAPED_LINE_TERMINATORS | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE
-            ) );
-        }
+        // if( $item_type === 'elementor' ) {
+        // }
+        $data = wp_slash( \json_encode(
+            $data, JSON_UNESCAPED_LINE_TERMINATORS | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE
+        ) );
 
         $response = Query::push( $name, $data, $api_key, $item_type, $args );
         if( is_wp_error( $response ) ) {

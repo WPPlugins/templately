@@ -3,10 +3,10 @@ Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, shadab
 Donate link: https://templately.com
 Tags: templates, elementor, template-cloud, template, clouds, elementor templates, gutenberg, gutenberg templates, wordpress cloud, cloud backup
 Requires at least: 4.0
-Tested up to: 5.4
-Stable tag: 1.1.1
-License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Tested up to: 5.5
+Stable tag: 1.1.2
+License: GPLv3 or later
+License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 Ultimate Templates Cloud for WordPress
 
@@ -103,6 +103,12 @@ Yes, it will work with any standard WordPress theme.
 5. MyCloud saved items
 
 == Changelog ==
+
+= 1.1.2 - 06-08-2020 =
+
+- Fixed: Push to Cloud from Gutenberg screen.
+- Fixed: Auto refresh in MyClouds Page after redirect from SaveTemplates screen.
+- Enhanced: Changed Push button to Save Post( post_type ) in Templately in Gutenberg Screen.
 
 = 1.1.1 - 17-07-2020 =
 

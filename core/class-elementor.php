@@ -32,7 +32,7 @@ class Elementor {
     public function is_editor() {
 		return is_admin() && isset( $_GET['action'] ) && 'elementor' === $_GET['action'];
     }
-    
+
     public function is_elementor() {
 		return isset( $_GET['action'] ) && 'elementor' === $_GET['action'];
     }
@@ -73,11 +73,11 @@ class Elementor {
     public function enqueue_scripts( $hook = '' ) {
         $categories = API::get_categories();
         global $current_screen;
-        $suffix = ! ( defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ) ? '.min' : '';
+        $suffix = ! ( defined('TEMPLATELY_SCRIPT_DEBUG') && TEMPLATELY_SCRIPT_DEBUG ) ? '.min' : '';
         \wp_enqueue_script(
-            'templately-editor', 
-            TEMPLATELY_URL . "assets/js/templately{$suffix}.js", 
-            [ 'wp-i18n', 'wp-element', 'wp-components' ], 
+            'templately-editor',
+            TEMPLATELY_URL . "assets/js/templately{$suffix}.js",
+            [ 'wp-i18n', 'wp-element', 'wp-components' ],
             \filemtime( TEMPLATELY_PATH . "assets/js/templately{$suffix}.js" ), $hook === 'admin'
         );
         \wp_set_script_translations( 'templately-editor', 'templately', TEMPLATELY_PATH . 'languages' );
@@ -114,21 +114,21 @@ class Elementor {
         ));
 
         if( $hook !== 'admin' ) {
-            \wp_enqueue_script( 
-                'templately-frontend-editor', 
-                TEMPLATELY_URL . "assets/js/editor{$suffix}.js", 
-                ['jquery', 'wp-i18n'], 
+            \wp_enqueue_script(
+                'templately-frontend-editor',
+                TEMPLATELY_URL . "assets/js/editor{$suffix}.js",
+                ['jquery', 'wp-i18n'],
                 \filemtime( TEMPLATELY_PATH . "assets/js/editor{$suffix}.js" ),
                 true
             );
             \wp_set_script_translations( 'templately-frontend-editor', 'templately', TEMPLATELY_PATH . 'languages' );
         }
 
-        \wp_enqueue_style( 'templately-poppins', 
+        \wp_enqueue_style( 'templately-poppins',
             '//fonts.googleapis.com/css?family=Poppins:300,400,500,600,700', [], TEMPLATELY_VERSION
         );
-        if( ! defined( 'TEMPLATELY_SCRIPT' ) || ( defined('TEMPLATELY_SCRIPT') && ! TEMPLATELY_SCRIPT ) ) {
-            \wp_enqueue_style( 'templately-style', 
+        if( ! defined( 'TEMPLATELY_SCRIPT_DEBUG' ) || ( defined('TEMPLATELY_SCRIPT_DEBUG') && ! TEMPLATELY_SCRIPT_DEBUG ) ) {
+            \wp_enqueue_style( 'templately-style',
                 TEMPLATELY_URL . 'assets/css/templately.css', [ 'templately-poppins' ], TEMPLATELY_VERSION
             );
         }
@@ -173,7 +173,7 @@ class Elementor {
             'posts_per_page' => -1
         ));
         $templateList = array();
-        if( $templates->have_posts() ) : 
+        if( $templates->have_posts() ) :
             $date_format = get_option( 'date_format', 'F j, Y' );
             foreach( $templates->posts as $post ) {
                 $templateList[] = array(
@@ -200,7 +200,7 @@ class Elementor {
             'post_type' => 'wp_block'
         ));
         $templateList = array();
-        if( $templates->have_posts() ) : 
+        if( $templates->have_posts() ) :
             $date_format = get_option( 'date_format', 'F j, Y' );
             foreach( $templates->posts as $post ) {
                 $templateList[] = array(

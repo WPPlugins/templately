@@ -22,7 +22,7 @@ class Query {
         }
 
         $response = wp_remote_post( self::get_url(),
-            array( 
+            array(
                 'headers' => $headers,
                 'body' => wp_json_encode([
                     'query' => $query
@@ -47,9 +47,9 @@ class Query {
 
     public static function remove_cloud_item( $id, $api_key, $from = 'cloud' ){
         $query = sprintf(
-            '%s( api_key: "%s", file_id: %s){ status, data, message }}', 
+            '%s( api_key: "%s", file_id: %s){ status, data, message }}',
             $from === 'cloud' ? 'query{ removeFromMyCloud' : 'mutation { deleteWorkspaceFile',
-            $api_key, 
+            $api_key,
             $id
         );
         return self::get( $query );
@@ -78,7 +78,7 @@ class Query {
         );
 
         $response = wp_remote_post( self::get_url(),
-            array( 
+            array(
                 'headers' => $headers,
                 'body' => wp_json_encode([
                     'query' => $mutation

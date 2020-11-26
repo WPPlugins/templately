@@ -69,12 +69,13 @@ class Query {
         }
 
         $mutation = \sprintf(
-            'mutation{ pushToMyCloud( file_type: "%s", name: "%s", file_content: "%s", api_key: "%s"%s){ message, status, data } }',
+            'mutation{ pushToMyCloud( file_type: "%s", name: "%s", file_content: "%s", api_key: "%s"%s%s){ message, status, data } }',
             $item_type,
             $name,
             $file_content,
             $api_key,
-            $workspace_id !== false ? ', workspace_id: ' . $workspace_id : ''
+            $workspace_id !== false ? ', workspace_id: ' . $workspace_id : '',
+            isset( $args['thumbnail'] ) ? ', thumbnail: "' . $args['thumbnail'] . '"' : ''
         );
 
         $response = wp_remote_post( self::get_url(),

@@ -202,7 +202,12 @@ class API {
         $args['file_type'] = $posted_data['file_type'];
         $args['source'] = $posted_data['source'];
         $args['type'] = $posted_data['type'];
-        $args['workspaceActivity'] = \json_decode( wp_unslash( $posted_data['workspaceActivity'] ), true );
+        if( isset( $posted_data['workspaceActivity'] ) ) {
+            $args['workspaceActivity'] = \json_decode( wp_unslash( $posted_data['workspaceActivity'] ), true );
+        }
+        if( isset( $posted_data['thumbnail'] ) && ! empty( $posted_data['thumbnail'] ) ) {
+            $args['thumbnail'] = $posted_data['thumbnail'];
+        }
         $args['title'] = wp_strip_all_tags( $posted_data['title'] );
 
         return $args;
@@ -227,7 +232,7 @@ class API {
         $connected = DB::get_option( '_templately_connected', false );
         if( $connected ) {
             if( is_array( $saved_template ) && isset( $saved_template['template_id'] ) ) {
-                $pushed_template = $this->push_to_cloud( $saved_template['template_id'], $args['file_type'] );
+                $pushed_template = $this->push_to_cloud( $saved_template['template_id'], $args['file_type'], $args );
             }
             return $pushed_template;
         }
@@ -557,8 +562,7 @@ class API {
      * @param integer $id
      * @return void
      */
-    private function push_to_cloud( $id = null, $item_type = 'elementor' ){
-        $args = array();
+    private function push_to_cloud( $id = null, $item_type = 'elementor', $args = [] ){
         if( isset( $_POST['workspace_id'] ) ) {
             $args['workspace_id'] = intval( $_POST['workspace_id'] );
         }
@@ -845,7 +849,7 @@ class API {
                 $errors['api_key'] = __( 'API Key Field Cannot be Empty.', 'templately' );
             }
             $query = \sprintf(
-                'mutation{ connectWithApiKey( api_key : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, first_name, last_name, name, profile_photo, api_key, my_cloud { limit, usages, name, last_pushed, files{ data { id, name, thumbnail }, current_page, total_page }}, email, favourites { id, type }, joined, plan, plan_expire_at }}}',
+                'mutation{ connectWithApiKey( api_key : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, first_name, last_name, name, profile_photo, api_key, my_cloud { limit, usages, name, last_pushed, files{ data { id, name, thumbnail, medium_thumbnail, preview }, current_page, total_page }}, email, favourites { id, type }, joined, plan, plan_expire_at }}}',
                 $api_key,
                 \home_url('/'),
                 self::get_ip()
@@ -860,7 +864,7 @@ class API {
                 $errors['password'] = __( 'Password Field Cannot be Empty.', 'templately' );
             }
             $query = \sprintf(
-                'mutation{ connect( email : "%s", password : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, first_name, last_name, name, plan, plan_expire_at, profile_photo, api_key, email, favourites { id, type }, joined, my_cloud { limit, usages, name, last_pushed, files{ data { id, name, thumbnail }, current_page, total_page }}}}}',
+                'mutation{ connect( email : "%s", password : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, first_name, last_name, name, plan, plan_expire_at, profile_photo, api_key, email, favourites { id, type }, joined, my_cloud { limit, usages, name, last_pushed, files{ data { id, name, thumbnail, medium_thumbnail, preview }, current_page, total_page }}}}}',
                 $email,
                 $password,
                 \home_url('/'),
@@ -1071,7 +1075,7 @@ class API {
             $pagenum = isset( $_POST[ 'page' ] ) ? intval( $_POST['page'] ) : 1;
 
             $query = \sprintf(
-                '{ myCloud( api_key: "%s", cloud_files_page: %s, cloud_files_per_page: %s, file_type: "%s"%s ) { limit, usages, name, last_pushed, files {  data{ id, name, thumbnail, file_type, created_at }, current_page, total_page } } }',
+                '{ myCloud( api_key: "%s", cloud_files_page: %s, cloud_files_per_page: %s, file_type: "%s"%s ) { limit, usages, name, last_pushed, files {  data{ id, name, thumbnail, medium_thumbnail, preview, file_type, created_at }, current_page, total_page } } }',
                 $api_key,
                 $pagenum,
                 $per_page,

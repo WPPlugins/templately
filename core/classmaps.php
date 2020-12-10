@@ -6,6 +6,7 @@ return array(
     'Loader'               => 'core/class-loader.php',
     'Helper'               => 'core/class-helper.php',
     'DB'                   => 'core/class-db.php',
+    'Login'                => 'core/class-login.php',
     'API'                  => 'core/api/class-api.php',
     'Importer'             => 'core/api/class-importer.php',
     'Query'                => 'core/class-query.php',

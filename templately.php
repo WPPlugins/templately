@@ -4,14 +4,14 @@
  * Description: Ultimate Templates Cloud for WordPress
  * Plugin URI: https://templately.com
  * Author: Templately
- * Version: 1.1.4
+ * Version: 1.1.5
  * Author URI: https://templately.com/
  * Text Domain: templately
  * Domain Path: /languages
  */
 
 define('TEMPLATELY_FILE', __FILE__);
-define('TEMPLATELY_VERSION', '1.1.4');
+define('TEMPLATELY_VERSION', '1.1.5');
 define('TEMPLATELY_PATH', plugin_dir_path(TEMPLATELY_FILE));
 define('TEMPLATELY_URL', plugin_dir_url(TEMPLATELY_FILE));
 define('TEMPLATELY_ASSETS', TEMPLATELY_URL . 'assets/');

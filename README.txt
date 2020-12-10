@@ -1,10 +1,11 @@
 === Templately - Templates Cloud for Elementor & Gutenberg ===
-Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, shadab109
+Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, shadab109, mahfuz01
 Donate link: https://templately.com
 Tags: templates, elementor, template-cloud, template, clouds, elementor templates, gutenberg, gutenberg templates, wordpress cloud, cloud backup
-Requires at least: 4.0
-Tested up to: 5.5
-Stable tag: 1.1.4
+Requires at least: 5.0
+Tested up to: 5.6
+Requires PHP: 5.6
+Stable tag: 1.1.5
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -106,6 +107,21 @@ Yes, it will work with any standard WordPress theme.
 5. MyCloud saved items
 
 == Changelog ==
+
+= 1.1.5 - 09-12-2020 =
+
+Added: Global Login option
+Added: Filter Templates by tags
+Fixed: Safari browser incompatibility
+Fixed: Scrolling not working inside Elementor Editor
+Few minor bug fix and improvements
+
+= 1.1.4 - 26-11-2020 =
+
+- Fixed: Safari Issue
+- Added: Tags Filter
+- Added: Tags Filter
+- Few minor bug fix and improvements
 
 = 1.1.4 - 26-11-2020 =
 

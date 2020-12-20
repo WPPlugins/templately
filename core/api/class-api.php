@@ -419,7 +419,14 @@ class API {
 			Helper::send_error( $data->get_error_code() . ': ' . $data->get_error_message() );
 		}
 		if ( isset( $data['data'], $data['data']['getItemsAndPacks'] ) ) {
-			return $data['data']['getItemsAndPacks']['data'];
+			$this->data = [];
+			if( isset( $data['data']['getItemsAndPacks']['data'] ) && ! empty( $data['data']['getItemsAndPacks']['data'] ) ) {
+				array_walk( $data['data']['getItemsAndPacks']['data'], function( $item ) {
+					$item['id'] = intval(\str_replace( " {$item['type']}", '', $item['id']));
+					$this->data[] = $item;
+				});
+			}
+			return $this->data;
 		}
 	}
 

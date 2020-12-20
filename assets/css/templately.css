@@ -573,6 +573,12 @@ div.templately-manage-accounts h1 {
     padding: 20px 30px;
     background-color: #ffffff;
     border-top: 2px solid #f2f5f7; }
+    .templately-modal-sidebar .templately-sidebar-dependency-filter.templately-tags-filter > label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #031d3c; }
+      .templately-modal-sidebar .templately-sidebar-dependency-filter.templately-tags-filter > label + div {
+        margin-top: 10px; }
     .templately-modal-sidebar .templately-sidebar-dependency-filter.templately-tags-filter .templately-tags__menu {
       position: relative;
       z-index: 9; }

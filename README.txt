@@ -5,15 +5,15 @@ Tags: templates, elementor, template-cloud, template, clouds, elementor template
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 5.6
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Ultimate Templates Cloud for WordPress
+Ultimate Free Templates Cloud for WordPress - Elementor & Gutenberg! 1000+ Free Designs!
 
 == Description ==
 
-## Ultimate Templates Cloud for WordPress - Elementor & Gutenberg Supported ##
+= Ultimate Free Templates Cloud for WordPress - Elementor & Gutenberg Supported =
 
 Take your favourite Page Builders to a whole new level & manage all your designs in one place with [Templately](https://templately.com)
 
@@ -34,6 +34,10 @@ Save your design templates in MyCloud storage and access all your Saved Template
 ### ⚙️ Seamless Integration With Page Builders ###
 
 Create landing pages with Elementor, Gutenberg and boost up your page building experience to the next level.
+
+### 🔥 Nearly 1000 Elementor Templates Available Already ###
+
+Elementor Template are easiest way to build website fast with te most popular pagebuilder, we have 1000 available already.
 
 ### 👨‍💻 Super Friendly Support ###
 
@@ -107,6 +111,13 @@ Yes, it will work with any standard WordPress theme.
 5. MyCloud saved items
 
 == Changelog ==
+
+= 1.1.6 - 20-12-2020 =
+
+Fixed: Search bar not working properly inside Elementor Editor
+Fixed: Item Previews not working properly
+Fixed: Items insertion failure from Preview page
+Few minor bug fix and improvements
 
 = 1.1.5 - 09-12-2020 =
 

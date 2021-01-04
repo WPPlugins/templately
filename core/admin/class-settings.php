@@ -28,7 +28,7 @@ class Settings {
             'Templately',
             'delete_posts',
             'templately',
-            array(__CLASS__, 'display'), 
+            array(__CLASS__, 'display'),
             TEMPLATELY_ASSETS . 'images/logo-icon.svg',
             '58.7'
         );

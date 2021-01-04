@@ -121,7 +121,9 @@ class Elementor {
 			'platform_exists' => array (
 				'gutenberg' => $this->platform_exists( 'gutenberg' ),
 				'elementor' => $this->platform_exists( 'elementor' ),
-			)
+			),
+			'current_url' => admin_url('admin.php?page=templately'),
+			'prettyurl' => $this->prettyurl(),
 		) );
 
 		if ( $hook !== 'admin' ) {
@@ -143,6 +145,18 @@ class Elementor {
 				TEMPLATELY_URL . 'assets/css/templately.css', [ 'templately-poppins' ], TEMPLATELY_VERSION
 			);
 		}
+	}
+
+	public function prettyurl(){
+		if( isset( $_GET['t_route'] ) && ! empty( $_GET['t_route'] ) ) {
+			$t_route = trim( $_GET['t_route'] );
+			if( isset( $_GET['preview'] ) && $_GET['preview'] == true ) {
+				$t_route .= '?preview=true';
+			}
+
+			return $t_route;
+		}
+		return '';
 	}
 
 	/**

@@ -5,7 +5,7 @@ Tags: templates, elementor, template-cloud, template, clouds, elementor template
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 5.6
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -111,6 +111,12 @@ Yes, it will work with any standard WordPress theme.
 5. MyCloud saved items
 
 == Changelog ==
+
+= 1.1.7 - 04-01-2021 =
+
+Added: Pretty URL in the Templately Dashboard for all items
+Fixed: Search option for Workspace not working properly
+Few minor bug fix and improvements
 
 = 1.1.6 - 20-12-2020 =
 
@@ -228,4 +234,4 @@ Few minor bug fix and improvements
 
 
 == Upgrade Notice ==
-
+Regular update, please stay up to date.

@@ -39,7 +39,7 @@ class DB {
 	 * @param string $meta_key
 	 * @param mixed $meta_value
 	 */
-	public static function update_user_meta( $user_id = 0, $meta_key, $meta_value ) {
+	public static function update_user_meta( $user_id, $meta_key, $meta_value ) {
 
 		if ( ! $user_id ) {
 			$user_id = get_current_user_id();
@@ -62,7 +62,7 @@ class DB {
 	 * @param string $meta_key
 	 * @param bool $single
 	 */
-	public static function get_user_meta( $user_id = 0, $meta_key, $default = false, $single = true ) {
+	public static function get_user_meta( $user_id, $meta_key, $default = false, $single = true ) {
 
 		if ( ! $user_id ) {
 			$user_id = get_current_user_id();

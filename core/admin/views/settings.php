@@ -1,6 +1,6 @@
 <div class="templately-admin-body">
     <div id="templatelyAdmin">
-        <div class="templately-admin-preloader" style="padding: 100px;box-sizing: border-box;text-align: center;">
+        <div class="templately-admin-preloader" style="padding: 100px;min-height: 100%;box-sizing: border-box;text-align: center;">
             <img src="<?php echo TEMPLATELY_ASSETS . 'images/loading-logo.gif'; ?>" alt="">
         </div>
     </div>

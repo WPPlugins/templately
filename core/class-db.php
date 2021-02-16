@@ -31,7 +31,12 @@ class DB {
 
 		return empty( $trimmed_key ) ? false : \update_option( $trimmed_key, $value, $autoload );
 	}
-
+	public static function set_transient( $key, $value, $expiration = DAY_IN_SECONDS ){
+		return set_transient( $key, $value, $expiration );
+	}
+	public static function get_transient( $key ){
+		return get_transient( $key );
+	}
 	/**
 	 * Update|Set user meta.
 	 *
@@ -128,7 +133,7 @@ class DB {
 	 * @return void
 	 */
 	public static function update_user_specific_login_meta( $meta_key, $value ) {
-		return Login::get_link_my_account() != '' && Login::get_link_my_account() ? self::update_user_meta( get_current_user_id(), $meta_key, $value ) : self::update_option( $meta_key, $value );
+		return Login::get_link_my_account() ? self::update_user_meta( get_current_user_id(), $meta_key, $value ) : self::update_option( $meta_key, $value );
 	}
 
 	/**
@@ -138,7 +143,7 @@ class DB {
 	 * @return mixed
 	 */
 	public static function get_user_specific_login_meta( $meta_key, $default = false, $single = true ) {
-		return Login::get_link_my_account() != '' && Login::get_link_my_account() ? self::get_user_meta( get_current_user_id(), $meta_key, $default, $single ) : self::get_option( $meta_key, $default );
+		return Login::get_link_my_account() ? self::get_user_meta( get_current_user_id(), $meta_key, $default, $single ) : self::get_option( $meta_key, $default );
 	}
 
 	/**
@@ -148,7 +153,7 @@ class DB {
 	 * @return mixed
 	 */
 	public static function delete_user_specific_login_meta( $meta_key ) {
-		return Login::get_link_my_account() != '' && Login::get_link_my_account() ? self::delete_user_meta( get_current_user_id(), $meta_key ) : self::delete_option( $meta_key );
+		return Login::get_link_my_account() ? self::delete_user_meta( get_current_user_id(), $meta_key ) : self::delete_option( $meta_key );
 	}
 
 }

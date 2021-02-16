@@ -69,6 +69,7 @@ final class Plugin {
         Installer::init();
         self::$plugin_name = 'templately';
         $this->admin = Admin::get_instance();
+        REST::get_instance();
         $this->elementor = Elementor::get_instance();
         Loader::add_action('admin_init', $this, 'migrate');
         self::run();
@@ -98,6 +99,14 @@ final class Plugin {
                 if( \current_user_can('manage_options') ) {
                     \update_option( '_templately_user_login_choice', ['choice' => true, 'id' => \get_current_user_id() ] );
                 }
+            }
+        }
+        if( \version_compare(TEMPLATELY_VERSION, \get_option('_templately_migrate', '1.2.0'), '=') && ! \get_option('_templately_verification_migrate', false ) ) {
+            if( DB::get_user_specific_login_meta( '_templately_connected', false ) ) {
+                \update_option( '_templately_verification_migrate', true );
+                $user_data = DB::get_user_specific_login_meta('_templately_connect_data');
+                $user_data['is_verified'] = true;
+                DB::update_user_specific_login_meta( '_templately_connect_data', $user_data );
             }
         }
     }

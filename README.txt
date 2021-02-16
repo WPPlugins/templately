@@ -1,11 +1,11 @@
-=== Templately - Templates Cloud for Elementor & Gutenberg ===
+=== Templately - Templates Cloud for Elementor & Gutenberg : 1000+ Free Designs! ===
 Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, shadab109, mahfuz01
 Donate link: https://templately.com
 Tags: templates, elementor, template-cloud, template, clouds, elementor templates, gutenberg, gutenberg templates, wordpress cloud, cloud backup
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 5.6
-Stable tag: 1.1.8
+Stable tag: 1.2.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -54,7 +54,7 @@ Create conversion optimized landing pages for every niche using the Templately P
 
 ## 🚀 BACKED BY A TRUSTED TEAM ##
 
-This Templates Cloud is brought to you by the team behind [WPDeveloper](https://wpdeveloper.net), a dedicated marketplace for WordPress, trusted by over 2,500,000+ happy users.
+This Templates Cloud is brought to you by the team behind [WPDeveloper](https://wpdeveloper.net), a dedicated marketplace for WordPress, trusted by over 3,000,000+ happy users.
 
 ## 👨‍💻 DOCUMENTATION AND SUPPORT ##
 
@@ -71,7 +71,7 @@ This Templates Cloud is brought to you by the team behind [WPDeveloper](https://
 
 If you like Templately, then consider checking out our other WordPress Plugins:
 
-- 🔝 [Essential Addons For Elementor](https://wordpress.org/plugins/essential-addons-for-elementor-lite/) – Most popular Elementor extensions with 800,000+ active users in the WordPress repository.
+- 🔝 [Essential Addons For Elementor](https://wordpress.org/plugins/essential-addons-for-elementor-lite/) – Most popular Elementor extensions with 900,000+ active users in the WordPress repository.
 - 🔔 [NotificationX](https://notificationx.com/) – Best Social Proof & FOMO Marketing Solution to increase conversion rates.
 - ⏰ [WP Scheduled Posts](https://wordpress.org/plugins/wp-scheduled-posts/) – Complete solution for WordPress Post Scheduling to manage schedules through an editorial calendar.
 - 📄 [EmbedPress](https://wordpress.org/plugins/embedpress/): EmbedPress lets you embed videos, images, posts, audio, maps and upload PDF, DOC, PPT & all other types of content into your WordPress site with one-click and showcase it beautifully for the visitors.
@@ -110,9 +110,20 @@ Yes, it will work with any standard WordPress theme.
 4. Importing templates from MyCloud
 5. MyCloud saved items
 
-
 == Changelog ==
 
+= 1.2.0 - 15-02-2021 =
+
+Added: Download Button for Cloud Item, WorkSpace Item
+Added: Grid View for Cloud Items, WorkSpace Items.
+Added: Copy for Shared WorkSpace Item.
+Added: Messages for Clouds for Unverified Users.
+Added: Some UI Changes
+Fixed: PreLoader on insertion
+Fixed: Auto logged out for Unverified Users.
+Fixed: Tags Filter Issue
+Fixed: My WorkSpace dropdown css issue.
+Fixed: Lots of UI Issues.
 
 = 1.1.8 - 17-01-2021 =
 
@@ -120,7 +131,7 @@ Tweaked: Minor changes in the Dashboard UI
 Fixed: Missing insert icon for all blocks
 Few minor bug fix and improvements
 
-= 1.1.7 - 04-01-2021 =
+= 1.1.7 - 28-12-2020 =
 
 Added: Pretty URL in the Templately Dashboard for all items
 Fixed: Search option for Workspace not working properly
@@ -242,5 +253,4 @@ Few minor bug fix and improvements
 
 
 == Upgrade Notice ==
-[Minor Update] Bugfix and improvement.
-
+[Major Update] Must Update.

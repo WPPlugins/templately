@@ -89,6 +89,8 @@ class Elementor {
 		\wp_localize_script( 'templately-editor', 'TemplatelyAdmin', array (
 			'url'             => \home_url( '/' ),
 			'site_url'        => \home_url( '/' ),
+			'api_nonce'       => \wp_create_nonce( 'wp_rest' ),
+			'rest_url'        => get_rest_url() . 'templately/v1/',
 			'ip_address'      => $this->get_ip(),
 			'nonce'           => \wp_create_nonce( 'templately_nonce' ),
 			'platform'        => $this->editor_platform(),
@@ -124,6 +126,7 @@ class Elementor {
 			),
 			'current_url' => admin_url('admin.php?page=templately'),
 			'prettyurl' => $this->prettyurl(),
+			'items_count' => API::get_items_count()
 		) );
 
 		if ( $hook !== 'admin' ) {

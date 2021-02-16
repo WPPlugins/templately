@@ -4,7 +4,6 @@ namespace Templately;
 
 use Elementor\Plugin as ElementorPlugin;
 use Elementor\TemplateLibrary\Source_Local;
-use WPForms\Logger\Log;
 
 class API {
 	/**
@@ -181,7 +180,6 @@ class API {
 		// send success message to api.
 		Helper::send_success( $data );
 	}
-
 	/**
 	 * Collect IP from request.
 	 */
@@ -256,7 +254,60 @@ class API {
 
 		return $saved_template;
 	}
-
+	public static function get_items_count(){
+		$trigger_time = DB::get_transient( 'templately_trigger' );
+		if( $trigger_time !== false ) {
+			$defaults = [
+				'items' => [
+					'total' => '1012',
+					'starter' => '696',
+					'pro' => '316',
+				],
+				'blocks' => [
+					'total' => '417',
+					'starter' => '304',
+					'pro' => '113',
+				],
+				'pages' => [
+					'total' => '595',
+					'starter' => '392',
+					'pro' => '203',
+				],
+				'packs' => [
+					'total' => '109',
+					'starter' => '78',
+					'pro' => '31',
+				],
+			];
+			return DB::get_option( '_templately_item_counts', $defaults );
+		}
+		$data  = Query::get( '{ getCounts{ key, value } }' );
+		if ( is_wp_error( $data ) ) {
+			Helper::send_error( $data->get_error_code() . ': ' . $data->get_error_message() );
+		}
+		if( isset( $data['data']['getCounts'] ) ) {
+			DB::set_transient( 'templately_trigger', true );
+			$new_array = [
+				'items' => [],
+				'blocks' => [],
+				'pages' => [],
+				'packs' => [],
+			];
+			array_walk( $data['data']['getCounts'], function( $item ) use ( &$new_array ) {
+				$new_key = explode('-', $item['key']);
+				if( count( $new_key ) === 2 ) {
+					if( isset( $new_array[ $new_key[1] ] )) {
+						$new_array[ $new_key[1] ] = array_merge( $new_array[ $new_key[1] ], [  $new_key[0] => $item['value'] ] );
+						$temp_array = $new_array[ $new_key[1] ];
+						unset( $temp_array['total'] );
+						$new_array[ $new_key[1] ]['total'] = array_sum( $temp_array );
+					}
+				}
+			});
+			DB::update_option('_templately_item_counts', $new_array );
+			return $new_array;
+		}
+	}
 	/**
 	 * Get all categories
 	 * @return void
@@ -344,12 +395,12 @@ class API {
 	 * @return void
 	 */
 	private function get_items( $type = 'items' ) {
-		$category_id  = isset( $_POST['category_id'] ) ? intval( $_POST['category_id'] ) : false;
 		$pagenum      = isset( $_POST['pagenum'] ) ? intval( $_POST['pagenum'] ) : 1;
 		$platform     = isset( $_POST['platform'] ) ? strtolower( $_POST['platform'] ) : 'elementor';
 		$per_page     = isset( $_POST['per_page'] ) ? intval( $_POST['per_page'] ) : 48;
 		$package_type = isset( $_POST['plan_type'] ) ? trim( strtolower( $_POST['plan_type'] ) ) : false;
 		$platform     = $platform === 'templately' ? 'elementor' : $platform;
+		$category_id  = isset( $_POST['category_id'] ) ? intval( $_POST['category_id'] ) : false;
 		$dependencies = isset( $_POST['dependencies'] ) ? json_encode( trim( $_POST['dependencies'] ) ) : false;
 		$tag_id       = isset( $_POST['tag_id'] ) ? json_encode( trim( $_POST['tag_id'] ) ) : false;
 
@@ -407,11 +458,21 @@ class API {
 		$platform = isset( $_POST['platform'] ) ? strtolower( $_POST['platform'] ) : 'elementor';
 		$platform = $platform === 'templately' ? 'elementor' : $platform;
 		$search   = isset( $_POST['search'] ) ? strtolower( $_POST['search'] ) : '';
+
+		$category_id  = isset( $_POST['category_id'] ) ? intval( $_POST['category_id'] ) : false;
+		$dependencies = isset( $_POST['dependencies'] ) ? json_encode( trim( $_POST['dependencies'] ) ) : false;
+		$tag_id       = isset( $_POST['tag_id'] ) ? json_encode( trim( $_POST['tag_id'] ) ) : false;
+		$types       = isset( $_POST['query_type'] ) ? trim( $_POST['query_type'] ) : 'block';
+
 		$query    = sprintf(
-			'{ getItemsAndPacks( page: %s, search: "%s", per_page: 48, platform: "%s" ) { data { id, name, rating, type, slug, favourite_count, thumbnail, price, author{ display_name, name, joined }, category{ id, name } } } }',
+			'{ getItemsAndPacks( page: %s, search: "%s", per_page: 48, platform: "%s", query_type: "%s", %s%s%s ) { data { id, name, rating, type, slug, favourite_count, thumbnail, price, author{ display_name, name, joined }, category{ id, name } } } }',
 			$pagenum,
 			$search,
-			esc_attr( $platform )
+			esc_attr( $platform ),
+			$types,
+			$category_id !== false && $category_id !== 'all' ?  "category_id: $category_id," : '',
+			$dependencies !== false ?  "dependencies: $dependencies," : '',
+			! empty( $tag_id ) ?  "tag_id: $tag_id" : '',
 		);
 
 		$data = Query::get( $query );
@@ -546,6 +607,9 @@ class API {
 		}
 		if ( isset( $default_args['file_type'] ) && $default_args['file_type'] === 'gutenberg' ) {
 			$template = self::get_template_content( $default_args );
+			if( is_string( $template )) {
+				$template = \json_decode( \wp_unslash( $template ), true );
+			}
 		}
 		if ( isset( $default_args['file_type'] ) && $default_args['file_type'] === 'elementor' ) {
 			$importer = new Importer;
@@ -564,7 +628,7 @@ class API {
 				Helper::send_error( __( "Data has to be an array.", 'templately' ) );
 			}
 			if ( ! isset( $data['content'] ) || ( isset( $data['content'] ) && empty( $data['content'] ) ) ) {
-				Helper::send_error( __( "There is no data to insert.", 'templately' ) );
+				Helper::send_error( __( "There is no data to push.", 'templately' ) );
 			}
 		}
 
@@ -621,7 +685,8 @@ class API {
 				Helper::send_error( __( 'ID not found to push the item in cloud.', 'templately' ) );
 			}
 			$data = Query::getFromLibrary( $id );
-			if ( ! empty( $data ) && isset( $data['content'] ) && ! empty( $data['content'] ) ) {
+			
+			if ( ! empty( $data ) && isset( $data['content'] ) ) {
 				$name       = \get_the_title( $id );
 				$args['id'] = $id;
 
@@ -770,20 +835,20 @@ class API {
 
 		$query = '';
 		if ( $type === 'block' ) {
-			$query = '{ items( slug: "' . $slug . '" ) { data { slug, rating, type, downloads, dependencies{ id, icon, name, slug, is_pro, link, plugin_file, plugin_original_slug }, live_url, name, id, retina_ready, documentation_ready, features, favourite_count, thumbnail, price, pack{ name, slug }, author{ display_name, name, profile_photo, joined }, tags{ name }, category{ name, id } } } }';
+			$query = '{ items( slug: "' . $slug . '" ) { data { slug, rating, type, downloads, dependencies{ id, icon, name, slug, is_pro, link, plugin_file, plugin_original_slug }, live_url, name, id, retina_ready, documentation_ready, features, favourite_count, thumbnail, price, pack{ name, slug }, author{ display_name, name, profile_photo, joined }, tags{ name, id }, category{ name, id } } } }';
 		}
 		if ( $type === 'pack' ) {
 			$query = '{
                 packs( slug: "' . $slug . '" ) {
-                    data { name, id, slug, rating, downloads, favourite_count, thumbnail, price, author{ display_name, name, profile_photo, joined }, tags{ name }, category{ name },
+                    data { name, id, slug, rating, downloads, favourite_count, thumbnail, price, author{ display_name, name, profile_photo, joined }, tags{ name, id }, category{ name, id },
                     items {
-                        slug, type, live_url, name, downloads, rating, id, dependencies{ id, icon, name, slug, is_pro, link, plugin_file, plugin_original_slug }, retina_ready, documentation_ready, features, favourite_count, thumbnail, price, pack{ name, slug }, author{ display_name, name, profile_photo, joined }, tags{ name }, category{ name, id } } }
+                        slug, type, live_url, name, downloads, rating, id, dependencies{ id, icon, name, slug, is_pro, link, plugin_file, plugin_original_slug }, retina_ready, documentation_ready, features, favourite_count, thumbnail, price, pack{ name, slug }, author{ display_name, name, profile_photo, joined }, tags{ name, id }, category{ name, id } } }
                 }
             }';
 		}
 
 		if ( $type === 'page' ) {
-			$query = '{ pages( slug: "' . $slug . '" ) { data { slug, type, rating, downloads, dependencies{ id, icon, name, slug, is_pro, link, plugin_file, plugin_original_slug }, live_url, name, id, retina_ready, documentation_ready, features, favourite_count, thumbnail, price,  pack{ name, slug }, author{ display_name, name, joined, profile_photo }, tags{ name }, category{ name, id } } } }';
+			$query = '{ pages( slug: "' . $slug . '" ) { data { slug, type, rating, downloads, dependencies{ id, icon, name, slug, is_pro, link, plugin_file, plugin_original_slug }, live_url, name, id, retina_ready, documentation_ready, features, favourite_count, thumbnail, price,  pack{ name, slug }, author{ display_name, name, joined, profile_photo }, tags{ name, id }, category{ name, id } } } }';
 		}
 
 		$data = Query::get( $query );
@@ -937,12 +1002,11 @@ class API {
 	public function login_user() {
 		$errors  = [];
 
-		$global_signin = filter_var( $_POST['global_signin'], FILTER_VALIDATE_BOOLEAN);
-
-		if( ! $global_signin ) {
-			Login::set_link_my_account();
-		}else {
+		$global_signin = isset( $_POST['global_signin'] ) ? filter_var( $_POST['global_signin'], FILTER_VALIDATE_BOOLEAN) : false;
+		if( $global_signin ) {
 			Login::set_user_login_choice( get_current_user_id(), $global_signin );
+		} else {
+			Login::set_link_my_account();
 		}
 
 		$withApi = isset( $_POST['withApi'] ) ? trim( $_POST['withApi'] ) === 'true' : false;
@@ -953,7 +1017,7 @@ class API {
 				$errors['api_key'] = __( 'API Key Field Cannot be Empty.', 'templately' );
 			}
 			$query = \sprintf(
-				'mutation{ connectWithApiKey( api_key : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, first_name, last_name, name, profile_photo, api_key, my_cloud { limit, usages, name, last_pushed, files{ data { id, name, thumbnail, medium_thumbnail, preview }, current_page, total_page }}, email, favourites { id, type }, joined, plan, plan_expire_at }}}',
+				'mutation{ connectWithApiKey( api_key : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, first_name, last_name, name, profile_photo, is_verified, api_key, my_cloud { limit, usages, name, last_pushed, files{ data { id, name, thumbnail, medium_thumbnail, preview }, current_page, total_page }}, email, favourites { id, type }, joined, plan, plan_expire_at }}}',
 				$api_key,
 				\home_url( '/' ),
 				self::get_ip()
@@ -968,7 +1032,7 @@ class API {
 				$errors['password'] = __( 'Password Field Cannot be Empty.', 'templately' );
 			}
 			$query = \sprintf(
-				'mutation{ connect( email : "%s", password : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, first_name, last_name, name, plan, plan_expire_at, profile_photo, api_key, email, favourites { id, type }, joined, my_cloud { limit, usages, name, last_pushed, files{ data { id, name, thumbnail, medium_thumbnail, preview }, current_page, total_page }}}}}',
+				'mutation{ connect( email : "%s", password : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, first_name, last_name, name, plan, plan_expire_at, profile_photo, is_verified, api_key, email, favourites { id, type }, joined, my_cloud { limit, usages, name, last_pushed, files{ data { id, name, thumbnail, medium_thumbnail, preview }, current_page, total_page }}}}}',
 				$email,
 				$password,
 				\home_url( '/' ),
@@ -1007,6 +1071,13 @@ class API {
 		$errors     = [];
 		$first_name = sanitize_text_field( trim( $_POST['first_name'] ) );
 		$last_name  = sanitize_text_field( trim( $_POST['last_name'] ) );
+
+		if( Login::already_signedin_globally() ) {
+			Login::set_link_my_account();
+		} else {
+			Login::set_user_login_choice( get_current_user_id(), true );
+		}
+
 		if ( empty( $first_name ) ) {
 			$errors['first_name'] = __( 'First Name Can\'t be Empty.', 'templately' );
 		}
@@ -1029,7 +1100,7 @@ class API {
 		}
 
 		$query        = \sprintf(
-			'mutation{ createUser( first_name : "%s", last_name : "%s", email : "%s", password : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, name, first_name, last_name, plan, plan_expire_at, profile_photo, api_key, email, joined}}}',
+			'mutation{ createUser( first_name : "%s", last_name : "%s", email : "%s", password : "%s", site_url : "%s", ip: "%s" ){ status, message, user { id, name, first_name, last_name, plan, plan_expire_at, profile_photo, api_key, email, joined, is_verified}}}',
 			$first_name,
 			$last_name,
 			$email,
@@ -1110,6 +1181,9 @@ class API {
 			if ( isset( $user_data['user'], $user_data['user']['joined'] ) ) {
 				$userState['joined'] = sanitize_text_field( $user_data['user']['joined'] );
 			}
+			if ( isset( $user_data['user'], $user_data['user']['is_verified'] ) ) {
+				$userState['is_verified'] = sanitize_text_field( $user_data['user']['is_verified'] );
+			}
 			if ( isset( $user_data['status'] ) ) {
 				$userState['status'] = sanitize_text_field( $user_data['status'] );
 			}
@@ -1139,6 +1213,7 @@ class API {
 
 			if ( $create_user ) {
 				$userState['is_verified'] = false;
+				$userState['is_global_login'] = Login::get_global_signed_in_by_user( get_current_user_id() );
 			}
 
 			DB::update_user_specific_login_meta( '_templately_api_key', $api_key );
@@ -1202,6 +1277,7 @@ class API {
 			if ( is_wp_error( $data ) ) {
 				Helper::send_error( $data->get_error_code() . ': ' . $data->get_error_message() );
 			}
+
 			if ( isset( $data['data'], $data['data']['myCloud'] ) ) {
 				$user_data           = DB::get_user_specific_login_meta( '_templately_connect_data', [] );
 				$user_data['clouds'] = $data['data']['myCloud'];
@@ -1213,6 +1289,7 @@ class API {
 				return $data['data']['myCloud']['files'];
 			} else {
 				// TODO: in future will be handled.
+				Helper::send_success( __( 'You have no items in your cloud.', 'templately' ) );
 			}
 		}
 		Helper::send_error( __( 'You have to logged in first via your admin dashboard.', 'templately' ) );
@@ -1248,8 +1325,17 @@ class API {
 	 */
 	protected function verification_done() {
 		$data = DB::get_user_specific_login_meta( '_templately_connect_data', [] );
-		if ( isset( $data['is_verified'] ) && $data['is_verified'] == false ) {
-			unset( $data['is_verified'] );
+		$api_key = DB::get_user_specific_login_meta( '_templately_api_key' );
+		$query = \sprintf('{ isVerifiedUser( api_key: "%s" ) }', $api_key);
+		$response = Query::get( $query );
+
+		if( is_wp_error($response) ){
+			Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
+		}
+
+		$data['is_verified'] = false;
+		if( isset($response['data'], $response['data']['isVerifiedUser']) && boolval($response['data']['isVerifiedUser']) ) {
+			$data['is_verified'] = true;
 		}
 
 		return DB::update_user_specific_login_meta( '_templately_connect_data', $data );
@@ -1417,43 +1503,6 @@ class API {
 		}
 		Helper::send_error( __( 'Something went wrong regarding create WorkSpace. Try again or contact with Templately Support.', 'templately' ) );
 	}
-
-	// protected function edit_workspace(){
-	//     $api_key = DB::get_option('_templately_api_key', false);
-	//     if( empty( $api_key ) ) {
-	//         Helper::send_error( __( 'You need to re-logged in.', 'templately' ) );
-	//     }
-	//     $id = isset( $_POST['id'] ) ? intval( $_POST['id'] ) : false;
-	//     if( $id === false ) {
-	//         Helper::send_error( __( 'Workspace not found.', 'templately' ) );
-	//     }
-
-	//     $name = ( isset( $_POST['name'] ) && ! empty( $_POST['name'] ) ) ? trim( $_POST['name'] ) : '';
-	//     $share_with = ( isset( $_POST['share_with'] ) && ! empty( $_POST['share_with'] ) ) ? trim( $_POST['share_with'] ) : '';
-	//     $remove = ( isset( $_POST['remove'] ) && ! empty( $_POST['remove'] ) ) ? trim( $_POST['remove'] ) : '';
-	//     $platform = ( isset( $_POST['platform'] ) && ! empty( $_POST['platform'] ) ) ? trim( $_POST['platform'] ) : 'elementor';
-
-	//     $query = sprintf(
-	//         'mutation { editWorkspace ( id: %s, api_key: "%s", name: "%s", share_with: "%s", remove: "%s", file_type: "%s" ){ status } }',
-	//         $id,
-	//         $api_key,
-	//         $name,
-	//         $share_with,
-	//         $remove,
-	//         $platform
-	//     );
-	//     $response = Query::get( $query );
-	//     if( is_wp_error( $response ) ) {
-	//         Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
-	//     }
-
-	//     if( isset( $response['data'], $response['data']['editWorkspace'], $response['data']['editWorkspace']['data'] ) ) {
-	//         return \json_decode( $response['data']['editWorkspace']['data'] );
-	//     }
-
-
-	//     Helper::send_error( __( 'Something went wrong regarding edit WorkSpace. Try again or contact with Templately Support.', 'templately' ) );
-	// }
 
 	protected function create_or_edit_workspace( $edit = false ) {
 		$api_key = DB::get_user_specific_login_meta( '_templately_api_key' );

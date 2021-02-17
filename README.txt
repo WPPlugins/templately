@@ -5,7 +5,7 @@ Tags: templates, elementor, template-cloud, template, clouds, elementor template
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 5.6
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -110,9 +110,13 @@ Yes, it will work with any standard WordPress theme.
 4. Importing templates from MyCloud
 5. MyCloud saved items
 
+
 == Changelog ==
 
-= 1.2.0 - 15-02-2021 =
+= 1.2.1 - 17-02-2021 =
+Fixed: PHP 5.6 compatibility issue.
+
+= 1.2.0 - 16-02-2021 =
 
 Added: Download Button for Cloud Item, WorkSpace Item
 Added: Grid View for Cloud Items, WorkSpace Items.
@@ -131,7 +135,7 @@ Tweaked: Minor changes in the Dashboard UI
 Fixed: Missing insert icon for all blocks
 Few minor bug fix and improvements
 
-= 1.1.7 - 28-12-2020 =
+= 1.1.7 - 04-01-2021 =
 
 Added: Pretty URL in the Templately Dashboard for all items
 Fixed: Search option for Workspace not working properly
@@ -253,4 +257,5 @@ Few minor bug fix and improvements
 
 
 == Upgrade Notice ==
+
 [Major Update] Must Update.

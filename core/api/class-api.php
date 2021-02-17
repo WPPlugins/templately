@@ -472,7 +472,7 @@ class API {
 			$types,
 			$category_id !== false && $category_id !== 'all' ?  "category_id: $category_id," : '',
 			$dependencies !== false ?  "dependencies: $dependencies," : '',
-			! empty( $tag_id ) ?  "tag_id: $tag_id" : '',
+			! empty( $tag_id ) ?  "tag_id: $tag_id" : ''
 		);
 
 		$data = Query::get( $query );
@@ -685,7 +685,7 @@ class API {
 				Helper::send_error( __( 'ID not found to push the item in cloud.', 'templately' ) );
 			}
 			$data = Query::getFromLibrary( $id );
-			
+
 			if ( ! empty( $data ) && isset( $data['content'] ) ) {
 				$name       = \get_the_title( $id );
 				$args['id'] = $id;

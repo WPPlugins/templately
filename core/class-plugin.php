@@ -93,15 +93,15 @@ final class Plugin {
      * @return void
      */
     public static function migrate(){
-        if( \version_compare(TEMPLATELY_VERSION, \get_option('_templately_migrate', '1.1.4'), '>') ) {
-            \update_option( '_templately_migrate', TEMPLATELY_VERSION );
+        $templately_old_version = \get_option('_templately_migrate' );
+        if( \version_compare(TEMPLATELY_VERSION, $templately_old_version, '>') && \version_compare($templately_old_version, '1.1.4', '=') ) {
             if( \get_option( '_templately_connected', false ) ) {
                 if( \current_user_can('manage_options') ) {
                     \update_option( '_templately_user_login_choice', ['choice' => true, 'id' => \get_current_user_id() ] );
                 }
             }
         }
-        if( \version_compare(TEMPLATELY_VERSION, \get_option('_templately_migrate', '1.2.0'), '=') && ! \get_option('_templately_verification_migrate', false ) ) {
+        if( \version_compare(TEMPLATELY_VERSION, '1.2.0', '=') && ! \get_option('_templately_verification_migrate', false ) ) {
             if( DB::get_user_specific_login_meta( '_templately_connected', false ) ) {
                 \update_option( '_templately_verification_migrate', true );
                 $user_data = DB::get_user_specific_login_meta('_templately_connect_data');
@@ -109,6 +109,15 @@ final class Plugin {
                 DB::update_user_specific_login_meta( '_templately_connect_data', $user_data );
             }
         }
+
+        if( \version_compare(TEMPLATELY_VERSION, '1.2.2', '=') && \version_compare($templately_old_version, '1.2.2', '<') ) {
+            DB::delete_option('_templately_dependencies');
+            DB::delete_option('_templately_tags');
+            DB::delete_option('_templately_categories');
+        }
+
+        // SET VERSION
+        \update_option( '_templately_migrate', TEMPLATELY_VERSION );
     }
     /**
      * Get Plugin Name or You can say Text Domain

@@ -255,38 +255,40 @@ class API {
 		return $saved_template;
 	}
 	public static function get_items_count(){
-		$trigger_time = DB::get_transient( 'templately_trigger' );
-		if( $trigger_time !== false ) {
-			$defaults = [
-				'items' => [
-					'total' => '1012',
-					'starter' => '696',
-					'pro' => '316',
-				],
-				'blocks' => [
-					'total' => '417',
-					'starter' => '304',
-					'pro' => '113',
-				],
-				'pages' => [
-					'total' => '595',
-					'starter' => '392',
-					'pro' => '203',
-				],
-				'packs' => [
-					'total' => '109',
-					'starter' => '78',
-					'pro' => '31',
-				],
-			];
-			return DB::get_option( '_templately_item_counts', $defaults );
+		$templately_item_counts = DB::get_transient( 'templately_item_counts' );
+		if( $templately_item_counts !== false ) {
+			return $templately_item_counts;
 		}
+
+		$defaults = [
+			'items' => [
+				'total' => '1153',
+				'starter' => '781',
+				'pro' => '372',
+			],
+			'blocks' => [
+				'total' => '473',
+				'starter' => '337',
+				'pro' => '136',
+			],
+			'pages' => [
+				'total' => '680',
+				'starter' => '444',
+				'pro' => '236',
+			],
+			'packs' => [
+				'total' => '128',
+				'starter' => '89',
+				'pro' => '39',
+			],
+		];
+
 		$data  = Query::get( '{ getCounts{ key, value } }' );
 		if ( is_wp_error( $data ) ) {
-			Helper::send_error( $data->get_error_code() . ': ' . $data->get_error_message() );
+			DB::set_transient('templately_item_counts', $defaults );
+			return $defaults;
 		}
 		if( isset( $data['data']['getCounts'] ) ) {
-			DB::set_transient( 'templately_trigger', true );
 			$new_array = [
 				'items' => [],
 				'blocks' => [],
@@ -304,7 +306,7 @@ class API {
 					}
 				}
 			});
-			DB::update_option('_templately_item_counts', $new_array );
+			DB::set_transient('templately_item_counts', $new_array );
 			return $new_array;
 		}
 	}
@@ -313,11 +315,9 @@ class API {
 	 * @return void
 	 */
 	public static function get_categories() {
-		$trigger_time = DB::get_option( '_templately_trigger', false );
-		if ( $trigger_time !== false && ( ! $trigger_time < current_time( 'timestamp' ) ) ) {
-			$new_category_list = DB::get_option( '_templately_categories', [] );
-
-			return $new_category_list;
+		$categories = DB::get_transient( 'templately_categories' );
+		if ( $categories !== false ) {
+			return $categories;
 		}
 		$query = '{ groupedCategories { item_categories { id, name, parent }, page_categories{ id, name, parent }, pack_categories{ id, name, parent } } }';
 		$data  = Query::get( $query );
@@ -358,15 +358,13 @@ class API {
 			}
 		}
 
-		// update the trigger time.
-		DB::update_option( '_templately_trigger', strtotime( "+1day" ) );
-		DB::update_option( '_templately_categories', $new_category_list );
+		DB::set_transient( 'templately_categories', $new_category_list );
 
 		return $new_category_list;
 	}
 
 	public function get_dependencies() {
-		$dependencies = DB::get_option( '_templately_dependencies', false );
+		$dependencies = DB::get_transient( 'templately_dependencies' );
 		if ( $dependencies !== false ) {
 			return $dependencies;
 		}
@@ -379,7 +377,7 @@ class API {
 			Helper::send_error( $data['errors'][0]['message'] );
 		}
 		if ( isset( $data['data'], $data['data']['dependencies'] ) ) {
-			DB::update_option( '_templately_dependencies', $data['data']['dependencies'] );
+			DB::set_transient( 'templately_dependencies', $data['data']['dependencies'] );
 
 			return $data['data']['dependencies'];
 		}
@@ -873,13 +871,12 @@ class API {
 		Helper::send_error( __( 'Something went wrong!', 'templately' ) );
 	}
 
-
 	/**
 	 * This Method is responsible for Get Items tag from Server.
 	 * @return void
 	 */
 	protected function get_tags() {
-		$tags = DB::get_option( '_templately_tags', false );
+		$tags = DB::get_transient( 'templately_tags' );
 		if ( $tags !== false ) {
 			return $tags;
 		}
@@ -892,7 +889,7 @@ class API {
 		}
 
 		if ( isset( $data['data'], $data['data']['tags'] ) ) {
-			DB::update_option( '_templately_tags', $data['data']['tags'] );
+			DB::set_transient( 'templately_tags', $data['data']['tags'] );
 
 			return $data['data']['tags'];
 		}
@@ -1301,7 +1298,7 @@ class API {
 	 */
 	protected function logout() {
 		DB::delete_option( '_templately_trigger' );
-		DB::delete_option( '_templately_dependencies' );
+		DB::delete_transient( 'templately_dependencies' );
 		DB::delete_option( '_templately_connect_email' );
 
 		DB::delete_user_specific_login_meta( '_templately_connected' );
@@ -1315,7 +1312,7 @@ class API {
 			Login::delete_link_my_account();
 		}
 
-		DB::delete_option( '_templately_categories' );
+		DB::delete_transient( 'templately_categories' );
 		DB::delete_option( '_templately_cloud_map' );
 		Helper::send_success( __( 'Logged Out', 'templately' ) );
 	}

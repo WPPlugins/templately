@@ -3,9 +3,9 @@ Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, shadab
 Donate link: https://templately.com
 Tags: templates, elementor, template-cloud, template, clouds, elementor templates, gutenberg, gutenberg templates, wordpress cloud, cloud backup
 Requires at least: 5.0
-Tested up to: 5.6
+Tested up to: 5.7.1
 Requires PHP: 5.6
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -112,6 +112,10 @@ Yes, it will work with any standard WordPress theme.
 
 
 == Changelog ==
+
+= 1.2.2 - 20-04-2021 =
+Fixed: JS Uncaught ERROR issue.
+Few minor bug fix and improvements
 
 = 1.2.1 - 17-02-2021 =
 Fixed: PHP 5.6 compatibility issue.

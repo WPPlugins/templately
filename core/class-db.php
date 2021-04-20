@@ -37,6 +37,9 @@ class DB {
 	public static function get_transient( $key ){
 		return get_transient( $key );
 	}
+	public static function delete_transient( $key ){
+		return \delete_transient( $key );
+	}
 	/**
 	 * Update|Set user meta.
 	 *

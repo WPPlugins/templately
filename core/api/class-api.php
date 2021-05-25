@@ -40,7 +40,19 @@ class API {
 	public function __construct() {
 		Loader::add_action( 'wp_ajax_get_templately', $this, 'get_templately' );
 	}
-
+	/**
+	 * Checking the template eligibility for import.
+	 */
+	public function is_eligible_for_import( $template, $types = [ 'page', 'section' ] ){
+		if( ! \is_plugin_active( 'elementor-pro/elementor-pro.php' ) &&
+			isset( $template['type'] ) &&
+			! in_array( $template['type'], $types, true ) ) {
+			Helper::send_error( [
+				'message' => 'You have to install/activate <a href="http://wpdeveloper.net/go/elementor" target="_blank">Elementor PRO</a> to import ' . ucwords($template['type']) . ' Blocks.',
+				'type' => 'html'
+			] );
+		}
+	}
 	/**
 	 * Get API Key
 	 * @return void
@@ -790,6 +802,7 @@ class API {
 			$elementor_plugin              = new \stdClass();
 			$elementor_plugin->name        = __( 'Elementor', 'templately' );
 			$elementor_plugin->plugin_file = 'elementor/elementor.php';
+			$elementor_plugin->plugin_original_slug = 'elementor';
 			$elementor_plugin->slug        = 'elementor';
 			$elementor_plugin->is_pro      = false;
 			$not_active_plugin_list[]      = $elementor_plugin;
@@ -914,6 +927,11 @@ class API {
 			'editor_post_id' => false,
 			'item_id'        => $id
 		) );
+		/**
+		 * Checking the template eligibility for import.
+		 */
+		$this->is_eligible_for_import( $template );
+
 		$imported_template = $importer->import_templately( $template );
 		if ( is_wp_error( $imported_template ) ) {
 			Helper::send_error( 'Error Code: ' . $imported_template->get_error_code() . ', Message: ' . $imported_template->get_error_message() );
@@ -953,6 +971,10 @@ class API {
 			if ( ! empty( $title ) ) {
 				$template_data['page_title'] = $title;
 			}
+			/**
+			 * Checking the template eligibility for import.
+			 */
+			$this->is_eligible_for_import( $template_data );
 			$inserted_ID = $importer->create_page( $template_data );
 		}
 

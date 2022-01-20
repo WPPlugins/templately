@@ -2812,19 +2812,83 @@ div.templately-manage-accounts h1 {
       -ms-flex-align: center;
       align-items: center; }
       .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select {
-        display: block;
-        width: 100%; }
-        .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select input {
-          margin: 0px 8px 0 0px;
-          display: none; }
-        .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select input:checked + label {
-          color: #404e73; }
-          .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select input:checked + label::after {
+        display: -ms-flexbox;
+        display: flex;
+        width: 100%;
+        position: relative;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+        -ms-flex-align: center;
+        align-items: center; }
+        .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select::before {
+          position: absolute;
+          content: "";
+          left: 0;
+          top: 50%;
+          width: 12px;
+          height: 12px;
+          border-radius: 2px;
+          border: 1px solid #b6bdc7;
+          background: #fff;
+          margin-top: -7px; }
+        .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select[aria-checked='include']::before, .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select[aria-checked='mixed']::before {
+          background-color: #5d4fff;
+          border-color: #5d4fff; }
+        .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select > span.tri-state-all-checkbox {
+          cursor: pointer;
+          padding-left: 25px;
+          position: relative;
+          z-index: 9;
+          font-weight: 600;
+          font-size: 14px; }
+          .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select > span.tri-state-all-checkbox::before, .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select > span.tri-state-all-checkbox::after {
+            content: "";
+            position: absolute; }
+          .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select > span.tri-state-all-checkbox[aria-checked='include']::after {
             position: absolute;
-            content: ""; }
-          .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select input:checked + label::before {
-            border-color: #5d4fff;
-            background-color: #5d4fff; }
+            content: "";
+            -webkit-transform: rotate(45deg);
+            -ms-transform: rotate(45deg);
+            transform: rotate(45deg);
+            border-bottom: 2px solid #fff;
+            border-right: 2px solid #fff;
+            height: 8px;
+            width: 4px;
+            left: 4px;
+            top: 50%;
+            margin-top: -6px; }
+          .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select > span.tri-state-all-checkbox[aria-checked='exclude']::after, .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select > span.tri-state-all-checkbox[aria-checked='exclude']::before {
+            position: absolute;
+            content: "";
+            height: 12px;
+            width: 2px;
+            background-color: #d81c1c;
+            left: 6px;
+            top: 50%;
+            margin-top: -6px; }
+          .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select > span.tri-state-all-checkbox[aria-checked='exclude']::after {
+            -webkit-transform: rotate(45deg);
+            -ms-transform: rotate(45deg);
+            transform: rotate(45deg); }
+          .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select > span.tri-state-all-checkbox[aria-checked='exclude']::before {
+            -webkit-transform: rotate(-45deg);
+            -ms-transform: rotate(-45deg);
+            transform: rotate(-45deg); }
+          .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select > span.tri-state-all-checkbox[aria-checked='mixed']::before {
+            position: absolute;
+            content: "";
+            height: 12px;
+            width: 2px;
+            background-color: #fff;
+            left: 6px;
+            top: 50%;
+            margin-top: -6px; }
+          .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select > span.tri-state-all-checkbox[aria-checked='mixed']::before {
+            -webkit-transform: rotate(-45deg);
+            -ms-transform: rotate(-45deg);
+            transform: rotate(-45deg); }
+        .templately-modal-sidebar .templately-sidebar-dependency-filter .templately-sidebar-filter-head .templately-pro-batch-select > span.tsdf-actions {
+          display: inherit; }
     .templately-modal-sidebar .templately-sidebar-dependency-filter button.templately-filter-button {
       text-transform: uppercase;
       border-radius: 4px;
@@ -2848,56 +2912,6 @@ div.templately-manage-accounts h1 {
         border: 0; }
       .templately-modal-sidebar .templately-sidebar-dependency-filter button.templately-filter-button:hover {
         background-color: #6072ff; }
-    .templately-modal-sidebar .templately-sidebar-dependency-filter h4 {
-      color: #20292f;
-      font-weight: 500;
-      font-size: 14px;
-      margin: 0;
-      -ms-flex: 1 1;
-      flex: 1 1;
-      display: -ms-flexbox;
-      display: flex;
-      -ms-flex-align: center;
-      align-items: center; }
-      .templately-modal-sidebar .templately-sidebar-dependency-filter h4:hover {
-        cursor: pointer; }
-      .templately-modal-sidebar .templately-sidebar-dependency-filter h4 > span.tsdf-actions {
-        -ms-flex: 1 1;
-        flex: 1 1;
-        text-align: right;
-        display: -ms-flexbox;
-        display: flex;
-        -ms-flex-align: center;
-        align-items: center;
-        -ms-flex-pack: end;
-        justify-content: flex-end; }
-      .templately-modal-sidebar .templately-sidebar-dependency-filter h4 label {
-        position: relative; }
-        .templately-modal-sidebar .templately-sidebar-dependency-filter h4 label::before {
-          width: 14px;
-          height: 14px;
-          left: 0px;
-          top: 50%;
-          margin-top: -7px;
-          border-radius: 2px;
-          border: 1px solid #b6bdc7;
-          background: #fff;
-          content: "";
-          position: absolute; }
-        .templately-modal-sidebar .templately-sidebar-dependency-filter h4 label::after {
-          -webkit-transform: rotate(45deg);
-          -ms-transform: rotate(45deg);
-          transform: rotate(45deg);
-          border-bottom: 2px solid #ffffff;
-          border-right: 2px solid #ffffff;
-          height: 9px;
-          width: 5px;
-          left: 4px;
-          top: 50%;
-          margin-top: -6px; }
-        .templately-modal-sidebar .templately-sidebar-dependency-filter h4 label span {
-          margin-left: 25px;
-          display: inline-block; }
     .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list {
       height: 0;
       margin: 0;
@@ -2908,14 +2922,26 @@ div.templately-manage-accounts h1 {
       -o-transition: all 300ms ease 0s;
       transition: all 300ms ease 0s; }
       .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li {
-        padding-left: 25px;
-        margin-bottom: 15px; }
+        margin-bottom: 15px;
+        position: relative; }
+        .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li::before {
+          position: absolute;
+          content: "";
+          left: 0;
+          top: 50%;
+          width: 12px;
+          height: 12px;
+          border-radius: 2px;
+          border: 1px solid #b6bdc7;
+          background: #fff;
+          margin-top: -7px; }
         .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li input {
           margin-right: 5px;
           display: none; }
         .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li label {
+          padding-left: 25px;
           position: relative;
-          display: block;
+          display: inline-block;
           font-size: 14px;
           color: #6d7c90; }
           .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li label:hover {
@@ -2923,35 +2949,39 @@ div.templately-manage-accounts h1 {
           .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li label > span {
             margin-left: 22px;
             display: inline-block; }
-          .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li label::before {
-            content: "";
-            position: absolute; }
-          .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li label::before {
-            width: 12px;
-            height: 12px;
-            left: 0px;
-            top: 50%;
-            margin-top: -7px;
-            border-radius: 2px;
-            border: 1px solid #b6bdc7;
-            background: #fff; }
-          .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li label::after {
-            -webkit-transform: rotate(45deg);
-            -ms-transform: rotate(45deg);
-            transform: rotate(45deg);
-            border-bottom: 2px solid #ffffff;
-            border-right: 2px solid #ffffff;
-            height: 8px;
-            width: 4px;
-            left: 4px;
-            top: 50%;
-            margin-top: -6px; }
-        .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li input:checked + label::after {
+        .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li.tri-state-include::before {
+          background-color: #5d4fff;
+          border-color: #5d4fff; }
+        .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li.tri-state-include label::after {
           position: absolute;
-          content: ""; }
-        .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li input:checked + label::before {
-          border-color: #5d4fff;
-          background-color: #5d4fff; }
+          content: "";
+          -webkit-transform: rotate(45deg);
+          -ms-transform: rotate(45deg);
+          transform: rotate(45deg);
+          border-bottom: 2px solid #fff;
+          border-right: 2px solid #fff;
+          height: 8px;
+          width: 4px;
+          left: 4px;
+          top: 50%;
+          margin-top: -6px; }
+        .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li.tri-state-exclude label::after, .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li.tri-state-exclude label::before {
+          position: absolute;
+          content: "";
+          height: 12px;
+          width: 2px;
+          background-color: #d81c1c;
+          left: 6px;
+          top: 50%;
+          margin-top: -6px; }
+        .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li.tri-state-exclude label::after {
+          -webkit-transform: rotate(45deg);
+          -ms-transform: rotate(45deg);
+          transform: rotate(45deg); }
+        .templately-modal-sidebar .templately-sidebar-dependency-filter ul.templately-sidebar-dependency-filter-list li.tri-state-exclude label::before {
+          -webkit-transform: rotate(-45deg);
+          -ms-transform: rotate(-45deg);
+          transform: rotate(-45deg); }
     .templately-modal-sidebar .templately-sidebar-dependency-filter.tsdf-open {
       -webkit-transition: all 300ms ease 0s;
       -o-transition: all 300ms ease 0s;

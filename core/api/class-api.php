@@ -445,8 +445,9 @@ class API {
 		$package_type = isset( $_POST['plan_type'] ) ? trim( strtolower( $_POST['plan_type'] ) ) : false;
 		$platform     = $platform === 'templately' ? 'elementor' : $platform;
 		$category_id  = isset( $_POST['category_id'] ) ? intval( $_POST['category_id'] ) : false;
-		$dependencies = isset( $_POST['dependencies'] ) ? json_encode( trim( $_POST['dependencies'] ) ) : false;
+		$dependencies = isset( $_POST['dependencies'] ) ? trim( $_POST['dependencies'] ) : false;
 		$tag_id       = isset( $_POST['tag_id'] ) ? json_encode( trim( $_POST['tag_id'] ) ) : false;
+
 
 		switch ( $package_type ) {
 			case "all":
@@ -464,14 +465,14 @@ class API {
 		}
 
 		$query = sprintf(
-			'{ %s( %s page: %s, per_page: %s, platform: "%s"%s%s%s ) { total_page, current_page, data { id, name, rating, type, slug, favourite_count, %s thumbnail, price, author{ display_name, name, joined }, category{ id, name } } } }',
+			'{ %s( %s page: %s, per_page: %s, platform: "%s", %s%s%s ) { total_page, current_page, data { id, name, rating, type, slug, favourite_count, %s thumbnail, price, author{ display_name, name, joined }, category{ id, name } } } }',
 			$type,
 			( $category_id ) ? 'category_id: ' . $category_id . ',' : '',
 			$pagenum,
 			$per_page,
 			esc_attr( $platform ),
 			( $plan_type === 1 || $plan_type === false ) ? '' : "plan_type: $plan_type",
-			( $dependencies == false || $dependencies == '' ) ? '' : "dependencies: $dependencies",
+			( $dependencies == false || $dependencies == '' ) ? '' : 'dependencies: "'. $dependencies .'"',
 			( $tag_id === false ) ? '' : "tag_id: $tag_id",
 			( $type === 'packs' ) ? '' : 'dependencies{ id, name, slug, icon, is_pro, link, plugin_file, plugin_original_slug },'
 		);

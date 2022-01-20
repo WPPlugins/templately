@@ -3,9 +3,9 @@ Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, rahat8
 Donate link: https://templately.com
 Tags: templates, elementor, template-cloud, template, clouds, elementor templates, gutenberg, gutenberg templates, wordpress cloud, cloud backup
 Requires at least: 5.0
-Tested up to: 5.7
+Tested up to: 5.8
 Requires PHP: 5.6
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -112,6 +112,14 @@ Yes, it will work with any standard WordPress theme.
 
 
 == Changelog ==
+
+= 1.3.2 - 20-01-2022 =
+Added: Tri-State Dependency Actions for Filter ( include, exclude and nothing ).
+Fixed: Adding Template to My Cloud is not working.
+Fixed: WorkSpace Dropdown List Keeps Same if I switched to another WorkSpace.
+Fixed: Filter reset button not clearing the tags properly.
+Fixed: Cannot save the change in WordSpace.
+Few minor bug fix and improvements
 
 = 1.3.1 - 21-11-2021 =
 Added: Packs and pages support for Gutenberg.

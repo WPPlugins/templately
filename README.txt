@@ -1,11 +1,11 @@
-=== Templately - Templates Cloud for Elementor & Gutenberg : 1000+ Free Designs! ===
+=== Templately - Templates Cloud for Elementor & Gutenberg : 2000+ Free Designs! ===
 Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, rahat89, shadab109
 Donate link: https://templately.com
 Tags: templates, elementor, template-cloud, template, clouds, elementor templates, gutenberg, gutenberg templates, wordpress cloud, cloud backup
 Requires at least: 5.0
-Tested up to: 5.8
+Tested up to: 5.9
 Requires PHP: 5.6
-Stable tag: 1.3.2
+Stable tag: 1.3.3
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -35,9 +35,9 @@ Save your design templates in MyCloud storage and access all your Saved Template
 
 Create landing pages with Elementor, Gutenberg and boost up your page building experience to the next level.
 
-### 🔥 Over 1200 Elementor Templates Available Already ###
+### 🔥 Over 1800 Elementor Templates Available Already ###
 
-Elementor Template are easiest way to build website fast with te most popular pagebuilder, we have 1200+ available already.
+Elementor Template are easiest way to build website fast with the most popular pagebuilder, we have 1800+ templates available already.
 
 ### 👨‍💻 Super Friendly Support ###
 
@@ -113,12 +113,16 @@ Yes, it will work with any standard WordPress theme.
 
 == Changelog ==
 
+= 1.3.3 - 25-01-2022 =
+Fixed: Category filter issue.
+Few minor bug fix and improvements
+
 = 1.3.2 - 20-01-2022 =
 Added: Tri-State Dependency Actions for Filter ( include, exclude and nothing ).
 Fixed: Adding Template to My Cloud is not working.
 Fixed: WorkSpace Dropdown List Keeps Same if I switched to another WorkSpace.
 Fixed: Filter reset button not clearing the tags properly.
-Fixed: Cannot save the change in WordSpace.
+Fixed: Cannot save the change in WorkSpace.
 Few minor bug fix and improvements
 
 = 1.3.1 - 21-11-2021 =

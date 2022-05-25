@@ -1,4 +1,4 @@
-<?php 
+<?php
 namespace Templately;
 
 class RequirementInstaller {
@@ -18,17 +18,19 @@ class RequirementInstaller {
         return self::$_instance;
     }
     /**
-     * Some process take long time to execute 
+     * Some process take long time to execute
      * for that need to raise the limit.
      */
     public static function raise_limits() {
 		wp_raise_memory_limit( 'admin' );
-		if ( wp_is_ini_value_changeable( 'max_execution_time' ) ) {
+		if ( wp_is_ini_value_changeable( 'max_execution_time' ) && function_exists('ini_set') ) {
 			ini_set( 'max_execution_time', 0 );
 		}
-		@ set_time_limit( 0 );
+		if( function_exists('set_time_limit') ) {
+			@ set_time_limit( 0 );
+		}
 	}
-    
+
     public function install_plugin( $plugin_details ) {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		require_once ABSPATH . 'wp-admin/includes/file.php';

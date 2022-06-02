@@ -3587,7 +3587,11 @@ div.templately-manage-accounts h1 {
         overflow: hidden; }
         .templately-workspace-edit-modal .templately-wem-row .templately-wem-input.templately-new-shared > div > div {
           -ms-flex: 1 1;
-          flex: 1 1; }
+          flex: 1 1;
+          display: -ms-flexbox;
+          display: flex;
+          -ms-flex-align: center;
+          align-items: center; }
           .templately-workspace-edit-modal .templately-wem-row .templately-wem-input.templately-new-shared > div > div input {
             border: none; }
             .templately-workspace-edit-modal .templately-wem-row .templately-wem-input.templately-new-shared > div > div input:focus {

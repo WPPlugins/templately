@@ -120,6 +120,10 @@ final class Plugin {
             DB::delete_transient( 'templately_item_counts' );
         }
 
+        if( \version_compare(TEMPLATELY_VERSION, '1.3.5', '=') && \version_compare($templately_old_version, '1.3.5', '<') ) {
+            DB::delete_transient( 'templately_dependencies' );
+        }
+
         // SET VERSION
         \update_option( '_templately_migrate', TEMPLATELY_VERSION );
     }

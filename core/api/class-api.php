@@ -414,7 +414,7 @@ class API {
 		if ( $dependencies !== false ) {
 			return $dependencies;
 		}
-		$query = '{ dependencies{ id, name, icon, is_pro, platform } }';
+		$query = '{ dependencies{ id, name, icon, is_pro, platform, slug, plugin_file, plugin_original_slug } }';
 		$data  = self::$query->get( $query );
 		if ( is_wp_error( $data ) ) {
 			Helper::send_error( $data->get_error_code() . ': ' . $data->get_error_message() );
@@ -510,7 +510,7 @@ class API {
 		$types       = isset( $_POST['query_type'] ) ? trim( $_POST['query_type'] ) : 'block';
 
 		$query    = sprintf(
-			'{ getItemsAndPacks( page: %s, search: "%s", per_page: 48, platform: "%s", query_type: "%s", %s%s%s ) { data { id, name, rating, type, slug, favourite_count, thumbnail, price, author{ display_name, name, joined }, category{ id, name } } } }',
+			'{ getItemsAndPacks( page: %s, search: "%s", per_page: 48, platform: "%s", query_type: "%s", %s%s%s ) { data { id, name, rating, type, slug, favourite_count, thumbnail, price, author{ display_name, name, joined }, dependencies, category{ id, name } } } }',
 			$pagenum,
 			$search,
 			esc_attr( $platform ),

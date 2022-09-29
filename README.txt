@@ -5,7 +5,7 @@ Tags: templates, elementor, template-cloud, template, clouds, elementor template
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -54,7 +54,7 @@ Create conversion optimized landing pages for every niche using the Templately P
 
 ## 🚀 BACKED BY A TRUSTED TEAM ##
 
-This Templates Cloud is brought to you by the team behind [WPDeveloper](https://wpdeveloper.com), a dedicated marketplace for WordPress, trusted by over 3,000,000+ happy users.
+This Templates Cloud is brought to you by the team behind [WPDeveloper](https://wpdeveloper.com), a dedicated marketplace for WordPress, trusted by over 5 Million+ happy users.
 
 ## 👨‍💻 DOCUMENTATION AND SUPPORT ##
 
@@ -112,6 +112,11 @@ Yes, it will work with any standard WordPress theme.
 
 
 == Changelog ==
+
+= 1.3.6 - 07-07-2022 =
+Improvement: Added popup message when the MyCloud space is over for Starter plan.
+Fixed: Importing issue of downloaded file from MyCloud.
+Few minor bug fix and improvements
 
 = 1.3.5 - 02-06-2022 =
 Fixed: Dependency Check and Autoinstalling from Search Screen.

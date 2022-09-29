@@ -171,6 +171,18 @@ class REST {
             if( isset( $response['file_name'] ) ) {
                 require_once ABSPATH . '/wp-admin/includes/file.php';
                 $upload_dir = wp_upload_dir();
+
+                $file_content = \json_decode( $response['file'], true );
+
+                if( ! empty( $file_content ) && is_array( $file_content ) ) {
+                    $file_content['page_settings'] = ! empty( $file_content['page_settings'] ) ? $file_content['page_settings'] : [] ;
+                    $file_content['version']       = ! empty( $file_content['version'] ) ? $file_content['version'] : '0.1';
+                    $file_content['type']          = ! empty( $file_content['type'] ) ? $file_content['type'] : 'section';
+                    $file_content['title']         = ! empty( $file_content['title'] ) ? $file_content['title'] : \basename( $response['file_name'], '.json' );
+                }
+
+                $file_content = \json_encode( $file_content );
+
                 $file_name = 'templately-tmp.json';
                 $templately_temp_file = $upload_dir['basedir'] . DIRECTORY_SEPARATOR . $file_name;
                 if ( \file_exists( $templately_temp_file ) ) {
@@ -178,7 +190,7 @@ class REST {
                 }
                 $templately_temp_file_url = $upload_dir['baseurl'] . DIRECTORY_SEPARATOR . $file_name;
                 $handle = fopen( $templately_temp_file, 'x+' );
-                fwrite( $handle, $response['file'] );
+                fwrite( $handle, $file_content );
                 fclose( $handle );
                 $response['fileURL'] = $templately_temp_file_url;
             }

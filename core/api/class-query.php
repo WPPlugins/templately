@@ -7,6 +7,10 @@ use wp_remote_retrieve_response_message;
 use wp_remote_retrieve_body;
 use WP_REST_Response;
 
+use Elementor\DB;
+use Elementor\Plugin;
+use Elementor\TemplateLibrary\Source_Local as Local;
+
 class Query {
     private static $url = 'https://app.templately.com/api/plugin';
 
@@ -97,12 +101,19 @@ class Query {
         return $response;
     }
 
-    public static function getFromLibrary( $id ){
-        $local = new \Elementor\TemplateLibrary\Source_Local();
-        $content = $local->get_data( [
-			'template_id' => $id
-        ] );
-        return $content;
+    public static function getFromLibrary( $template_id ){
+        $document = Plugin::$instance->documents->get( $template_id );
+		$template_data = $document->get_export_data();
+
+        $export_data = [
+			'content' => $template_data['content'],
+			'page_settings' => $template_data['settings'],
+			'version' => DB::DB_VERSION,
+			'title' => $document->get_main_post()->post_title,
+			'type' => Local::get_template_type( $template_id ),
+		];
+
+        return $export_data;
     }
 
     public static function remove_cloud_item( $id, $api_key, $from = 'cloud' ){

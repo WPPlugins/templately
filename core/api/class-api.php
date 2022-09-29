@@ -682,13 +682,13 @@ class API {
 		if ( empty( $api_key ) ) {
 			Helper::send_error( __( "API Key is not found, try to re-login.", 'templately' ) );
 		}
-		// if( $item_type === 'elementor' ) {
-		// }
+
 		$data = wp_slash( \json_encode(
 			$data, JSON_UNESCAPED_LINE_TERMINATORS | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE
 		) );
 
 		$response = self::$query->push( $name, $data, $api_key, $item_type, $args );
+
 		if ( is_wp_error( $response ) ) {
 			Helper::send_error( $response->get_error_code() . ': ' . $response->get_error_message() );
 		}
@@ -1667,6 +1667,11 @@ class API {
 		}
 
 		if ( isset( $response['data'], $response['data']['copyOrMoveToWorkspace'], $response['data']['copyOrMoveToWorkspace']['status'] ) ) {
+
+			if( $response['data']['copyOrMoveToWorkspace']['status'] === 'error' ) {
+				return $response['data']['copyOrMoveToWorkspace'];
+			}
+
 			return $response['data']['copyOrMoveToWorkspace']['status'];
 		}
 		Helper::send_error( __( "Something went wrong regarding $action to WorkSpace. Try again or contact with Templately Support.", 'templately' ) );
@@ -1745,7 +1750,7 @@ class API {
 			Helper::send_error( __( 'Workspace Not Found.', 'templately' ) );
 		}
 		$query    = sprintf(
-			'mutation { addFileToWorkspace( api_key: "%s", workspace_id: %d, files: %s ){ data, status } }',
+			'mutation { addFileToWorkspace( api_key: "%s", workspace_id: %d, files: %s ){ data, status, message } }',
 			$api_key,
 			$workspace_id,
 			\json_encode( $files )

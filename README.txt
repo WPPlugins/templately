@@ -1,15 +1,15 @@
-=== Templately - Templates Cloud for Elementor & Gutenberg : 2000+ Free & Premium Designs! ===
+=== Templately - Templates Cloud for Elementor & Gutenberg : 2500+ Free & Premium Designs! ===
 Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, rahat89, shadab109
 Donate link: https://templately.com
 Tags: templates, elementor, template-cloud, template, clouds, elementor templates, gutenberg, gutenberg templates, wordpress cloud, cloud backup
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 1.3.6
+Stable tag: 2.0.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Ultimate Free Templates Cloud for WordPress - Elementor & Gutenberg! 2000+ Free & Premium Designs!
+Ultimate Free Templates Cloud for WordPress - Elementor & Gutenberg! 2500+ Free & Premium Designs!
 
 == Description ==
 
@@ -54,7 +54,7 @@ Create conversion optimized landing pages for every niche using the Templately P
 
 ## 🚀 BACKED BY A TRUSTED TEAM ##
 
-This Templates Cloud is brought to you by the team behind [WPDeveloper](https://wpdeveloper.com), a dedicated marketplace for WordPress, trusted by over 5 Million+ happy users.
+This Templates Cloud is brought to you by the team behind [WPDeveloper](https://wpdeveloper.com), a dedicated marketplace for WordPress, trusted by over 3,000,000+ happy users.
 
 ## 👨‍💻 DOCUMENTATION AND SUPPORT ##
 
@@ -108,10 +108,29 @@ Yes, it will work with any standard WordPress theme.
 2. Importing ready templates
 3. Saving templates in cloud
 4. Importing templates from MyCloud
-5. MyCloud saved items
+5. Templately WorkSpace
 
 
 == Changelog ==
+
+= 2.0.0 - 03-10-2022 =
+Upgraded: React 16 to 18
+Added: Types for Pages and Blocks
+Added: Categories for Packs
+Added: Layouts or item references on the item details page for a single item pack.
+Added: Related items carousel in pack details page.
+Improved: State management for the Templately App with Redux and Saga
+Improved: Item details page UI/UX for better navigation
+Improved: Items filter on the pack details page.
+Improved: Backend Call for content from Templately Server.
+Improved: Filter options with Types, Categories, Tags, and Dependencies
+Improved: Search based on Item Type (i.e: Pages, Blocks, Packs, etc)
+Improved: Item Insertion Method for both Elementor and Gutenberg
+Improved: Separate Profile page removed and introducing Profile dropdown menu to access Favorites and My Downloads easily.
+Improved: Sign In and Signup page.
+Improved: Error Handling
+Improved: Item Dependency UI. Added tooltip to easily get the dependencies name.
+Improved: Favourites functionality.
 
 = 1.3.6 - 07-07-2022 =
 Improvement: Added popup message when the MyCloud space is over for Starter plan.

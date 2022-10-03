@@ -1,24 +1,26 @@
-# Copyright (C) 2021 Templately
+# Copyright (C) 2022 Templately
 # This file is distributed under the same license as the Templately plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Templately 1.2.0\n"
+"Project-Id-Version: Templately 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/templately\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2021-02-08T09:55:56+00:00\n"
+"POT-Creation-Date: 2022-10-03T09:20:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.4.0\n"
+"X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: templately\n"
 
 #. Plugin Name of the plugin
 #. Author of the plugin
-#: core/admin/class-admin.php:63
-#: core/admin/views/header.php:3
-#: src/editor.js:82
+#: includes/Core/Admin.php:234
+#: includes/Core/Platform/Gutenberg.php:80
+#: views/header.php:7
+#: assets/js/elementor.js:1
+#: assets/js/elementor.js:2167
 msgid "Templately"
 msgstr ""
 
@@ -34,661 +36,1294 @@ msgstr ""
 msgid "https://templately.com/"
 msgstr ""
 
-#: core/admin/class-admin.php:64
-msgid "requires"
+#: includes/API/API.php:148
+msgid "Sorry, you need to login/re-login again."
 msgstr ""
 
-#: core/admin/class-admin.php:65
-#: core/api/class-api.php:740
+#: includes/API/Dependencies.php:24
+msgid "Sorry, you do not have permission to install a plugin."
+msgstr ""
+
+#: includes/API/Dependencies.php:82
+#: includes/Core/Admin.php:236
+#: assets/js/templately.js:1
+#: assets/js/templately.js:14972
 msgid "Elementor"
 msgstr ""
 
-#: core/admin/class-admin.php:66
-msgid "plugin to be installed and activated. Please install Elementor to continue."
-msgstr ""
-
-#: core/admin/views/header.php:6
-msgid "Version"
-msgstr ""
-
-#: core/api/class-api.php:62
-msgid "Something went wrong. Nonce Issue."
-msgstr ""
-
-#: core/api/class-api.php:66
-#: core/api/class-api.php:465
-#: core/api/class-api.php:684
-#: core/api/class-api.php:721
-#: core/api/class-api.php:779
-#: core/api/class-api.php:1385
-#: src/components/body/admin/Settings.js:44
-#: src/components/body/templates/TemplateTableRow.js:86
-msgid "Something went wrong."
-msgstr ""
-
-#: core/api/class-api.php:233
-msgid "Something Went Wrong"
-msgstr ""
-
-#: core/api/class-api.php:236
-msgid "There is nothing to save in your template."
-msgstr ""
-
-#: core/api/class-api.php:239
-msgid "No ID found to save your template."
-msgstr ""
-
-#: core/api/class-api.php:335
-#: core/api/class-api.php:847
-msgid "Something went wrong with fetching dependencies data."
-msgstr ""
-
-#: core/api/class-api.php:473
-msgid "Activate Your Account!"
-msgstr ""
-
-#: core/api/class-api.php:518
-#: core/api/class-api.php:529
-#: core/api/class-api.php:820
-#: core/api/class-api.php:858
-#: core/api/class-api.php:893
-#: core/api/class-api.php:938
-msgid "Something went wrong!"
-msgstr ""
-
-#: core/api/class-api.php:542
-msgid "Templates ID Not Found."
-msgstr ""
-
-#: core/api/class-api.php:567
-msgid "There is no Template Content to be inserted."
-msgstr ""
-
-#: core/api/class-api.php:572
-msgid "Name can't be empty."
-msgstr ""
-
-#: core/api/class-api.php:576
-msgid "Data has to be an array."
-msgstr ""
-
-#: core/api/class-api.php:579
-msgid "There is no data to insert."
-msgstr ""
-
-#: core/api/class-api.php:586
-msgid "API Key is not found, try to re-login."
-msgstr ""
-
-#: core/api/class-api.php:633
-msgid "ID not found to push the item in cloud."
-msgstr ""
-
-#: core/api/class-api.php:651
-#: core/api/class-api.php:1014
-msgid "Something went wrong"
-msgstr ""
-
-#: core/api/class-api.php:663
-msgid "ID not found to remove Template from Cloud."
-msgstr ""
-
-#: core/api/class-api.php:667
-msgid "You have no rights to delete file from Cloud. You have to logged in first"
-msgstr ""
-
-#: core/api/class-api.php:756
+#: includes/API/Dependencies.php:109
 msgid "You have the plugin installed."
 msgstr ""
 
-#: core/api/class-api.php:879
-msgid "Something went wrong with Import!"
+#: includes/API/Import.php:26
+#: includes/API/Import.php:144
+#: includes/API/Import.php:156
+msgid "Invalid ID is provided."
 msgstr ""
 
-#: core/api/class-api.php:964
-msgid "API Key Field Cannot be Empty."
+#: includes/API/Import.php:50
+msgid "Template data is invalid. Please kindly contact Templately Support."
 msgstr ""
 
-#: core/api/class-api.php:975
-#: core/api/class-api.php:1039
+#: includes/API/Items.php:135
+msgid "Items slug cannot be empty."
+msgstr ""
+
+#: includes/API/Items.php:157
+msgid "Item data not found"
+msgstr ""
+
+#: includes/API/Items.php:174
+msgid "Search keyword cannot be empty."
+msgstr ""
+
+#: includes/API/Items.php:269
+msgid "Unfavourite Action Failed: Something went wrong."
+msgstr ""
+
+#: includes/API/Login.php:41
+msgid "API Key field cannot be empty."
+msgstr ""
+
+#: includes/API/Login.php:48
+#: includes/API/SignUp.php:40
 msgid "Make sure you have given a valid email address."
 msgstr ""
 
-#: core/api/class-api.php:979
-msgid "Password Field Cannot be Empty."
+#: includes/API/Login.php:52
+msgid "Password field cannot be empty."
 msgstr ""
 
-#: core/api/class-api.php:997
-msgid "Something went wrong. Maybe Invalid Credentials."
+#: includes/API/Login.php:127
+msgid "Logged out."
 msgstr ""
 
-#: core/api/class-api.php:1029
-msgid "First Name Can't be Empty."
+#: includes/API/MyClouds.php:175
+msgid "Invalid Item ID for download cloud item."
 msgstr ""
 
-#: core/api/class-api.php:1032
-msgid "Last Name Can't be Empty."
+#: includes/API/MyClouds.php:233
+msgid "Invalid Item ID for delete cloud item."
 msgstr ""
 
-#: core/api/class-api.php:1036
-msgid "Email Field Can't be Empty."
+#: includes/API/SignUp.php:31
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20329
+msgid "First name cannot be empty."
 msgstr ""
 
-#: core/api/class-api.php:1043
-msgid "Password Field Can't be Empty."
+#: includes/API/SignUp.php:34
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20335
+msgid "Last name cannot be empty."
 msgstr ""
 
-#: core/api/class-api.php:1158
-msgid "API Key is not found"
+#: includes/API/SignUp.php:37
+msgid "Email cannot be empty."
 msgstr ""
 
-#: core/api/class-api.php:1174
-msgid "Successfully Connected"
+#: includes/API/SignUp.php:43
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20338
+msgid "Password cannot be empty."
 msgstr ""
 
-#: core/api/class-api.php:1187
-msgid "Template ID is not found to delete"
+#: includes/API/SignUp.php:46
+msgid "Confirm password cannot be empty."
 msgstr ""
 
-#: core/api/class-api.php:1199
+#: includes/API/SignUp.php:50
+msgid "Password and confirm password should be matched."
+msgstr ""
+
+#: includes/API/WorkSpaces.php:32
+msgid "Sorry, you need to login/re-login to get your workspace list."
+msgstr ""
+
+#: includes/API/WorkSpaces.php:76
+msgid "Invalid workspace slug for get workspace."
+msgstr ""
+
+#: includes/API/WorkSpaces.php:113
+msgid "The workspace you looking for is not exists anymore."
+msgstr ""
+
+#: includes/API/WorkSpaces.php:133
+msgid "Workspace name cannot be empty."
+msgstr ""
+
+#: includes/API/WorkSpaces.php:212
+msgid "You should provide a valid WorkSpace ID."
+msgstr ""
+
+#: includes/API/WorkSpaces.php:240
+msgid "Invalid Workspace ID."
+msgstr ""
+
+#: includes/API/WorkSpaces.php:244
+msgid "Invalid Files ID."
+msgstr ""
+
+#: includes/API/WorkSpaces.php:264
+msgid "Invalid item id for get cloud item."
+msgstr ""
+
+#: includes/API/WorkSpaces.php:292
+msgid "Invalid item id for delete cloud item."
+msgstr ""
+
+#: includes/Core/Admin.php:119
+msgid "Hi, %s 👋 You have saved %s in MyCloud so far ☁️ If you are enjoying <strong>Templately</strong>, would you mind taking a few seconds to give us a <strong>5-star</strong> rating on WordPress?"
+msgstr ""
+
+#: includes/Core/Admin.php:121
+msgid "item"
+msgid_plural "items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Core/Admin.php:131
+msgid "Sure, you deserve it!"
+msgstr ""
+
+#: includes/Core/Admin.php:135
+msgid "I already did"
+msgstr ""
+
+#: includes/Core/Admin.php:142
+msgid "Maybe Later"
+msgstr ""
+
+#: includes/Core/Admin.php:151
+msgid "I need help"
+msgstr ""
+
+#: includes/Core/Admin.php:155
+msgid "Never show again"
+msgstr ""
+
+#: includes/Core/Admin.php:235
+msgid "requires"
+msgstr ""
+
+#: includes/Core/Admin.php:237
+msgid "plugin to be installed and activated. Please install Elementor to continue."
+msgstr ""
+
+#: includes/Core/Platform/Elementor.php:180
 msgid "Successfully Deleted."
 msgstr ""
 
-#: core/api/class-api.php:1240
-msgid "You have to logged in first via your admin dashboard."
+#: includes/Core/Platform/Elementor.php:186
+msgid "Something must went wrong."
 msgstr ""
 
-#: core/api/class-api.php:1265
-msgid "Logged Out"
+#: includes/Core/Platform/Gutenberg.php:84
+msgid "Save %s in Templately"
 msgstr ""
 
-#: core/api/class-api.php:1330
-msgid "Something went wrong. Please, try logged in again."
+#: includes/Plugin.php:70
+msgid "Cloning is forbidden."
 msgstr ""
 
-#: core/api/class-api.php:1335
-msgid "Item ID or Item Type is not found."
+#: includes/Plugin.php:79
+msgid "Unserializing instances of this class is forbidden."
 msgstr ""
 
-#: core/api/class-api.php:1391
-#: core/api/class-api.php:1427
-#: core/api/class-api.php:1455
-#: core/api/class-api.php:1505
-#: core/api/class-api.php:1532
-#: core/api/class-api.php:1564
-#: core/api/class-api.php:1602
-#: core/api/class-api.php:1622
-msgid "You need to re-logged in."
+#: includes/Utils/Base.php:31
+#: includes/Utils/Base.php:42
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9407
+#: assets/js/templately.js:9859
+#: assets/js/templately.js:19212
+#: assets/js/templately.js:19768
+#: assets/js/templately.js:20436
+#: assets/js/templately.js:20656
+#: assets/js/templately.js:20685
+msgid "Something went wrong."
 msgstr ""
 
-#: core/api/class-api.php:1421
-msgid "Something went wrong loading WorkSpace. Try again or contact with Templately Support."
+#: views/header.php:10
+msgid "Version"
 msgstr ""
 
-#: core/api/class-api.php:1431
-#: core/api/class-api.php:1459
-msgid "You have to give title at least."
-msgstr ""
-
-#: core/api/class-api.php:1449
-msgid "Something went wrong regarding create WorkSpace. Try again or contact with Templately Support."
-msgstr ""
-
-#: core/api/class-api.php:1475
-#: core/api/class-api.php:1509
-msgid "Workspace not found."
-msgstr ""
-
-#: core/api/class-api.php:1526
-msgid "Something went wrong regarding delete WorkSpace. Try again or contact with Templately Support."
-msgstr ""
-
-#: core/api/class-api.php:1537
-msgid "No Cloud Item is selected to"
-msgstr ""
-
-#: core/api/class-api.php:1541
-msgid "No WorkSpace is selected, where the item will "
-msgstr ""
-
-#: core/api/class-api.php:1568
-msgid "Slug can't be empty."
-msgstr ""
-
-#: core/api/class-api.php:1596
-msgid "Something went wrong regarding loading your WorkSpace. Try again or contact with Templately Support."
-msgstr ""
-
-#: core/api/class-api.php:1616
-msgid "Something went wrong regarding collecting your usage limit. Try again or contact with Templately Support."
-msgstr ""
-
-#: core/api/class-api.php:1627
-#: core/api/class-api.php:1631
-msgid "Workspace Not Found."
-msgstr ""
-
-#: core/api/class-api.php:1646
-msgid "Something went wrong regarding adding files to your Workspace. Try again or contact with Templately Support."
-msgstr ""
-
-#: core/api/class-rest-api.php:76
-msgid "Unathorized Access: You have to logged in first."
-msgstr ""
-
-#: core/api/class-rest-api.php:79
-msgid "400 Bad Request."
-msgstr ""
-
-#: src/components/body/admin/AdminForm.js:32
-msgid "1000+ Stunning Templates for WordPress"
-msgstr ""
-
-#: src/components/body/admin/AdminForm.js:38
-msgid "From multipurpose themes to niche templates, you’ll always find something that catches your eye."
-msgstr ""
-
-#: src/components/body/admin/AdminForm.js:64
-msgid "Sign In"
-msgstr ""
-
-#: src/components/body/admin/AdminForm.js:71
-msgid "Sign Up"
-msgstr ""
-
-#: src/components/body/admin/GlobalSignIn.js:15
-msgid "Global Sign In"
-msgstr ""
-
-#: src/components/body/admin/GlobalSignIn.js:19
-msgid "All the sitewide users will be logged in with this Templately account"
-msgstr ""
-
-#: src/components/body/admin/LoginForm.js:159
-msgid "Great to have you back!"
-msgstr ""
-
-#: src/components/body/admin/LoginForm.js:223
-msgid "Get API Key"
-msgstr ""
-
-#: src/components/body/admin/LoginForm.js:231
-msgid "Connect"
-msgstr ""
-
-#: src/components/body/admin/LoginForm.js:236
-msgid "New here?"
-msgstr ""
-
-#: src/components/body/admin/LoginForm.js:238
-msgid "Create an account!"
-msgstr ""
-
-#: src/components/body/admin/LoginForm.js:243
-msgid "Forgot Password?"
-msgstr ""
-
-#: src/components/body/admin/Settings.js:36
-msgid "Successfully Logged Out."
-msgstr ""
-
-#: src/components/body/admin/Settings.js:59
-msgid "Hey"
-msgstr ""
-
-#: src/components/body/admin/Settings.js:60
-msgid "Welcome Back!"
-msgstr ""
-
-#: src/components/body/admin/Settings.js:63
-msgid "Account Details"
-msgstr ""
-
-#: src/components/body/admin/Settings.js:74
-msgid "Email"
-msgstr ""
-
-#: src/components/body/admin/Settings.js:84
-msgid "Plan"
-msgstr ""
-
-#: src/components/body/admin/Settings.js:98
-msgid "Joining Date"
-msgstr ""
-
-#: src/components/body/admin/Settings.js:112
-msgid "Expiry Date"
-msgstr ""
-
-#: src/components/body/admin/Settings.js:130
-msgid "Manage Account"
-msgstr ""
-
-#: src/components/body/admin/Settings.js:138
-msgid "Logout"
-msgstr ""
-
-#: src/components/body/admin/Settings.js:147
-msgid "Unlink My Account"
-msgstr ""
-
-#: src/components/body/admin/Settings.js:155
-msgid "Link My Account"
-msgstr ""
-
-#: src/components/body/clouds/LoggedInMessage.js:11
-msgid "You have to logged in, in order to visit this page or view your items from cloud."
-msgstr ""
-
-#: src/components/body/clouds/LoggedInMessage.js:19
-msgid "Login"
-msgstr ""
-
-#: src/components/body/items/Search.js:126
-msgid "You are looking for: "
-msgstr ""
-
-#: src/components/body/TemplatelyBody.js:124
-msgid "click here"
-msgstr ""
-
-#: src/components/body/templates/SaveTemplates.js:56
-#: src/components/body/templates/SaveTemplates.js:88
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:18
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:300
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:305
-#: src/components/header/Nav.js:69
-msgid "My Clouds"
-msgstr ""
-
-#: src/components/body/templates/SaveTemplates.js:62
-#: src/components/body/templates/SaveTemplates.js:93
-#: src/components/body/workspace/ModalForCopyMoved.js:29
-#: src/components/body/workspace/ModalForCopyMoved.js:52
-#: src/components/body/workspace/Sidebar.js:74
-msgid "My WorkSpace"
-msgstr ""
-
-#: src/components/body/templates/SaveTemplates.js:69
-#: src/components/body/templates/SaveTemplates.js:99
-#: src/components/body/workspace/ModalForCopyMoved.js:36
-#: src/components/body/workspace/ModalForCopyMoved.js:58
-msgid "Shared WorkSpace"
-msgstr ""
-
-#: src/components/body/templates/SaveTemplates.js:358
-msgid "Save Your Template And Push to Cloud"
-msgstr ""
-
-#: src/components/body/templates/SaveTemplates.js:388
-msgid "Save & Push"
-msgstr ""
-
-#: src/components/body/templates/TemplateTableRow.js:77
-msgid "Successfully Pushed to Cloud."
-msgstr ""
-
-#: src/components/body/templates/TemplateTableRow.js:176
-#: src/components/body/templates/TemplateTableRow.js:240
-#: src/components/body/templates/TemplateTableRow.js:274
-msgid "Preview"
-msgstr ""
-
-#: src/components/body/templates/TemplateTableRow.js:191
-msgid "Please verify your account for inserting template."
-msgstr ""
-
-#: src/components/body/templates/TemplateTableRow.js:202
-#: src/components/body/templates/TemplateTableRow.js:259
-msgid "Push to Cloud"
-msgstr ""
-
-#: src/components/body/templates/TemplateTableRow.js:213
-#: src/components/core/PreviewHeader.js:130
-msgid "Insert"
-msgstr ""
-
-#: src/components/body/templates/TemplateTableRow.js:288
-msgid "Push To Cloud"
-msgstr ""
-
-#: src/components/body/templates/TemplateTableRow.js:293
-msgid "Export"
-msgstr ""
-
-#: src/components/body/templates/TemplateTableRow.js:301
-#: src/components/body/workspace/SingleWorkspace.js:265
-msgid "Delete"
-msgstr ""
-
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:264
-msgid "No Saved Templates Found"
-msgstr ""
-
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:288
-msgid "Add Template to WorkSpace"
-msgstr ""
-
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:293
-msgid "Select Source"
-msgstr ""
-
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:309
-msgid "My Workspaces"
-msgstr ""
-
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:313
-msgid "Shared Workspaces"
-msgstr ""
-
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:324
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:335
-msgid "Select WorkSpace"
-msgstr ""
-
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:327
-msgid "No WorkSpace Found"
-msgstr ""
-
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:338
-msgid "No Shared WorkSpace Found"
-msgstr ""
-
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:346
-msgid "Select Templates"
-msgstr ""
-
-#: src/components/body/workspace/AddFileToWorkspaceModal.js:354
-msgid "Add To WorkSpace"
-msgstr ""
-
-#: src/components/body/workspace/ModalForCopyMoved.js:113
-msgid "Item Name"
-msgstr ""
-
-#: src/components/body/workspace/ModalForCopyMoved.js:121
-msgid "Copy to"
-msgstr ""
-
-#: src/components/body/workspace/ModalForCopyMoved.js:121
-msgid "Move to"
-msgstr ""
-
-#: src/components/body/workspace/ModalForCopyMoved.js:128
-msgid "Done"
-msgstr ""
-
-#: src/components/body/workspace/NoWorkspaceFound.js:20
-msgid "No Workspaces Found."
-msgstr ""
-
-#: src/components/body/workspace/Sidebar.js:67
-#: src/components/header/Nav.js:159
-msgid "My Cloud"
-msgstr ""
-
-#: src/components/body/workspace/Sidebar.js:81
-msgid "Shared with Me"
-msgstr ""
-
-#: src/components/body/workspace/Sidebar.js:87
-msgid "Profile"
-msgstr ""
-
-#: src/components/body/workspace/Sidebar.js:93
-msgid "My Cloud Status"
-msgstr ""
-
-#: src/components/body/workspace/SingleWorkspace.js:257
-msgid "Edit"
-msgstr ""
-
-#: src/components/body/workspace/SingleWorkspace.js:289
-#: src/components/body/workspace/WorkspaceEditModal.js:258
-msgid "Shared with"
-msgstr ""
-
-#: src/components/body/workspace/WorkspaceCreateModal.js:117
-msgid "WorkSpace Name"
-msgstr ""
-
-#: src/components/body/workspace/WorkspaceCreateModal.js:123
-#: src/components/body/workspace/WorkspaceEditModal.js:269
-msgid "Add People"
-msgstr ""
-
-#: src/components/body/workspace/WorkspaceCreateModal.js:138
-#: src/components/body/workspace/WorkspaceEditModal.js:284
-msgid "Type email to add"
-msgstr ""
-
-#: src/components/body/workspace/WorkspaceCreateModal.js:146
-#: src/components/body/workspace/WorkspaceEditModal.js:292
-msgid "Add"
-msgstr ""
-
-#: src/components/body/workspace/WorkspaceCreateModal.js:155
-msgid "Create WorkSpace"
-msgstr ""
-
-#: src/components/body/workspace/WorkspaceEditModal.js:83
-msgid "invited"
-msgstr ""
-
-#: src/components/body/workspace/WorkspaceEditModal.js:301
-msgid "Save"
-msgstr ""
-
-#: src/components/core/Badge.js:13
-msgid "Pro"
-msgstr ""
-
-#: src/components/core/Badge.js:14
-msgid "Starter"
-msgstr ""
-
-#: src/components/core/ImportModal.js:116
-msgid "Template imported successfully! You can now edit or preview the template and push to Templately cloud."
-msgstr ""
-
-#: src/components/core/ImportModal.js:124
-msgid "Edit Template"
-msgstr ""
-
-#: src/components/core/ImportModal.js:130
-msgid "Edit Template with Elementor"
-msgstr ""
-
-#: src/components/core/ImportModal.js:139
-msgid "Preview Template"
-msgstr ""
-
-#: src/components/core/ImportModal.js:150
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: src/components/core/ImportModal.js:173
-msgid "Import to Library"
-msgstr ""
-
-#: src/components/core/ImportModal.js:203
-msgid "Create a Page"
-msgstr ""
-
-#: src/components/core/InstallerWidget.js:20
-msgid "Ignored"
-msgstr ""
-
-#: src/components/core/InstallerWidget.js:288
-msgid "Cancel"
-msgstr ""
-
-#: src/components/core/InstallerWidget.js:294
-msgid "Install & Proceed to Import"
-msgstr ""
-
-#: src/components/core/PackPreviewHeader.js:108
-msgid "All"
-msgstr ""
-
-#: src/components/core/PackPreviewHeader.js:118
-#: src/components/header/Nav.js:42
-#: src/components/header/Nav.js:80
-#: src/components/header/Nav.js:145
-msgid "Blocks"
-msgstr ""
-
-#: src/components/core/PackPreviewHeader.js:136
-#: src/components/header/Nav.js:33
-#: src/components/header/Nav.js:141
-msgid "Pages"
-msgstr ""
-
-#: src/components/core/Pagination.js:70
-msgid "1"
-msgstr ""
-
-#: src/components/core/Pagination.js:76
-#: src/components/core/Pagination.js:94
-msgid "..."
-msgstr ""
-
-#: src/components/core/sidebar/FilterButton.js:11
-msgid "Filter"
-msgstr ""
-
-#: src/components/core/sidebar/FilterButton.js:17
-msgid "Reset"
-msgstr ""
-
-#: src/components/header/Actions.js:83
-msgid "Your Cloud is Successfully Synced with Your Templately Account."
-msgstr ""
-
-#: src/components/header/Logo.js:54
-msgid "Back to Library"
-msgstr ""
-
-#: src/components/header/Nav.js:51
-#: src/components/header/Nav.js:91
-#: src/components/header/Nav.js:148
-msgid "Packs"
-msgstr ""
-
-#: src/components/header/Nav.js:60
-#: src/components/header/Nav.js:153
-msgid "Templates"
-msgstr ""
-
-#: src/components/header/Search.js:47
-msgid "Search..."
-msgstr ""
-
-#: src/editor.js:100
-#: src/editor.js:120
+#: assets/js/elementor.js:1
+#: assets/js/elementor.js:2186
+#: assets/js/elementor.js:2206
 msgid "Save Page in Templately"
 msgstr ""
 
-#: src/editor.js:148
+#: assets/js/elementor.js:1
+#: assets/js/elementor.js:2232
 msgid "Save Block in Templately"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20313
+msgid "Please insert a valid email address."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20323
+msgid "Please provide a valid API Key."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20344
+msgid "Password must contain at least 8 characters, uppercase, lowercase and numbers."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20356
+msgid "Confirm password should be matched with your given password."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20364
+msgid "Opps...!"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:14349
+msgid "Type and hit enter..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20657
+msgid "Something went wrong regarding changes in your WorkSpace. Try Later or Contact support."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20663
+msgid "Successfully Saved"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20664
+msgid "You have succesfully saved your WorkSpace changes."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20686
+msgid "Something went wrong regarding deleting your WorkSpace. Try Later or Contact Support."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20693
+msgid "Successfully Deleted"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20694
+msgid "You have deleted a WorkSpace from your account."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20717
+msgid "Edit"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9015
+#: assets/js/templately.js:9071
+#: assets/js/templately.js:19880
+#: assets/js/templately.js:20507
+#: assets/js/templately.js:20724
+msgid "Delete"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11763
+msgid "Force Delete"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11765
+msgid "Keep my settings"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:12273
+msgid "Import this template to your library to make it available in your Elementor Saved Templates(opens in a new tab) list for future use."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:12283
+msgid "Import to Library"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:12232
+msgid "Create a new page from this template to make it available as a draft page in your pages list."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:12240
+msgid "Type a title here..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:12246
+msgid "Create a Page"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11629
+#: assets/js/templately.js:12019
+msgid "Importing..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11630
+#: assets/js/templately.js:12020
+msgid "Your chosen template is being imported right now, please do not refresh or close this tab."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:12152
+msgid "Installing..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:12167
+msgid "Retry & Proceed to Import"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:12175
+msgid "Success"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:12081
+msgid "Ignored"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11836
+msgid "Required Dependencies"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11838
+msgid "To import this item you need to install all the Plugin(s) listed below:"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8626
+#: assets/js/templately.js:9037
+#: assets/js/templately.js:11902
+msgid "Note"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11905
+msgid "Make sure you have manually installed & activated the <em><strong>%s</strong></em> listed above"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11909
+msgid "Pro Plugin"
+msgid_plural "Pro Plugin's"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9007
+#: assets/js/templately.js:9063
+#: assets/js/templately.js:11920
+msgid "Cancel"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11926
+msgid "Install & Proceed to Import"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11641
+msgid "Checking..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11642
+msgid "Checking template dependencies are installed or not..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11692
+msgid "Importing failed."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11696
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11710
+msgid "Imported successfully!"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11712
+msgid "You can now edit or preview the template or, you can push it to Templately Cloud to share with your team."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11723
+msgid "Edit Template"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11730
+msgid "Edit Template with Elementor"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11736
+msgid "View Template"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8994
+#: assets/js/templately.js:9035
+msgid "Are You Sure?"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9038
+msgid "The WorkSpace will be permanently deleted."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9052
+msgid "Want To Delete Files Too?"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8921
+msgid "Type workspace title here..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8937
+#: assets/js/templately.js:9330
+msgid "Add People"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8952
+#: assets/js/templately.js:9345
+msgid "Type email to add"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8963
+#: assets/js/templately.js:9356
+msgid "Add"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8974
+msgid "Create Workspace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7743
+#: assets/js/templately.js:8722
+#: assets/js/templately.js:9812
+#: assets/js/templately.js:13223
+#: assets/js/templately.js:15436
+msgid "My WorkSpace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7749
+#: assets/js/templately.js:8728
+#: assets/js/templately.js:9818
+msgid "Shared WorkSpace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8776
+msgid "%s to WorkSpace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8776
+#: assets/js/templately.js:8808
+msgid "Copy"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8776
+#: assets/js/templately.js:8808
+msgid "Move"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8779
+msgid "Item Name"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8788
+msgid "Copy to"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8788
+msgid "Move to"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8794
+msgid "Select WorkSpace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8795
+msgid "No WorkSpace Found"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8996
+msgid "You want to delete the file from your cloud."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7736
+#: assets/js/templately.js:8428
+#: assets/js/templately.js:8435
+#: assets/js/templately.js:15377
+#: assets/js/templately.js:15432
+#: assets/js/templately.js:15449
+msgid "My Clouds"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8439
+msgid "My Workspaces"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8443
+msgid "Shared Workspaces"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8545
+msgid "Add Template to WorkSpace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8548
+msgid "Select Source"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8556
+msgid "Select a source"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8558
+msgid "No Sources Found"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8570
+msgid "Select Workspace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8578
+msgid "Select a workspace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8581
+msgid "No %s Found"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8583
+msgid "Workspace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8584
+msgid "Shared Workspace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8599
+msgid "Select Templates"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8609
+msgid "Search by typing..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8614
+msgid "No Templates Found"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8617
+msgid "Loading templates..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8627
+msgid "You are seeing fewer items after initial load. You can search more to find your desire templates from the selected source."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8643
+msgid "Add to WorkSpace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9158
+msgid "invited"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9318
+msgid "Shared with"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9367
+msgid "Save Changes"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:19742
+msgid "Download Failed!!!"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:19746
+msgid "Successfully Downloaded!"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:19778
+msgid "Successfully Copied"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:19782
+msgid "Your file has been copied to a WorkSpace called: "
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:19786
+msgid "Your file has been moved to a WorkSpace called: "
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:19815
+msgid "Something went wrong!"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:19820
+msgid "Successfully Deleted!"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7595
+#: assets/js/templately.js:10776
+#: assets/js/templately.js:10782
+#: assets/js/templately.js:10975
+#: assets/js/templately.js:19854
+#: assets/js/templately.js:20472
+msgid "Insert"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:19861
+msgid "Download"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:19867
+msgid "Copy to WorkSpace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:19873
+msgid "Move to WorkSpace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20440
+msgid "Successfully Pushed"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20443
+msgid "Your file has been pushed successfully to your cloud store."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20480
+msgid "Preview"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20488
+msgid "Push To Cloud"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:20501
+msgid "Export"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11481
+#: assets/js/templately.js:12692
+#: assets/js/templately.js:13022
+msgid "Pro"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11481
+#: assets/js/templately.js:12685
+#: assets/js/templately.js:13017
+msgid "Starter"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:10750
+msgid "Average Rating"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:10756
+msgid "Not Rated"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:10762
+#: assets/js/templately.js:11410
+msgid "Added to Favourite"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:10763
+#: assets/js/templately.js:11411
+msgid "Add to Favourite"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:10775
+msgid "Total Download"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:10282
+msgid "1"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:10289
+#: assets/js/templately.js:10314
+msgid "..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9459
+#: assets/js/templately.js:10160
+msgid "Your account is not verified. Please check your email inbox and verify your Templately account."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13216
+#: assets/js/templately.js:15891
+msgid "My Cloud"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13229
+#: assets/js/templately.js:15440
+msgid "Shared with Me"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13235
+#: assets/js/templately.js:14920
+#: assets/js/templately.js:15424
+msgid "My Favourites"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13241
+#: assets/js/templately.js:14930
+#: assets/js/templately.js:15428
+msgid "My Downloads"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13378
+msgid "Unlimited"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13283
+msgid "You are using %d%% of your storage quota"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13298
+msgid "Your storage quota is runing out. Please upgrade your plan to upload more files."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13311
+msgid "You have reached your limit of files. Please upgrade your plan to upload more files."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13335
+msgid "My Cloud Status"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13102
+#: assets/js/templately.js:13339
+msgid "You haven't verify your account yet. Please check your email inbox."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13357
+msgid "%d of %s files"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11197
+#: assets/js/templately.js:12629
+#: assets/js/templately.js:12678
+#: assets/js/templately.js:12990
+#: assets/js/templately.js:13012
+#: assets/js/templately.js:13488
+#: assets/js/templately.js:13928
+msgid "All"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13831
+msgid "Filter Items by Tags"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13835
+msgid "Write a keyword..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13761
+msgid "Filter"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13771
+msgid "Reset"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13655
+msgid "Pro Plugins Dependencies"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13678
+msgid "Free Plugins Dependencies"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13407
+msgid "Categories"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13415
+msgid "Types"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9863
+msgid "Successfully Added!"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9864
+msgid "Your file has been added to this workspace."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9897
+msgid "My Files"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9902
+msgid "Current Workspace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7932
+#: assets/js/templately.js:9908
+msgid "Loading workspace and shared workspaces list."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9399
+msgid "Add New Workspace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9408
+msgid "Something went wrong while creating workspace for you. Try Later or Contact support."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9414
+msgid "Successfully Created"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:9419
+msgid "You have created a WorkSpace called"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8193
+msgid "Shared with:"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7163
+#: assets/js/templately.js:7381
+#: assets/js/templately.js:13093
+msgid "Email"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13096
+msgid "Joining Date"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13116
+#: assets/js/templately.js:14909
+msgid "Manage Account"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13124
+#: assets/js/templately.js:14777
+msgid "Link My Account"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13142
+#: assets/js/templately.js:14808
+msgid "Unlink My Account"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13143
+#: assets/js/templately.js:14809
+msgid "Logout"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11206
+#: assets/js/templately.js:12995
+#: assets/js/templately.js:15849
+#: assets/js/templately.js:15866
+msgid "Blocks"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11217
+#: assets/js/templately.js:13000
+#: assets/js/templately.js:15857
+msgid "Pages"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:13005
+#: assets/js/templately.js:15874
+msgid "Packs"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7833
+#: assets/js/templately.js:7887
+msgid "Something must went wrong!"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7850
+msgid "Uploading..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7851
+msgid "Your template content is being pushed into Templately Cloud. Please do not refresh or close this tab."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7868
+msgid "Successfully Pushed!"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7869
+msgid "Your template is successfully pushed to your desire cloud folder. You will be redirected there."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7911
+msgid "Save your templates and push to cloud"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7916
+msgid "Type a name for the template..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7925
+msgid "Select "
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7943
+msgid "Save & Push"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7999
+msgid "Add New WorkSpace"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8010
+msgid "No shared workspaces yet."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:8011
+msgid "You do not have any workspaces."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7122
+msgid "Logged In Failed"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7136
+msgid "Great to have you back!"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7138
+msgid "Connect via API"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7139
+msgid "Connect via Login Credentials"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7146
+msgid "API Key"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7175
+#: assets/js/templately.js:7394
+msgid "Password"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7202
+msgid "Global Sign In"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7206
+msgid "All the sitewide users will be logged in with this Templately account"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:6906
+#: assets/js/templately.js:7218
+msgid "Sign In"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7219
+msgid "Signing In..."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7223
+msgid "New here?"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7225
+msgid "Create an account!"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7231
+msgid "Forgot Password?"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7353
+msgid "Create Account!"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7357
+msgid "First Name"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7368
+msgid "Last Name"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7406
+msgid "Confirm Password"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7431
+#: assets/js/templately.js:7455
+msgid "I agree to the Templately"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7435
+msgid "Privacy Policy"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7459
+msgid "Terms of Services"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:6913
+#: assets/js/templately.js:7469
+msgid "Sign Up"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:7474
+msgid "Already have an account?"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:6878
+msgid "2500+ Stunning Templates for WordPress"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:6884
+msgid "From multipurpose themes to niche templates, you’ll always find something that catches your eye."
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11438
+msgid "Tags"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:10836
+#: assets/js/templately.js:11226
+msgid "Live Demo"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:10829
+msgid "Screenshots"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11361
+msgid "Template Type"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11376
+msgid "Category"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11384
+msgid "Item Parent"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11396
+msgid "Dependency"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:11039
+msgid "Layouts In This Pack"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:10920
+msgid "Featured Items"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:14686
+msgid "Back to Library"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:15882
+msgid "Templates"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:14983
+msgid "Gutenberg"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:15420
+msgid "Profile"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:15444
+msgid "Save your template"
+msgstr ""
+
+#: assets/js/templately.js:1
+#: assets/js/templately.js:6836
+#: assets/js/templately.js:15694
+msgid "You are looking for: %s"
 msgstr ""

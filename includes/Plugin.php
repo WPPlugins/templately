@@ -27,12 +27,13 @@ use Templately\API\Categories;
 use Templately\API\Dependencies;
 use Templately\API\TemplateTypes;
 use Templately\API\SavedTemplates;
-
+use Templately\Core\Maintenance;
+use Templately\Core\Migrator;
 use Templately\Core\Platform\Gutenberg;
 use Templately\Core\Platform\Elementor;
 
 final class Plugin extends Base {
-    public $version = '2.0.0';
+    public $version = '2.0.1';
 
 	public $admin;
     /**
@@ -49,6 +50,8 @@ final class Plugin extends Base {
     public function __construct() {
         $this->define_constants();
         $this->set_locale();
+
+		Maintenance::init();
 
         $this->assets = Enqueue::get_instance( TEMPLATELY_URL, TEMPLATELY_PATH, $this->version );
         $this->admin  = Admin::get_instance();
@@ -86,6 +89,11 @@ final class Plugin extends Base {
 	public function plugins_loaded(){
 		$this->platforms(); // PLATFORMS LOADED
 		$this->apis(); // APIs LOADED
+
+		/**
+		 * Migrator for Templately
+		 */
+		Migrator::get_instance();
 	}
 
 	/**

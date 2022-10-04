@@ -28,6 +28,8 @@ return array(
     'Templately\\API\\WorkSpaces' => $baseDir . '/includes/API/WorkSpaces.php',
     'Templately\\Core\\Admin' => $baseDir . '/includes/Core/Admin.php',
     'Templately\\Core\\Importer\\Elementor' => $baseDir . '/includes/Core/Importer/Elementor.php',
+    'Templately\\Core\\Maintenance' => $baseDir . '/includes/Core/Maintenance.php',
+    'Templately\\Core\\Migrator' => $baseDir . '/includes/Core/Migrator.php',
     'Templately\\Core\\Module' => $baseDir . '/includes/Core/Module.php',
     'Templately\\Core\\Platform' => $baseDir . '/includes/Core/Platform.php',
     'Templately\\Core\\Platform\\Elementor' => $baseDir . '/includes/Core/Platform/Elementor.php',

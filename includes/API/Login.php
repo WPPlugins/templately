@@ -154,7 +154,7 @@ class Login extends API {
 		return $_response;
 	}
 
-	private function user_meta( $meta = [] ){
+	public function user_meta( $meta = [] ){
 		$_meta = [
 			'link_account'       => self::utils( 'options' )->link_account(),
 			'unlink_account'     => self::utils( 'options' )->unlink_account(),

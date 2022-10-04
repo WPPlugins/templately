@@ -5,7 +5,7 @@ Tags: templates, elementor, template-cloud, template, clouds, elementor template
 Requires at least: 5.0
 Tested up to: 6.0
 Requires PHP: 5.6
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -35,9 +35,9 @@ Save your design templates in MyCloud storage and access all your Saved Template
 
 Create landing pages with Elementor, Gutenberg and boost up your page building experience to the next level.
 
-### 🔥 Over 1800 Elementor Templates Available Already ###
+### 🔥 Over 2000 Elementor Templates Available Already ###
 
-Elementor Template are easiest way to build website fast with the most popular pagebuilder, we have 1800+ templates available already.
+Elementor Template are easiest way to build website fast with the most popular pagebuilder, we have 2000+ templates available already.
 
 ### 👨‍💻 Super Friendly Support ###
 
@@ -54,7 +54,7 @@ Create conversion optimized landing pages for every niche using the Templately P
 
 ## 🚀 BACKED BY A TRUSTED TEAM ##
 
-This Templates Cloud is brought to you by the team behind [WPDeveloper](https://wpdeveloper.com), a dedicated marketplace for WordPress, trusted by over 3,000,000+ happy users.
+This Templates Cloud is brought to you by the team behind [WPDeveloper](https://wpdeveloper.com), a dedicated marketplace for WordPress, trusted by over 5 Million+ happy users.
 
 ## 👨‍💻 DOCUMENTATION AND SUPPORT ##
 
@@ -71,9 +71,9 @@ This Templates Cloud is brought to you by the team behind [WPDeveloper](https://
 
 If you like Templately, then consider checking out our other WordPress Plugins:
 
-- 🔝 [Essential Addons For Elementor](https://wordpress.org/plugins/essential-addons-for-elementor-lite/) – Most popular Elementor extensions with 900,000+ active users in the WordPress repository.
+- 🔝 [Essential Addons For Elementor](https://wordpress.org/plugins/essential-addons-for-elementor-lite/) – Most popular Elementor extensions with 1 Million+ active users in the WordPress repository.
 - 🔔 [NotificationX](https://notificationx.com/) – Best Social Proof & FOMO Marketing Solution to increase conversion rates.
-- ⏰ [WP Scheduled Posts](https://wordpress.org/plugins/wp-scheduled-posts/) – Complete solution for WordPress Post Scheduling to manage schedules through an editorial calendar.
+- ⏰ [SchedulePress](https://wordpress.org/plugins/wp-scheduled-posts/) – Complete solution for WordPress Post Scheduling to manage schedules through an editorial calendar.
 - 📄 [EmbedPress](https://wordpress.org/plugins/embedpress/): EmbedPress lets you embed videos, images, posts, audio, maps and upload PDF, DOC, PPT & all other types of content into your WordPress site with one-click and showcase it beautifully for the visitors.
 - 📚 [BetterDocs](https://wordpress.org/plugins/betterdocs/): Best Documentation & Knowledge Base Plugin for WordPress reduce manual support tickets & improve user experience.
 - ⭐ [ReviewX](https://wordpress.org/plugins/reviewx/): WooCommerce Product review plugin that allows users to submit product reviews with multiple criteria, photos, video and more.
@@ -112,6 +112,13 @@ Yes, it will work with any standard WordPress theme.
 
 
 == Changelog ==
+
+= 2.0.1 - 04-10-2022 =
+Fixed: Login Migration issue
+Fixed: Workspace import issue in Gutenberg editor
+Fixed: My Cloud Item Download Issue
+Fixed: Gutenberg template import not showing proper message for non-verified users
+Few minor bug fixes and improvements
 
 = 2.0.0 - 03-10-2022 =
 Upgraded: React 16 to 18

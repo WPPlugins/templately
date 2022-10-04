@@ -110,6 +110,10 @@ class Gutenberg extends Platform {
 	public function create_page( $id, $title, $importer = null ){
 		$inserted_ID = $importer->get_content( $id, 'gutenberg' );
 
+		if( is_wp_error( $inserted_ID ) ) {
+			return $inserted_ID;
+		}
+
         if ( ! empty( $inserted_ID['content'] ) ) {
             $inserted_ID = wp_insert_post( array (
                 'post_status'  => 'draft',

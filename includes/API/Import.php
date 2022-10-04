@@ -40,6 +40,11 @@ class Import extends API {
                 break;
         }
 
+		/**
+		 * A fallback for old cloud items.
+		 */
+		$template_data = is_string( $template_data ) ? json_decode( wp_unslash($template_data), true ) : $template_data;
+
 		if( is_wp_error( $template_data ) ) {
 			return $template_data;
 		}

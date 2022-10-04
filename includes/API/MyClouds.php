@@ -204,9 +204,9 @@ class MyClouds extends API {
                     $file_content['type']          = ! empty( $file_content['type'] ) ? $file_content['type'] : 'section';
                     $file_content['title']         = ! empty( $file_content['title'] ) ? $file_content['title'] : \basename( $response['file_name'], '.json' );
                 }
-
-                $file_content = json_encode( $file_content );
             }
+
+			$file_content = is_array( $file_content ) ? json_encode( $file_content ) : $file_content;
 
             $file_name       = 'templately-tmp.json';
             $_temp_file_name = $upload_dir['basedir'] . DIRECTORY_SEPARATOR . $file_name;

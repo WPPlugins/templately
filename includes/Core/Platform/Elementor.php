@@ -78,11 +78,16 @@ class Elementor extends Platform {
 	protected function is_eligible( $template, $types = [ 'page', 'section' ] ) {
 		if ( ! Helper::is_plugin_active( 'elementor-pro/elementor-pro.php' ) &&
 			isset( $template['type'] ) &&
-			! in_array( $template['type'], $types, true ) ) {
+			! in_array( $template['type'], $types, true )
+		) {
 			$message = sprintf(
-				__( /** @lang text */ 'You have to install/activate <a target="_blank" href="%s">Elementor PRO</a> to import %s Template.', 'templately' ),
-				'https://wpdeveloper.com/go/elementor',
-				ucwords( $template['type'] )
+				__( 'You have to install/activate %s to import %s Template.', 'templately' ),
+				sprintf(
+					'<a target="_blank" href="%s">%s</a>',
+					'https://wpdeveloper.com/go/elementor',
+					'Elementor PRO'
+				),
+				$template['type']
 			);
 
 			return Helper::error( 'required_elementor_pro', $message, 'import/page', 404 );
@@ -246,7 +251,11 @@ class Elementor extends Platform {
 		/**
 		 * Checking the template eligibility for import.
 		 */
-		$this->is_eligible( $template_data );
+		$eligible = $this->is_eligible( $template_data );
+		if( is_wp_error( $eligible ) ) {
+			return $eligible;
+		}
+
 		$inserted_ID = $importer->create_page( $template_data );
 
 		if ( is_wp_error( $inserted_ID ) ) {

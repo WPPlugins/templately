@@ -125,9 +125,14 @@ class Options extends Base {
 	 * @param mixed $value
 	 * @return boolean
 	 */
-	public function set( $key, $value ){
+	public function set( $key, $value, $user_id = null ){
 		$key = '_templately_' . $key;
-		$updated = update_user_meta( $this->user_id(), $key, $value );
+
+		if( $user_id === null ) {
+			$user_id = $this->user_id();
+		}
+
+		$updated = update_user_meta( $user_id, $key, $value );
 
 		if( $key === '_templately_api_key' && $updated ) {
 			$this->has_api = true;
@@ -162,5 +167,34 @@ class Options extends Base {
 		}
 
 		return $this;
+	}
+
+	/**
+	 * Get option data
+	 *
+	 * @since 2.0.1
+	 *
+	 * @param string $key
+	 * @param mixed  $default
+	 *
+	 * @return mixed
+	 */
+	public function get_option( $key, $default = false ){
+		return get_option( $key, $default );
+	}
+
+	/**
+	 * Update option data
+	 *
+	 * @since 2.0.1
+	 *
+	 * @param string $key
+	 * @param mixed  $value
+	 * @param string $autoload
+	 *
+	 * @return bool
+	 */
+	public function update_option( $key, $value, $autoload = 'no' ){
+		return update_option( $key, $value, $autoload );
 	}
 }

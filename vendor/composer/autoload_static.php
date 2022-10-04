@@ -51,6 +51,8 @@ class ComposerStaticInit6f91d543d556a22cb92b9ae8545b7c29
         'Templately\\API\\WorkSpaces' => __DIR__ . '/../..' . '/includes/API/WorkSpaces.php',
         'Templately\\Core\\Admin' => __DIR__ . '/../..' . '/includes/Core/Admin.php',
         'Templately\\Core\\Importer\\Elementor' => __DIR__ . '/../..' . '/includes/Core/Importer/Elementor.php',
+        'Templately\\Core\\Maintenance' => __DIR__ . '/../..' . '/includes/Core/Maintenance.php',
+        'Templately\\Core\\Migrator' => __DIR__ . '/../..' . '/includes/Core/Migrator.php',
         'Templately\\Core\\Module' => __DIR__ . '/../..' . '/includes/Core/Module.php',
         'Templately\\Core\\Platform' => __DIR__ . '/../..' . '/includes/Core/Platform.php',
         'Templately\\Core\\Platform\\Elementor' => __DIR__ . '/../..' . '/includes/Core/Platform/Elementor.php',

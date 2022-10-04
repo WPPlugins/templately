@@ -24,7 +24,7 @@ class Admin extends Base {
 	 */
     public function __construct() {
         add_action( 'admin_enqueue_scripts', [$this, 'scripts'] );
-        add_action( 'admin_init', [$this, 'notices'] );
+        add_action( 'admin_head', [$this, 'notices'] );
         add_action( 'admin_init', [$this, 'maybe_redirect_templately'] );
         add_action( 'admin_menu', [$this, 'admin_menu'] );
     }
@@ -100,6 +100,12 @@ class Admin extends Base {
 	 * @return void
 	 */
 	public function notices(){
+		global $current_screen;
+
+		if( $current_screen !== null && in_array( $current_screen->base, [ 'post', 'toplevel_page_templately' ] ) ) {
+			return;
+		}
+
 		$global_user = Options::get_instance()->get('user', false, get_current_user_id());
 
 		if( empty( $global_user['my_cloud']['usages'] ) || ($cloud_items = intval($global_user['my_cloud']['usages'])) <= 15 )  {
@@ -167,7 +173,7 @@ class Admin extends Base {
             [
                 'start'       => $notices->strtotime('+7 day'),
                 'recurrence'  => 30,
-                'dismissible' => true,
+                'dismissible' => true
             ]
         );
 

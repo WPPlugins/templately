@@ -69,6 +69,13 @@ class Profile extends API {
 			$funcArgs
 		)->post();
 
+		if( $response ) {
+			$user = $this->utils('options')->get('user');
+
+			$user['is_verified'] = true;
+			$this->utils('options')->set('user', $user);
+		}
+
 		return $response;
 	}
 

@@ -65,6 +65,10 @@ class Login extends API {
 			$funcArgs
 		)->post();
 
+		if( is_wp_error( $response ) ) {
+			return $response;
+		}
+
 		if ( $global_signin && ! Login::is_globally_signed() ) {
 			Options::set_global_login();
 		}

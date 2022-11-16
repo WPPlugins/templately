@@ -24,7 +24,7 @@ class Admin extends Base {
 	 */
     public function __construct() {
         add_action( 'admin_enqueue_scripts', [$this, 'scripts'] );
-        add_action( 'admin_head', [$this, 'notices'] );
+        add_action( 'admin_init', [$this, 'notices'] );
         add_action( 'admin_init', [$this, 'maybe_redirect_templately'] );
         add_action( 'admin_menu', [$this, 'admin_menu'] );
     }
@@ -148,12 +148,15 @@ class Admin extends Base {
                     'label' => __( 'Maybe Later', 'templately' ),
                     'icon_class' => 'dashicons dashicons-calendar-alt',
                     'attributes' => [
-                        'data-later' => true
+                        'data-later' => true,
+						'class' => 'dismiss-btn'
                     ],
                 ),
                 'support' => array(
                     'link' => 'https://wpdeveloper.com/support',
-					'target' => '_blank',
+					'attributes' => [
+						'target' => '_blank',
+                    ],
                     'label' => __( 'I need help', 'templately' ),
                     'icon_class' => 'dashicons dashicons-sos',
                 ),

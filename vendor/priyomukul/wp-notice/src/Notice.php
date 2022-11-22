@@ -32,6 +32,7 @@ class Notice extends Base {
 	private $options = [
 		// 'start'       =>  192933, // timestamp
 		// 'expire'       => 1029339, // timestamp
+		'refresh'     => '',
 		'classes'     => '',
 		'recurrence'  => false,
 		'scope'       => 'user',
@@ -52,9 +53,9 @@ class Notice extends Base {
 
 		$this->dismiss = new Dismiss( $this->id, $this->options, $this->app );
 
-		if( ! isset( $queue[ $id ] ) ) {
+		if( ! isset( $queue[ $id ] ) || ( ! empty( $this->options['refresh'] ) && (empty( $queue[ $id ]['refresh']) || $queue[ $id ]['refresh'] != $this->options['refresh'] ) ) ) {
 			$queue[ $id ] = [];
-			$_eligible_keys = ['start', 'expire', 'recurrence'];
+			$_eligible_keys = ['start', 'expire', 'recurrence', 'refresh'];
 			array_walk($options, function( $value, $key ) use( $id, &$queue, $_eligible_keys ) {
 				if( in_array( $key, $_eligible_keys, true ) ) {
 					$queue[ $id ][ $key ] = $value;

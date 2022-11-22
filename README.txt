@@ -1,15 +1,15 @@
-=== Templately - Templates Cloud for Elementor & Gutenberg : 2500+ Free & Premium Designs! ===
+=== Templately - Templates Cloud for Elementor & Gutenberg : 3000+ Free & Premium Designs! ===
 Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, rahat89, shadab109
 Donate link: https://templately.com
 Tags: templates, elementor, template-cloud, template, clouds, elementor templates, gutenberg, gutenberg templates, wordpress cloud, cloud backup
 Requires at least: 5.0
 Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Ultimate Free Templates Cloud for WordPress - Elementor & Gutenberg! 2500+ Free & Premium Designs!
+Ultimate Free Templates Cloud for WordPress - Elementor & Gutenberg! 3000+ Free & Premium Designs!
 
 == Description ==
 
@@ -112,6 +112,9 @@ Yes, it will work with any standard WordPress theme.
 
 
 == Changelog ==
+
+= 2.0.4 - 22-11-2022 =
+Few minor bug fixes and improvements
 
 = 2.0.3 - 16-11-2022 =
 Removed: Unnecessary Codes

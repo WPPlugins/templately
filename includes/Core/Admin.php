@@ -102,16 +102,6 @@ class Admin extends Base {
 	public function notices(){
 		global $current_screen;
 
-		if( $current_screen !== null && in_array( $current_screen->base, [ 'post', 'toplevel_page_templately' ] ) ) {
-			return;
-		}
-
-		$global_user = Options::get_instance()->get('user', false, get_current_user_id());
-
-		if( empty( $global_user['my_cloud']['usages'] ) || ($cloud_items = intval($global_user['my_cloud']['usages'])) <= 15 )  {
-			return;
-		}
-
 		$notices = new Notices([
             'id'          => 'templately',
             'store'       => 'options',
@@ -121,64 +111,102 @@ class Admin extends Base {
             'styles'      => TEMPLATELY_ASSETS . 'css/notices.css',
         ]);
 
-		$message = sprintf(
-			__( 'Hi, %s 👋 You have saved %s in MyCloud so far ☁️ If you are enjoying <strong>Templately</strong>, would you mind taking a few seconds to give us a <strong>5-star</strong> rating on WordPress?', 'templately' ),
-			$global_user['name'],
-			$cloud_items . ' ' . _n( 'item', 'items', $cloud_items, 'templately' )
+		$global_user = Options::get_instance()->get('user', false, get_current_user_id());
+
+		if( ! empty( $global_user['my_cloud']['usages'] ) ) {
+			$cloud_items = intval($global_user['my_cloud']['usages']);
+			if( $cloud_items >= 15 ) {
+				$message = sprintf(
+					__( 'Hi, %s 👋 You have saved %s in MyCloud so far ☁️ If you are enjoying <strong>Templately</strong>, would you mind taking a few seconds to give us a <strong>5-star</strong> rating on WordPress?', 'templately' ),
+					$global_user['name'],
+					$cloud_items . ' ' . _n( 'item', 'items', $cloud_items, 'templately' )
+				);
+
+				$_review_notice = [
+					'thumbnail' => templately()->assets->icon('logos/logo.svg'),
+					'html' => '<p>'. $message .'</p>',
+					'links' => [
+						'later' => array(
+							'link' => 'https://wordpress.org/support/plugin/templately/reviews/#new-post',
+							'target' => '_blank',
+							'label' => __( 'Sure, you deserve it!', 'templately' ),
+							'icon_class' => 'dashicons dashicons-external',
+						),
+						'allready' => array(
+							'label' => __( 'I already did', 'templately' ),
+							'icon_class' => 'dashicons dashicons-smiley',
+							'attributes' => [
+								'data-dismiss' => true
+							],
+						),
+						'maybe_later' => array(
+							'label' => __( 'Maybe Later', 'templately' ),
+							'icon_class' => 'dashicons dashicons-calendar-alt',
+							'attributes' => [
+								'data-later' => true,
+								'class' => 'dismiss-btn'
+							],
+						),
+						'support' => array(
+							'link' => 'https://wpdeveloper.com/support',
+							'attributes' => [
+								'target' => '_blank',
+							],
+							'label' => __( 'I need help', 'templately' ),
+							'icon_class' => 'dashicons dashicons-sos',
+						),
+						'never_show_again' => array(
+							'label' => __( 'Never show again', 'templately' ),
+							'icon_class' => 'dashicons dashicons-dismiss',
+							'attributes' => [
+								'data-dismiss' => true
+							],
+						)
+					]
+				];
+
+				$notices->add(
+					'review',
+					$_review_notice,
+					[
+						'start'       => $notices->strtotime('+15 day'),
+						'recurrence'  => 30,
+						'dismissible' => true,
+						'refresh'     => TEMPLATELY_VERSION
+					]
+				);
+			}
+		}
+
+
+		$_black_friday_notice_message = sprintf(
+			'<p style="margin: 0"><strong>%s</strong>: %s <a class="button button-small" href="%s" target="_blank">%s</a></p>',
+			__('Black Friday Exclusive', 'templately'),
+			__( 'SAVE up to 80% & access to Templately Premium templates and features.', 'templately' ),
+			esc_url('https://templately.com/#pricing'),
+			__( 'Grab The Deal', 'templately' )
 		);
 
-		$_review_notice = [
+		$_black_friday_notice = [
             'thumbnail' => templately()->assets->icon('logos/logo.svg'),
-            'html' => '<p>'. $message .'</p>',
-            'links' => [
-                'later' => array(
-                    'link' => 'https://wordpress.org/support/plugin/templately/reviews/#new-post',
-                    'target' => '_blank',
-                    'label' => __( 'Sure, you deserve it!', 'templately' ),
-                    'icon_class' => 'dashicons dashicons-external',
-                ),
-                'allready' => array(
-                    'label' => __( 'I already did', 'templately' ),
-                    'icon_class' => 'dashicons dashicons-smiley',
-                    'attributes' => [
-                        'data-dismiss' => true
-                    ],
-                ),
-                'maybe_later' => array(
-                    'label' => __( 'Maybe Later', 'templately' ),
-                    'icon_class' => 'dashicons dashicons-calendar-alt',
-                    'attributes' => [
-                        'data-later' => true,
-						'class' => 'dismiss-btn'
-                    ],
-                ),
-                'support' => array(
-                    'link' => 'https://wpdeveloper.com/support',
-					'attributes' => [
-						'target' => '_blank',
-                    ],
-                    'label' => __( 'I need help', 'templately' ),
-                    'icon_class' => 'dashicons dashicons-sos',
-                ),
-                'never_show_again' => array(
-                    'label' => __( 'Never show again', 'templately' ),
-                    'icon_class' => 'dashicons dashicons-dismiss',
-                    'attributes' => [
-                        'data-dismiss' => true
-                    ],
-                )
-            ]
+            'html' => $_black_friday_notice_message,
         ];
 
         $notices->add(
-            'review',
-            $_review_notice,
+            'black_friday_notice',
+            $_black_friday_notice,
             [
-                'start'       => $notices->strtotime('+7 day'),
-                'recurrence'  => 30,
-                'dismissible' => true
+                'start'       => $notices->time(),
+                'recurrence'  => false,
+                'dismissible' => true,
+                "expire"      => 1669852799,
+                "display_if"  => empty( $global_user['plan'] ) || $global_user['plan'] == 'free'
             ]
         );
+
+		if( $current_screen !== null && in_array( $current_screen->base, [ 'post', 'toplevel_page_templately' ] ) ) {
+			return;
+		}
 
 		$notices->init();
 	}

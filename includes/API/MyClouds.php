@@ -2,7 +2,7 @@
 
 namespace Templately\API;
 
-use Templately\Utils\Database;
+use Templately\Core\Platform;
 use WP_REST_Request;
 
 use function wp_slash;

@@ -112,9 +112,9 @@ class Items extends API {
 			$funcArgs['search'] = $search;
 		}
 
-		$query = 'total_page, current_page, data { id, name, price, rating, downloads, type, slug, favourite_count, thumbnail, thumbnail2, thumbnail3 }';
+		$query = 'total_page, current_page, data { id, name, price, rating, downloads, type, template_type{ slug }, slug, favourite_count, thumbnail, thumbnail2, thumbnail3 }';
 		if( $type !== 'packs' ) {
-			$query = 'total_page, current_page, data { id, name, price, rating, downloads, type, slug, favourite_count, dependencies{ id, name, icon, plugin_file, plugin_original_slug, is_pro, link }, thumbnail }';
+			$query = 'total_page, current_page, data { id, name, price, rating, downloads, type, template_type{ slug }, slug, favourite_count, dependencies{ id, name, icon, plugin_file, plugin_original_slug, is_pro, link }, thumbnail }';
 		}
 
 		return $this->http()->query(

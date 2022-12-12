@@ -286,6 +286,10 @@ class Elementor extends Platform {
 		$importer          = new ElementorImporter;
 		$imported_template = $importer->import_in_library( $template_data );
 
+		if( is_wp_error( $imported_template ) ) {
+			return $imported_template;
+		}
+
 		return [
 			'post_id'             => $imported_template['template_id'],
 			'edit_link'           => get_edit_post_link( $imported_template['template_id'], 'internal' ),

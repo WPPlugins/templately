@@ -10,7 +10,7 @@ use function get_current_user_id;
 
 class Options extends Base {
 	/**
-	 * Currest User Id
+	 * Current User Id
 	 * @var integer
 	 */
 	private $current_user = 0;
@@ -22,7 +22,7 @@ class Options extends Base {
 	private $has_api = false;
 
 	/**
-	 * Autometically invoked and setup the properties.
+	 * Automatically invoked and set up the properties.
 	 */
 	public function __construct(){
 		$this->current_user = get_current_user_id();

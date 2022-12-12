@@ -50,6 +50,9 @@ class Installer extends Base {
 		}
 
         if( ! $is_installed ) {
+			/**
+			 * @var array|object $api
+			 */
             $api = plugins_api(
 				'plugin_information',
 				array(

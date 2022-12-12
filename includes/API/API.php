@@ -138,8 +138,8 @@ abstract class API extends Base {
 	}
 
 	/**
-	 * @param $route
-	 * @param $request
+	 * @param $message
+	 * @param $endpoint
 	 *
 	 * @return WP_Error
 	 */

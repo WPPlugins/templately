@@ -21,8 +21,8 @@ class WorkSpaces extends API {
     }
 
     /**
-     * @param $message The actual error message.
-     * @param $endpoint The endpoint, which for the error is triggering.
+     * @param $message mixed actual error message.
+     * @param $endpoint string endpoint, which for the error is triggering.
      *
      * @return WP_Error
      */

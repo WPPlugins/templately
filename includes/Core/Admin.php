@@ -78,7 +78,8 @@ class Admin extends Base {
             ],
 			'log' => defined('TEMPLATELY_DEBUG_LOG') && TEMPLATELY_DEBUG_LOG,
 			"icons" => [
-				'profile' => templately()->assets->icon('icons/profile.svg')
+				'profile' => templately()->assets->icon('icons/profile.svg'),
+				'warning' => templately()->assets->icon('icons/warning.png')
 			],
             'default_image'      => templately()->assets->icon('clouds/cloud-item.svg'),
             'not_found'          => templately()->assets->icon('no-item-found.png'),
@@ -89,6 +90,7 @@ class Admin extends Base {
             'is_globally_signed' => Login::is_globally_signed(),
             'signed_as_global'   => Login::signed_as_global(),
             'current_screen'     => $_current_screen,
+            'has_elementor_pro'  => rest_sanitize_boolean(is_plugin_active('elementor-pro/elementor-pro.php')),
             'theme'              => $_current_screen == 'templately' ? 'light' : $platform->ui_theme(),
         ] );
     }
@@ -172,40 +174,15 @@ class Admin extends Base {
 						'start'       => $notices->strtotime('+15 day'),
 						'recurrence'  => 30,
 						'dismissible' => true,
-						'refresh'     => TEMPLATELY_VERSION
+						'refresh'     => TEMPLATELY_VERSION,
+						'screens'     => [
+							'dashboard', 'plugins', 'themes', 'edit-page',
+							'edit-post', 'users', 'tools', 'options-general',
+							'nav-menus'
+						]
 					]
 				);
 			}
-		}
-
-
-		$_black_friday_notice_message = sprintf(
-			'<p style="margin: 0"><strong>%s</strong>: %s <a class="button button-small" href="%s" target="_blank">%s</a></p>',
-			__('Black Friday Exclusive', 'templately'),
-			__( 'SAVE up to 80% & access to Templately Premium templates and features.', 'templately' ),
-			esc_url('https://templately.com/#pricing'),
-			__( 'Grab The Deal', 'templately' )
-		);
-
-		$_black_friday_notice = [
-            'thumbnail' => templately()->assets->icon('logos/logo.svg'),
-            'html' => $_black_friday_notice_message,
-        ];
-
-        $notices->add(
-            'black_friday_notice',
-            $_black_friday_notice,
-            [
-                'start'       => $notices->time(),
-                'recurrence'  => false,
-                'dismissible' => true,
-                "expire"      => 1669852799,
-                "display_if"  => empty( $global_user['plan'] ) || $global_user['plan'] == 'free'
-            ]
-        );
-
-		if( $current_screen !== null && in_array( $current_screen->base, [ 'post', 'toplevel_page_templately' ] ) ) {
-			return;
 		}
 
 		$notices->init();
@@ -256,7 +233,7 @@ class Admin extends Base {
     /**
      * If Elementor doesn't exists.
      *
-     * @return boolean
+     * @return void
      */
     public static function has_no_elementor() {
         $plugin_url = \wp_nonce_url(\self_admin_url('update.php?action=install-plugin&amp;plugin=elementor'), 'install-plugin_elementor');

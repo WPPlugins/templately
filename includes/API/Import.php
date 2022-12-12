@@ -31,7 +31,7 @@ class Import extends API {
                 $template_data = $this->get_cloud_content( $id, $platform );
                 break;
             case 'remote':
-                $template_data = $this->get_remote_content( $id, $platform, $origin );
+                $template_data = $this->get_remote_content( $id );
                 break;
             case 'local':
             default:

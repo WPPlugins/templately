@@ -5,7 +5,7 @@ Tags: templates, elementor, template-cloud, template, clouds, elementor template
 Requires at least: 5.0
 Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -112,6 +112,13 @@ Yes, it will work with any standard WordPress theme.
 
 
 == Changelog ==
+
+= 2.0.5 - 12-12-2022 =
+Added: Login button on the main screen.
+Fixed: Critical Error while importing template on Library.
+Fixed: Button color overwrite issue in elementor dark mode.
+Improvement: Added proper notice when dependency plugin not exists.
+Few minor bug fixes and improvements
 
 = 2.0.4 - 22-11-2022 =
 Few minor bug fixes and improvements

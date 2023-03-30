@@ -77,10 +77,12 @@ class Admin extends Base {
 				'endpoint' => get_rest_url( null, 'templately/v1/' )
             ],
 			'log' => defined('TEMPLATELY_DEBUG_LOG') && TEMPLATELY_DEBUG_LOG,
+			'dev_mode' => defined('TEMPLATELY_DEV') && TEMPLATELY_DEV,
 			"icons" => [
 				'profile' => templately()->assets->icon('icons/profile.svg'),
 				'warning' => templately()->assets->icon('icons/warning.png')
 			],
+            'promo_image'      => templately()->assets->icon('single-page-promo.png'),
             'default_image'      => templately()->assets->icon('clouds/cloud-item.svg'),
             'not_found'          => templately()->assets->icon('no-item-found.png'),
             'no_items'           => templately()->assets->icon('no-items.png'),

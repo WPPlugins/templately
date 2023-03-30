@@ -3,9 +3,9 @@ Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, rahat8
 Donate link: https://templately.com
 Tags: templates, elementor, template-cloud, template, clouds, elementor templates, gutenberg, gutenberg templates, wordpress cloud, cloud backup
 Requires at least: 5.0
-Tested up to: 6.1
+Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 2.0.6
+Stable tag: 2.1.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -112,6 +112,14 @@ Yes, it will work with any standard WordPress theme.
 
 
 == Changelog ==
+
+= 2.1.0 - 15-02-2023 =
+Added: Individual pricing for Templately
+Added: Purchased Items section on profile area
+Fixed: Image ordering issue on pack thumbnail
+Improvement: Single template/block sidebar UI
+Improvement: Modal design improvement on Elementor
+Few minor bug fixes and improvements.
 
 = 2.0.6 - 13-12-2022 =
 Hot Fix: Elementor Header and Footer template insert issue on elementor editor.
@@ -354,5 +362,4 @@ Few minor bug fix and improvements
 
 == Upgrade Notice ==
 
-= 2.0.6 =
-Hot Fix: Elementor Header and Footer template insert issue on elementor editor.
+[Major Update] Must Update.

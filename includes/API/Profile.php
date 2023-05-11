@@ -15,7 +15,7 @@ class Profile extends API {
     }
 
     public function sync() {
-        $query = 'status, message, user{ id, name, first_name, last_name, display_name, email, profile_photo, joined, is_verified, api_key, plan, plan_expire_at, my_cloud{ limit, usages, last_pushed }, favourites{ id, type } }';
+        $query = 'status, message, user{ id, name, first_name, last_name, display_name, email, profile_photo, joined, is_verified, api_key, plan, plan_expire_at, my_cloud{ limit, usages, last_pushed }, favourites{ id, type }, show_notice }';
 
         $funcArgs = [
             'api_key'  => $this->api_key,
@@ -86,7 +86,7 @@ class Profile extends API {
 
         $response = $this->http()->mutation(
             'myDownloadHistory',
-            'data{ name, thumbnail, downloaded_at, slug, type }, current_page, total_page',
+            'data{ name, thumbnail, downloaded_at, slug, type }, current_page, total_page, total',
             [
                 'api_key'  => $this->api_key,
                 'per_page' => $per_page,
@@ -101,6 +101,10 @@ class Profile extends API {
                 'profile/download-history',
                 $response->get_error_code()
             );
+        }
+
+        if ( isset( $response['total'] ) ) {
+            $this->utils( 'options' )->set( 'total_downlaod_counts', $response['total'] );
         }
 
         return $response;
@@ -150,10 +154,10 @@ class Profile extends API {
 
         $query = 'total_page, current_page, data { id, item_id, name, slug, type, platform, thumbnail, purchased_at }';
 
-		if( $_all ) {
-			$query = 'total_page, current_page, data { id, item_id, type, platform }';
-			$funcArgs['per_page'] = -1;
-		}
+        if ( $_all ) {
+            $query                = 'total_page, current_page, data { id, item_id, type, platform }';
+            $funcArgs['per_page'] = -1;
+        }
 
         $response = $this->http()->query(
             'myItems',

@@ -5,7 +5,7 @@ Tags: templates, elementor, template-cloud, template, clouds, elementor template
 Requires at least: 5.0
 Tested up to: 6.2
 Requires PHP: 5.6
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -112,6 +112,11 @@ Yes, it will work with any standard WordPress theme.
 
 
 == Changelog ==
+
+= 2.2.0 - 11-05-2023 =
+Added: New pricing plan based on active sites.
+Fixed: Wrong purchase link in Import Failed Modal Button.
+Few minor bug fixes and improvements.
 
 = 2.1.0 - 15-02-2023 =
 Added: Individual pricing for Templately

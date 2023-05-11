@@ -1,11 +1,8 @@
 <?php
 namespace Templately\Utils;
 
+use Templately\API\Login;
 use WP_Error;
-
-use function wp_remote_retrieve_response_code;
-use function wp_remote_retrieve_response_message;
-use function wp_remote_retrieve_body;
 
 class Http extends Base {
     /**
@@ -34,8 +31,8 @@ class Http extends Base {
     /**
      * Setting the development mode.
      */
-    public function __construct(){
-        $this->dev_mode = defined('TEMPLATELY_DEV') && TEMPLATELY_DEV;
+    public function __construct() {
+        $this->dev_mode = defined( 'TEMPLATELY_DEV' ) && TEMPLATELY_DEV;
     }
 
     /**
@@ -44,7 +41,7 @@ class Http extends Base {
      * @return string
      */
     public function url() {
-        if( $this->dev_mode ) {
+        if ( $this->dev_mode ) {
             $this->url = 'https://app.templately.dev/api/plugin';
         }
         return $this->url;
@@ -68,11 +65,11 @@ class Http extends Base {
      */
     protected function prepareArgs( $args ) {
         $prepareArgs = "";
-        foreach( $args as $key => $value ) {
-            switch( true ) {
+        foreach ( $args as $key => $value ) {
+            switch ( true ) {
                 case is_int( $value ):
                 case is_bool( $value ):
-                case is_string( $value ) && ($value === 'true' || $value === 'false'):
+                case is_string( $value ) && ( $value === 'true' || $value === 'false' ):
                     $prepareArgs .= "$key:" . $value . ",";
                     break;
                 default:
@@ -81,7 +78,7 @@ class Http extends Base {
             }
         }
 
-        return rtrim($prepareArgs, ',');
+        return rtrim( $prepareArgs, ',' );
     }
 
     /**
@@ -95,19 +92,19 @@ class Http extends Base {
      */
     public function query( $query_name, $params, $funcArgs = [], ...$args ) {
         $query = '{';
-            $query .= $query_name;
-            if( is_array( $funcArgs ) && ! empty( $funcArgs ) ) {
-                $query .= "(". $this->prepareArgs( $funcArgs ) .")";
-            }
-            if( ! empty( $params ) ) {
-                $query .= "{";
-                    $query .= $params;
-                $query .= "}";
-            }
+        $query .= $query_name;
+        if ( is_array( $funcArgs ) && ! empty( $funcArgs ) ) {
+            $query .= "(" . $this->prepareArgs( $funcArgs ) . ")";
+        }
+        if ( ! empty( $params ) ) {
+            $query .= "{";
+            $query .= $params;
+            $query .= "}";
+        }
         $query .= '}';
 
         $this->endpoint = $query_name;
-        $this->query = ! empty( $args ) ? sprintf($query, ...$args) : $query;
+        $this->query    = ! empty( $args ) ? sprintf( $query, ...$args ) : $query;
         return $this;
     }
 
@@ -125,7 +122,7 @@ class Http extends Base {
         $mutation = 'mutation';
         $mutation .= $this->query;
         $this->endpoint = $mutate;
-        $this->query = ! empty( $args ) ? sprintf($mutation, ...$args) : $mutation;
+        $this->query    = ! empty( $args ) ? sprintf( $mutation, ...$args ) : $mutation;
         return $this;
     }
 
@@ -136,39 +133,43 @@ class Http extends Base {
      * @param array $args
      * @return mixed
      */
-    public function post( $query = '', $args = array() ){
-        if( empty( $query ) ) {
+    public function post( $args = [] ) {
+        if ( empty( $query ) ) {
             $query = $this->query;
         }
 
         $headers = [
-            'Content-Type' => 'application/json',
+            'Content-Type'     => 'application/json',
+            'x-templately-ip'  => Helper::get_ip(),
+            'x-templately-url' => home_url( '/' )
         ];
 
-        if( ! empty( $args['headers'] ) ) {
+        if ( ! empty( $args['headers'] ) ) {
             $headers = wp_parse_args( $args['headers'], $headers );
             unset( $args['headers'] );
         }
 
-        if( defined( 'TEMPLATELY_DEBUG_LOG' ) && TEMPLATELY_DEBUG_LOG ) {
-            Helper::log('URL: ' . $this->url());
-            Helper::log('QUERY: ' . $query);
+        if ( defined( 'TEMPLATELY_DEBUG_LOG' ) && TEMPLATELY_DEBUG_LOG ) {
+            Helper::log( 'URL: ' . $this->url() );
+            Helper::log( 'QUERY: ' . $query );
         }
 
-        $response = wp_remote_post( $this->url(), [
+        $_default_args = [
             'timeout' => $this->dev_mode ? 40 : 15,
             'headers' => $headers,
-            'body' => wp_json_encode([
+            'body'    => wp_json_encode( [
                 'query' => $query
-            ])
-        ]);
+            ] )
+        ];
 
+        $args     = wp_parse_args( $args, $_default_args );
+        $response = wp_remote_post( $this->url(), $args );
 
-		if( defined( 'TEMPLATELY_DEBUG_LOG' ) && TEMPLATELY_DEBUG_LOG ) {
-			Helper::log('RAW RESPONSE: ');
-			Helper::log( $response );
-			Helper::log('END RAW RESPONSE');
-		}
+        if ( defined( 'TEMPLATELY_DEBUG_LOG' ) && TEMPLATELY_DEBUG_LOG ) {
+            Helper::log( 'RAW RESPONSE: ' );
+            Helper::log( $response );
+            Helper::log( 'END RAW RESPONSE' );
+        }
 
         return $this->maybeErrors( $response, $args );
     }
@@ -181,12 +182,12 @@ class Http extends Base {
      * @return mixed
      */
     private function maybeErrors( &$response, $args = [] ) {
-        if( $response instanceof WP_Error ) {
+        if ( $response instanceof WP_Error ) {
             return $response; // Return WP_Error, if it is an error.
         }
 
-        $response_code = wp_remote_retrieve_response_code($response);
-        $response_message = wp_remote_retrieve_response_message($response);
+        $response_code    = wp_remote_retrieve_response_code( $response );
+        $response_message = wp_remote_retrieve_response_message( $response );
 
         /**
          * Retrive Data from Response Body.
@@ -195,39 +196,56 @@ class Http extends Base {
         /**
          * If the graphql hit with any error.
          */
-        if( ! empty( $response['errors'] ) ) {
-            if( defined( 'TEMPLATELY_DEBUG_LOG' ) && TEMPLATELY_DEBUG_LOG ) {
-                Helper::log('ERROR: ');
+        if ( ! empty( $response['errors'] ) ) {
+            if ( defined( 'TEMPLATELY_DEBUG_LOG' ) && TEMPLATELY_DEBUG_LOG ) {
+                Helper::log( 'ERROR: ' );
                 Helper::log( $response['errors'] );
-                Helper::log('END ERROR');
+                Helper::log( 'END ERROR' );
             }
-            if( is_array( $response['errors'] ) ) {
+            if ( is_array( $response['errors'] ) ) {
                 $wp_error = new WP_Error;
-                array_walk( $response['errors'], function( $error ) use( &$wp_error ) {
-                    if( isset( $error['message'] ) ) {
-						if( $error['message'] === 'validation' ) {
-							array_walk( $error['extensions'], function( $_error, $_error_key ) use( &$wp_error ) {
-								if( $_error_key == 'validation' ) {
-									array_walk( $_error, function( $v_error, $key ) use( &$wp_error ) {
-										$wp_error->add( "{$key}_error", ucwords($v_error[0]) );
-									});
-								}
-							});
-						} else {
-							$wp_error->add( 'templately_graphql_error', $error['message'] );
-						}
+                array_walk( $response['errors'], function ( $error ) use ( &$wp_error ) {
+                    if ( isset( $error['message'] ) ) {
+                        if ( $error['message'] === 'validation' ) {
+                            array_walk( $error['extensions'], function ( $_error, $_error_key ) use ( &$wp_error ) {
+                                if ( $_error_key == 'validation' ) {
+                                    array_walk( $_error, function ( $v_error, $key ) use ( &$wp_error ) {
+                                        $wp_error->add( "{$key}_error", ucwords( $v_error[0] ) );
+                                    } );
+                                }
+                            } );
+                        } else {
+                            if ( isset( $error['debugMessage'] ) ) {
+                                $wp_error->add( 'templately_graphql_error', $error['debugMessage'] );
+                            } else {
+                                $wp_error->add( 'templately_graphql_error', $error['message'] );
+                            }
+                        }
                     }
-                });
+                } );
+
+				if( $wp_error->get_error_code() === 'templately_graphql_error' ) {
+					if( $wp_error->get_error_message() == 'Unauthorized' ) {
+						$global_user = Login::get_instance()->delete();
+
+						return [
+							'redirect' => true,
+							'url' => 'sign-in',
+							'user' => $global_user,
+						];
+					}
+				}
+
                 return $wp_error;
             }
         }
 
-		$_response = isset( $response['data'][ $this->endpoint ] ) ? $response['data'][ $this->endpoint ] : [];
+        $_response = isset( $response['data'][$this->endpoint] ) ? $response['data'][$this->endpoint] : [];
 
-        if( defined( 'TEMPLATELY_DEBUG_LOG' ) && TEMPLATELY_DEBUG_LOG ) {
-            Helper::log('RESPONSE: ');
+        if ( defined( 'TEMPLATELY_DEBUG_LOG' ) && TEMPLATELY_DEBUG_LOG ) {
+            Helper::log( 'RESPONSE: ' );
             Helper::log( $_response );
-            Helper::log('END RESPONSE');
+            Helper::log( 'END RESPONSE' );
         }
 
         return $_response;

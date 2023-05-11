@@ -116,75 +116,77 @@ class Admin extends Base {
         ]);
 
 		$global_user = Options::get_instance()->get('user', false, get_current_user_id());
-
-		if( ! empty( $global_user['my_cloud']['usages'] ) ) {
+		$download_counts = Options::get_instance()->get('total_downlaod_counts', 0, get_current_user_id());
+		$cloud_items = 0;
+		if( isset($global_user['my_cloud']['usages']) ) {
 			$cloud_items = intval($global_user['my_cloud']['usages']);
-			if( $cloud_items >= 15 ) {
-				$message = sprintf(
-					__( 'Hi, %s 👋 You have saved %s in MyCloud so far ☁️ If you are enjoying <strong>Templately</strong>, would you mind taking a few seconds to give us a <strong>5-star</strong> rating on WordPress?', 'templately' ),
-					$global_user['name'],
-					$cloud_items . ' ' . _n( 'item', 'items', $cloud_items, 'templately' )
-				);
+		}
 
-				$_review_notice = [
-					'thumbnail' => templately()->assets->icon('logos/logo.svg'),
-					'html' => '<p>'. $message .'</p>',
-					'links' => [
-						'later' => array(
-							'link' => 'https://wordpress.org/support/plugin/templately/reviews/#new-post',
+		if( $cloud_items >= 5 || $download_counts >= 4 ) {
+			$message = sprintf(
+				__( "We hope you're enjoying %s! Could you please do us a favor and give us a review on %s to help us spread the word and boost our motivation?", 'templately' ),
+				'<strong>Templately</strong>',
+				'<strong>WordPress</strong>'
+			);
+
+			$_review_notice = [
+				'thumbnail' => templately()->assets->icon('logos/logo.svg'),
+				'html' => '<p>'. $message .'</p>',
+				'links' => [
+					'later' => array(
+						'link' => 'https://wordpress.org/support/plugin/templately/reviews/#new-post',
+						'target' => '_blank',
+						'label' => __( 'Sure, you deserve it!', 'templately' ),
+						'icon_class' => 'dashicons dashicons-external',
+					),
+					'allready' => array(
+						'label' => __( 'I already did', 'templately' ),
+						'icon_class' => 'dashicons dashicons-smiley',
+						'attributes' => [
+							'data-dismiss' => true
+						],
+					),
+					'maybe_later' => array(
+						'label' => __( 'Maybe Later', 'templately' ),
+						'icon_class' => 'dashicons dashicons-calendar-alt',
+						'attributes' => [
+							'data-later' => true,
+							'class' => 'dismiss-btn'
+						],
+					),
+					'support' => array(
+						'link' => 'https://wpdeveloper.com/support',
+						'attributes' => [
 							'target' => '_blank',
-							'label' => __( 'Sure, you deserve it!', 'templately' ),
-							'icon_class' => 'dashicons dashicons-external',
-						),
-						'allready' => array(
-							'label' => __( 'I already did', 'templately' ),
-							'icon_class' => 'dashicons dashicons-smiley',
-							'attributes' => [
-								'data-dismiss' => true
-							],
-						),
-						'maybe_later' => array(
-							'label' => __( 'Maybe Later', 'templately' ),
-							'icon_class' => 'dashicons dashicons-calendar-alt',
-							'attributes' => [
-								'data-later' => true,
-								'class' => 'dismiss-btn'
-							],
-						),
-						'support' => array(
-							'link' => 'https://wpdeveloper.com/support',
-							'attributes' => [
-								'target' => '_blank',
-							],
-							'label' => __( 'I need help', 'templately' ),
-							'icon_class' => 'dashicons dashicons-sos',
-						),
-						'never_show_again' => array(
-							'label' => __( 'Never show again', 'templately' ),
-							'icon_class' => 'dashicons dashicons-dismiss',
-							'attributes' => [
-								'data-dismiss' => true
-							],
-						)
-					]
-				];
+						],
+						'label' => __( 'I need help', 'templately' ),
+						'icon_class' => 'dashicons dashicons-sos',
+					),
+					'never_show_again' => array(
+						'label' => __( 'Never show again', 'templately' ),
+						'icon_class' => 'dashicons dashicons-dismiss',
+						'attributes' => [
+							'data-dismiss' => true
+						],
+					)
+				]
+			];
 
-				$notices->add(
-					'review',
-					$_review_notice,
-					[
-						'start'       => $notices->strtotime('+15 day'),
-						'recurrence'  => 30,
-						'dismissible' => true,
-						'refresh'     => TEMPLATELY_VERSION,
-						'screens'     => [
-							'dashboard', 'plugins', 'themes', 'edit-page',
-							'edit-post', 'users', 'tools', 'options-general',
-							'nav-menus'
-						]
+			$notices->add(
+				'review',
+				$_review_notice,
+				[
+					'start'       => $notices->strtotime('+7 day'),
+					'recurrence'  => 20,
+					'dismissible' => true,
+					'refresh'     => TEMPLATELY_VERSION,
+					'screens'     => [
+						'dashboard', 'plugins', 'themes', 'edit-page',
+						'edit-post', 'users', 'tools', 'options-general',
+						'nav-menus'
 					]
-				);
-			}
+				]
+			);
 		}
 
 		$notices->init();

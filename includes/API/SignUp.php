@@ -54,7 +54,7 @@ class SignUp extends API {
 			return $this->error( 'signup_errors', $errors, 'signup', '400' );
 		}
 
-		$query = 'status, message, user{ id, name, first_name, last_name, display_name, email, profile_photo, joined, is_verified, api_key, plan, plan_expire_at, my_cloud{ limit, usages, last_pushed } }';
+		$query = 'status, message, user{ id, name, first_name, last_name, display_name, email, profile_photo, joined, is_verified, api_key, plan, plan_expire_at, my_cloud{ limit, usages, last_pushed }, show_notice }';
 
 		$response = $this->http()->mutation(
 			'createUser',

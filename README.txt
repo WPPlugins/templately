@@ -5,7 +5,7 @@ Tags: Elementor, template, templates, Gutenberg, template kits, elementor templa
 Requires at least: 5.0
 Tested up to: 6.3
 Requires PHP: 5.6
-Stable tag: 2.2.2
+Stable tag: 2.2.3
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -133,6 +133,9 @@ Yes, We have many free templates for Elementor & Gutenberg that you can use to b
 
 
 == Changelog ==
+
+= 2.2.3 - 28-08-2023 =
+Few minor bug fixes and improvements.
 
 = 2.2.2 - 26-07-2023 =
 Fixed: Login Issue for certain users

@@ -38,7 +38,7 @@ class Login extends API {
 		$query = 'id, price, name, discounted_price, type, sites';
 		$response = $this->http()->query(
 			'subscriptionPlans',
-			$query,
+			$query
 		)->post();
 
 		set_transient( "templately_subscriptions", $response, WEEK_IN_SECONDS );

@@ -130,7 +130,7 @@ class Profile extends API {
 
         $response = $this->http()->mutation(
             'myFavouriteItem',
-            'total_page, current_page, data { id, name, rating, type, slug, favourite_count, thumbnail, thumbnail2, thumbnail3, price, author{ display_name, name, joined } }',
+            'total_page, current_page, data { id, name, rating, type, slug, favourite_count, thumbnail, thumbnail2, thumbnail3, price, author{ display_name, name, joined }, dependencies{ id, name, icon, plugin_file, plugin_original_slug, is_pro, link } }',
             $funcArgs
         )->post();
 

@@ -22,6 +22,12 @@ class SavedTemplates extends API {
 
 	public function permission_check( WP_REST_Request $request ) {
 		$this->request = $request;
+		$_route        = $request->get_route();
+		$_id           = (int) $this->get_param( 'id', 0 );
+
+		if( $_route === "/templately/v1/saved-templates/delete" && ! (current_user_can( 'delete_post', $_id ) && get_post_type($_id) === "elementor_library")) {
+			return $this->error('invalid_permission', __( 'Sorry, you do not have permission to delete this template.', 'templately' ), 'saved-templates/delete', 403 );
+		}
 		return true;
 	}
 

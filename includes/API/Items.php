@@ -378,17 +378,25 @@ class Items extends API {
 
 	/**
 	 * Get Featured Item List
+	 * @param WP_REST_Request $request
 	 * @return mixed
 	 */
-	public function featured_items(){
+	public function featured_items(WP_REST_Request $request){
 		$defaults = Database::get_transient( 'featuredItems' );
 		if( $defaults ) {
 			return $defaults;
 		}
 
+		$platform = $request->get_param( 'platform' );
+		$funcArgs = [
+			// 'page'     => 1,
+			// 'per_page' => 10,
+			'platform' => $platform,
+		];
 		$response = $this->http()->query(
 			'featuredItems',
-			'data{ id, name, slug, price, type, thumbnail }'
+			'data{ id, name, slug, price, type, thumbnail }',
+			$funcArgs
 		)->post();
 
 		if( ! is_wp_error( $response ) ) {

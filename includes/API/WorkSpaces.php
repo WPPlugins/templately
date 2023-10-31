@@ -175,6 +175,15 @@ class WorkSpaces extends API {
         $share_with = $this->get_param( 'share_with' );
         $remove     = $this->get_param( 'remove' );
 
+        if ( empty( $title ) ) {
+            return $this->error(
+                'invalid_name',
+                __( 'Workspace name cannot be empty.', 'templately' ),
+                'workspaces/create',
+                400
+            );
+        }
+
         $post_args = [
             'api_key'   => $this->api_key,
             'id'        => $id,

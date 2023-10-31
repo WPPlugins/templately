@@ -1,15 +1,15 @@
-=== Templately - Templates Cloud for Elementor & Gutenberg : 4000+ Free & Premium Designs! ===
+=== Templately - Templates Cloud for Elementor & Gutenberg : 5000+ Free & Premium Designs! ===
 Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, rahat89, alimuzzamanalim
 Donate link: https://templately.com
 Tags: Elementor, template, templates, Gutenberg, template kits, elementor template, Gutenberg template, block pattern, blocks, layouts, patterns, Website Design, design, Responsive Layouts, landing page, page, section
 Requires at least: 5.0
 Tested up to: 6.3
 Requires PHP: 5.6
-Stable tag: 2.2.6
+Stable tag: 2.2.7
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Ultimate Free Templates Cloud for WordPress - Elementor & Gutenberg! 4000+ Free & Premium Designs!
+Ultimate Free Templates Cloud for WordPress - Elementor & Gutenberg! 5000+ Free & Premium Designs!
 
 == Description ==
 
@@ -39,13 +39,13 @@ Invite your team to work together while building a website and get your work don
 
 Create landing pages with Elementor, Gutenberg and boost up your page building experience to the next level.
 
-### 🔥 Over 2000+ Elementor Templates Available Already ###
+### 🔥 Over 2500+ Elementor Templates Available Already ###
 
-Elementor Templates are the easiest way to build websites fast with the most popular pagebuilder, we have 2000+ templates available already.
+Elementor Templates are the easiest way to build websites fast with the most popular pagebuilder, we have 2500+ templates available already.
 
-### 🔥 READY TO USE OVER 1000+ GUTENBERG TEMPLATES ###
+### 🔥 READY TO USE OVER 2000+ GUTENBERG TEMPLATES ###
 
-Unlock the true possibilities of the Gutenberg block editor with ready-to-use templates from Templately. More than 1000+ templates are ready to build your website in one click.
+Unlock the true possibilities of the Gutenberg block editor with ready-to-use templates from Templately. More than 2000+ templates are ready to build your website in one click.
 
 ### 👨‍💻 SUPER FRIENDLY SUPPORT ###
 
@@ -133,6 +133,11 @@ Yes, We have many free templates for Elementor & Gutenberg that you can use to b
 
 
 == Changelog ==
+
+= 2.2.7 - 31-10-2023 =
+Revamped: Login Screen UI.
+Improved: Added few more validation in Password field & WorkSpace.
+Few minor bug fixes and improvements.
 
 = 2.2.6 - 09-10-2023 =
 Fixed: Security issue reported by WPScan.

@@ -210,7 +210,7 @@ class Http extends Base {
                             array_walk( $error['extensions'], function ( $_error, $_error_key ) use ( &$wp_error ) {
                                 if ( $_error_key == 'validation' ) {
                                     array_walk( $_error, function ( $v_error, $key ) use ( &$wp_error ) {
-                                        $wp_error->add( "{$key}_error", ucwords( $v_error[0] ) );
+                                        $wp_error->add( "{$key}_error", $v_error[0] );
                                     } );
                                 }
                             } );

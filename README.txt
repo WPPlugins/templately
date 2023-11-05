@@ -1,11 +1,11 @@
-=== Templately - Templates Cloud for Elementor & Gutenberg : 5000+ Free & Premium Designs! ===
+=== Templately – Gutenberg & Elementor Template Library: 5000+ Free & Pro Ready Templates & Cloud! ===
 Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, rahat89, alimuzzamanalim
 Donate link: https://templately.com
 Tags: Elementor, template, templates, Gutenberg, template kits, elementor template, Gutenberg template, block pattern, blocks, layouts, patterns, Website Design, design, Responsive Layouts, landing page, page, section
 Requires at least: 5.0
 Tested up to: 6.3
 Requires PHP: 5.6
-Stable tag: 2.2.7
+Stable tag: 2.2.8
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -133,6 +133,11 @@ Yes, We have many free templates for Elementor & Gutenberg that you can use to b
 
 
 == Changelog ==
+
+= 2.2.8 - 05-11-2023 =
+Added: Instant Customer Support option.
+Fixed: Few responsive issues.
+Few minor bug fixes & improvements.
 
 = 2.2.7 - 31-10-2023 =
 Revamped: Login Screen UI.

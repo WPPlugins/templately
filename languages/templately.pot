@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Templately plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Templately 2.2.8\n"
+"Project-Id-Version: Templately 2.2.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/templately\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-11-05T10:52:22+00:00\n"
+"POT-Creation-Date: 2023-11-08T09:29:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.8.1\n"
 "X-Domain: templately\n"
@@ -49,7 +49,7 @@ msgstr ""
 #: includes/Core/Admin.php:270
 #: assets/js/templately.js:1
 #: react-src/app/header/actionParts/Switcher.js:28
-#: assets/js/templately.js:20635
+#: assets/js/templately.js:20639
 msgid "Elementor"
 msgstr ""
 
@@ -120,14 +120,14 @@ msgstr ""
 #: includes/API/SignUp.php:31
 #: assets/js/templately.js:1
 #: react-src/utils/messages.js:33
-#: assets/js/templately.js:27522
+#: assets/js/templately.js:27527
 msgid "First name cannot be empty."
 msgstr ""
 
 #: includes/API/SignUp.php:34
 #: assets/js/templately.js:1
 #: react-src/utils/messages.js:43
-#: assets/js/templately.js:27532
+#: assets/js/templately.js:27537
 msgid "Last name cannot be empty."
 msgstr ""
 
@@ -138,7 +138,7 @@ msgstr ""
 #: includes/API/SignUp.php:43
 #: assets/js/templately.js:1
 #: react-src/utils/messages.js:51
-#: assets/js/templately.js:27540
+#: assets/js/templately.js:27545
 msgid "Password cannot be empty."
 msgstr ""
 
@@ -212,7 +212,7 @@ msgid "Never show again"
 msgstr ""
 
 #: includes/Core/Admin.php:190
-msgid "🔥 Get access to 4,000+ Ready Templates & save up to 65% OFF now"
+msgid "🔥 Get access to 5,000+ Ready Templates & save up to 65% OFF now"
 msgstr ""
 
 #: includes/Core/Admin.php:191
@@ -266,11 +266,11 @@ msgstr ""
 #: react-src/utils/workSpaceContextMenu.js:44
 #: assets/js/templately.js:14272
 #: assets/js/templately.js:14724
-#: assets/js/templately.js:26297
-#: assets/js/templately.js:26881
-#: assets/js/templately.js:27638
-#: assets/js/templately.js:27866
-#: assets/js/templately.js:27895
+#: assets/js/templately.js:26302
+#: assets/js/templately.js:26886
+#: assets/js/templately.js:27643
+#: assets/js/templately.js:27871
+#: assets/js/templately.js:27900
 msgid "Something went wrong."
 msgstr ""
 
@@ -294,37 +294,37 @@ msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/messages.js:18
-#: assets/js/templately.js:27507
+#: assets/js/templately.js:27512
 msgid "Please enter a valid email address."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/messages.js:28
-#: assets/js/templately.js:27517
+#: assets/js/templately.js:27522
 msgid "Please provide a valid API Key."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/messages.js:37
-#: assets/js/templately.js:27526
+#: assets/js/templately.js:27531
 msgid "The First Name may only contain letters, dashes and spaces."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/messages.js:47
-#: assets/js/templately.js:27536
+#: assets/js/templately.js:27541
 msgid "The Last Name may only contain letters, dashes and spaces."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/messages.js:57
-#: assets/js/templately.js:27546
+#: assets/js/templately.js:27551
 msgid "Password must contain at least 8 characters, uppercase, lowercase and numbers."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/messages.js:69
-#: assets/js/templately.js:27558
+#: assets/js/templately.js:27563
 msgid "Password not matched!"
 msgstr ""
 
@@ -336,55 +336,55 @@ msgstr ""
 #: assets/js/templately.js:11753
 #: assets/js/templately.js:12005
 #: assets/js/templately.js:12073
-#: assets/js/templately.js:27566
+#: assets/js/templately.js:27571
 msgid "Opps...!"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/app/core/Search.js:49
-#: assets/js/templately.js:19947
+#: assets/js/templately.js:19948
 msgid "Type and hit enter..."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/workSpaceContextMenu.js:16
-#: assets/js/templately.js:27867
+#: assets/js/templately.js:27872
 msgid "Something went wrong regarding changes in your WorkSpace. Try Later or Contact support."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/workSpaceContextMenu.js:22
-#: assets/js/templately.js:27873
+#: assets/js/templately.js:27878
 msgid "Successfully Saved"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/workSpaceContextMenu.js:23
-#: assets/js/templately.js:27874
+#: assets/js/templately.js:27879
 msgid "You have succesfully saved your WorkSpace changes."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/workSpaceContextMenu.js:45
-#: assets/js/templately.js:27896
+#: assets/js/templately.js:27901
 msgid "Something went wrong regarding deleting your WorkSpace. Try Later or Contact Support."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/workSpaceContextMenu.js:52
-#: assets/js/templately.js:27903
+#: assets/js/templately.js:27908
 msgid "Successfully Deleted"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/workSpaceContextMenu.js:53
-#: assets/js/templately.js:27904
+#: assets/js/templately.js:27909
 msgid "You have deleted a WorkSpace from your account."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/workSpaceContextMenu.js:76
-#: assets/js/templately.js:27927
+#: assets/js/templately.js:27932
 msgid "Edit"
 msgstr ""
 
@@ -396,9 +396,9 @@ msgstr ""
 #: react-src/utils/workSpaceContextMenu.js:83
 #: assets/js/templately.js:13880
 #: assets/js/templately.js:13936
-#: assets/js/templately.js:26993
-#: assets/js/templately.js:27713
-#: assets/js/templately.js:27934
+#: assets/js/templately.js:26998
+#: assets/js/templately.js:27718
+#: assets/js/templately.js:27939
 msgid "Delete"
 msgstr ""
 
@@ -676,7 +676,7 @@ msgstr ""
 #: assets/js/templately.js:13587
 #: assets/js/templately.js:14677
 #: assets/js/templately.js:18765
-#: assets/js/templately.js:21993
+#: assets/js/templately.js:21998
 msgid "My WorkSpace"
 msgstr ""
 
@@ -758,9 +758,9 @@ msgstr ""
 #: assets/js/templately.js:12568
 #: assets/js/templately.js:13293
 #: assets/js/templately.js:13300
-#: assets/js/templately.js:21934
-#: assets/js/templately.js:21989
-#: assets/js/templately.js:22010
+#: assets/js/templately.js:21939
+#: assets/js/templately.js:21994
+#: assets/js/templately.js:22015
 msgid "My Clouds"
 msgstr ""
 
@@ -886,43 +886,43 @@ msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/cloudFilesContextMenu.js:28
-#: assets/js/templately.js:26855
+#: assets/js/templately.js:26860
 msgid "Download Failed!!!"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/cloudFilesContextMenu.js:32
-#: assets/js/templately.js:26859
+#: assets/js/templately.js:26864
 msgid "Successfully Downloaded!"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/cloudFilesContextMenu.js:64
-#: assets/js/templately.js:26891
+#: assets/js/templately.js:26896
 msgid "Successfully Copied"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/cloudFilesContextMenu.js:68
-#: assets/js/templately.js:26895
+#: assets/js/templately.js:26900
 msgid "Your file has been copied to a WorkSpace called: "
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/cloudFilesContextMenu.js:72
-#: assets/js/templately.js:26899
+#: assets/js/templately.js:26904
 msgid "Your file has been moved to a WorkSpace called: "
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/cloudFilesContextMenu.js:101
-#: assets/js/templately.js:26928
+#: assets/js/templately.js:26933
 msgid "Something went wrong!"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/cloudFilesContextMenu.js:106
-#: assets/js/templately.js:26933
+#: assets/js/templately.js:26938
 msgid "Successfully Deleted!"
 msgstr ""
 
@@ -939,62 +939,62 @@ msgstr ""
 #: assets/js/templately.js:15671
 #: assets/js/templately.js:15882
 #: assets/js/templately.js:18630
-#: assets/js/templately.js:26967
-#: assets/js/templately.js:27678
+#: assets/js/templately.js:26972
+#: assets/js/templately.js:27683
 msgid "Insert"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/cloudFilesContextMenu.js:147
-#: assets/js/templately.js:26974
+#: assets/js/templately.js:26979
 msgid "Download"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/cloudFilesContextMenu.js:153
-#: assets/js/templately.js:26980
+#: assets/js/templately.js:26985
 msgid "Copy to WorkSpace"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/cloudFilesContextMenu.js:159
-#: assets/js/templately.js:26986
+#: assets/js/templately.js:26991
 msgid "Move to WorkSpace"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/savedTemplatesContextMenu.js:43
-#: assets/js/templately.js:27646
+#: assets/js/templately.js:27651
 msgid "Successfully Pushed"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/savedTemplatesContextMenu.js:46
-#: assets/js/templately.js:27649
+#: assets/js/templately.js:27654
 msgid "Your file has been pushed successfully to your cloud store."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/savedTemplatesContextMenu.js:83
-#: assets/js/templately.js:27686
+#: assets/js/templately.js:27691
 msgid "Preview"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/savedTemplatesContextMenu.js:91
-#: assets/js/templately.js:27694
+#: assets/js/templately.js:27699
 msgid "Push To Cloud"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/utils/savedTemplatesContextMenu.js:104
-#: assets/js/templately.js:27707
+#: assets/js/templately.js:27712
 msgid "Export"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/redux/sagas/application/profileSaga.js:124
-#: assets/js/templately.js:24835
+#: assets/js/templately.js:24840
 msgid "Successfully Synced"
 msgstr ""
 
@@ -1078,7 +1078,7 @@ msgstr ""
 #: react-src/app/components/sidebar/components/CloudSidebar.js:14
 #: react-src/app/routesTemplate.js:67
 #: assets/js/templately.js:18758
-#: assets/js/templately.js:22504
+#: assets/js/templately.js:22509
 msgid "My Cloud"
 msgstr ""
 
@@ -1086,7 +1086,7 @@ msgstr ""
 #: react-src/app/components/sidebar/components/CloudSidebar.js:27
 #: react-src/app/layouts/CloudsLayout.js:94
 #: assets/js/templately.js:18771
-#: assets/js/templately.js:21997
+#: assets/js/templately.js:22002
 msgid "Shared with Me"
 msgstr ""
 
@@ -1095,8 +1095,8 @@ msgstr ""
 #: react-src/app/header/actionParts/ProfileDrops.js:91
 #: react-src/app/layouts/CloudsLayout.js:78
 #: assets/js/templately.js:18777
-#: assets/js/templately.js:20575
-#: assets/js/templately.js:21981
+#: assets/js/templately.js:20579
+#: assets/js/templately.js:21986
 msgid "My Favourites"
 msgstr ""
 
@@ -1105,8 +1105,8 @@ msgstr ""
 #: react-src/app/header/actionParts/ProfileDrops.js:101
 #: react-src/app/layouts/CloudsLayout.js:82
 #: assets/js/templately.js:18783
-#: assets/js/templately.js:20585
-#: assets/js/templately.js:21985
+#: assets/js/templately.js:20589
+#: assets/js/templately.js:21990
 msgid "My Downloads"
 msgstr ""
 
@@ -1115,8 +1115,8 @@ msgstr ""
 #: react-src/app/header/actionParts/ProfileDrops.js:109
 #: react-src/app/layouts/CloudsLayout.js:102
 #: assets/js/templately.js:18789
-#: assets/js/templately.js:20593
-#: assets/js/templately.js:22005
+#: assets/js/templately.js:20597
+#: assets/js/templately.js:22010
 msgid "Purchased Items"
 msgstr ""
 
@@ -1308,7 +1308,7 @@ msgstr ""
 #: react-src/app/components/profile/Profile.js:78
 #: react-src/app/header/actionParts/ProfileDrops.js:80
 #: assets/js/templately.js:18476
-#: assets/js/templately.js:20564
+#: assets/js/templately.js:20568
 msgid "Manage Account"
 msgstr ""
 
@@ -1316,7 +1316,7 @@ msgstr ""
 #: react-src/app/components/profile/Profile.js:86
 #: react-src/app/header/actionParts/LogoutLink.js:19
 #: assets/js/templately.js:18484
-#: assets/js/templately.js:20431
+#: assets/js/templately.js:20435
 msgid "Link My Account"
 msgstr ""
 
@@ -1324,7 +1324,7 @@ msgstr ""
 #: react-src/app/components/profile/Profile.js:104
 #: react-src/app/header/actionParts/LogoutLink.js:50
 #: assets/js/templately.js:18502
-#: assets/js/templately.js:20462
+#: assets/js/templately.js:20466
 msgid "Unlink My Account"
 msgstr ""
 
@@ -1332,7 +1332,7 @@ msgstr ""
 #: react-src/app/components/profile/Profile.js:105
 #: react-src/app/header/actionParts/LogoutLink.js:51
 #: assets/js/templately.js:18503
-#: assets/js/templately.js:20463
+#: assets/js/templately.js:20467
 msgid "Logout"
 msgstr ""
 
@@ -1343,8 +1343,8 @@ msgstr ""
 #: react-src/app/routesTemplate.js:42
 #: assets/js/templately.js:16115
 #: assets/js/templately.js:18355
-#: assets/js/templately.js:22462
-#: assets/js/templately.js:22479
+#: assets/js/templately.js:22467
+#: assets/js/templately.js:22484
 msgid "Blocks"
 msgstr ""
 
@@ -1354,7 +1354,7 @@ msgstr ""
 #: react-src/app/routesTemplate.js:33
 #: assets/js/templately.js:16126
 #: assets/js/templately.js:18360
-#: assets/js/templately.js:22470
+#: assets/js/templately.js:22475
 msgid "Pages"
 msgstr ""
 
@@ -1362,7 +1362,7 @@ msgstr ""
 #: react-src/app/components/profile/FavouritesFilter.js:52
 #: react-src/app/routesTemplate.js:50
 #: assets/js/templately.js:18365
-#: assets/js/templately.js:22487
+#: assets/js/templately.js:22492
 msgid "Packs"
 msgstr ""
 
@@ -1680,67 +1680,67 @@ msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/app/header/Logo.js:21
-#: assets/js/templately.js:20340
+#: assets/js/templately.js:20344
 msgid "Back to Library"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/app/routesTemplate.js:58
-#: assets/js/templately.js:22495
+#: assets/js/templately.js:22500
 msgid "Templates"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/app/header/actionParts/Switcher.js:39
-#: assets/js/templately.js:20646
+#: assets/js/templately.js:20650
 msgid "Gutenberg"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/app/header/Actions.js:44
-#: assets/js/templately.js:20282
+#: assets/js/templately.js:20286
 msgid "Login"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/app/layouts/GlobalLayout.js:28
-#: assets/js/templately.js:22186
+#: assets/js/templately.js:22191
 msgid "Please complete your account by the verification email we sent you, If you don't get an email"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/app/layouts/GlobalLayout.js:37
-#: assets/js/templately.js:22195
+#: assets/js/templately.js:22200
 msgid "click here"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/app/layouts/GlobalLayout.js:39
-#: assets/js/templately.js:22197
+#: assets/js/templately.js:22202
 msgid "to resend verification mail."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/app/layouts/GlobalLayout.js:45
-#: assets/js/templately.js:22203
+#: assets/js/templately.js:22208
 msgid "Verifying . . ."
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/app/layouts/GlobalLayout.js:46
-#: assets/js/templately.js:22204
+#: assets/js/templately.js:22209
 msgid "I've verified & Close"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/app/layouts/CloudsLayout.js:74
-#: assets/js/templately.js:21977
+#: assets/js/templately.js:21982
 msgid "Profile"
 msgstr ""
 
 #: assets/js/templately.js:1
 #: react-src/app/layouts/CloudsLayout.js:98
-#: assets/js/templately.js:22001
+#: assets/js/templately.js:22006
 msgid "Save your template"
 msgstr ""
 
@@ -1748,6 +1748,6 @@ msgstr ""
 #: react-src/app/components/TemplateContent.js:24
 #: react-src/app/layouts/TemplatesTypeLayout.js:35
 #: assets/js/templately.js:11340
-#: assets/js/templately.js:22303
+#: assets/js/templately.js:22308
 msgid "You are looking for: %s"
 msgstr ""

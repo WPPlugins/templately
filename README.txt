@@ -1,11 +1,11 @@
 === Templately – Gutenberg & Elementor Template Library: 5000+ Free & Pro Ready Templates & Cloud! ===
 Contributors: templately, wpdevteam, re_enter_rupok, Asif2BD, priyomukul, rahat89, alimuzzamanalim
 Donate link: https://templately.com
-Tags: Elementor, template, templates, Gutenberg, template kits, elementor template, Gutenberg template, block pattern, blocks, layouts, patterns, Website Design, design, Responsive Layouts, landing page, page, section
+Tags: Elementor, template, templates, Gutenberg, template kits, elementor template, Gutenberg template, block pattern, Website Design, design, Responsive Templates, landing page, Ready Templates, Free Templates, page builder, WoCommerce Templates, templates cloud, Gutenberg Template library, Elementor template library
 Requires at least: 5.0
-Tested up to: 6.3
+Tested up to: 6.4
 Requires PHP: 5.6
-Stable tag: 2.2.8
+Stable tag: 2.2.9
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -41,7 +41,7 @@ Create landing pages with Elementor, Gutenberg and boost up your page building e
 
 ### 🔥 Over 2500+ Elementor Templates Available Already ###
 
-Elementor Templates are the easiest way to build websites fast with the most popular pagebuilder, we have 2500+ templates available already.
+Elementor Templates are the easiest way to build websites fast with the most popular website builder, we have 2500+ templates available already.
 
 ### 🔥 READY TO USE OVER 2000+ GUTENBERG TEMPLATES ###
 
@@ -121,6 +121,8 @@ Yes. Template comes with Cloud Storage. You can easily save your templates there
 = Does Templately have free templates? =
 Yes, We have many free templates for Elementor & Gutenberg that you can use to build your website.
 
+= Will you add more Elementor templates & Gutenberg templates? =
+Every month we are adding new Elementor templates, along with Gutenberg templates & blocks, to help you build stunning websites.
 
 
 == Screenshots ==
@@ -133,6 +135,10 @@ Yes, We have many free templates for Elementor & Gutenberg that you can use to b
 
 
 == Changelog ==
+
+= 2.2.9 - 8-11-2023 =
+Added: WordPress 6.4 compatibility.
+Fixed: Few minor bug fixes & improvements.
 
 = 2.2.8 - 05-11-2023 =
 Added: Instant Customer Support option.

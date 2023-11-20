@@ -5,7 +5,7 @@ Tags: Elementor, template, templates, Gutenberg, template kits, elementor templa
 Requires at least: 5.0
 Tested up to: 6.4
 Requires PHP: 5.6
-Stable tag: 2.2.9
+Stable tag: 2.2.10
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -135,6 +135,10 @@ Every month we are adding new Elementor templates, along with Gutenberg template
 
 
 == Changelog ==
+
+= 2.2.10 - 20-11-2023 =
+Fixed: Responsive issues in login form.
+Few minor bug fixes & improvements.
 
 = 2.2.9 - 8-11-2023 =
 Added: WordPress 6.4 compatibility.

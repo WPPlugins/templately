@@ -70,6 +70,7 @@ class Gutenberg extends Platform {
 		if ( ! $this->is_gutenberg_active ) {
 			return;
 		}
+		$post_type = apply_filters( 'templately_cloud_push_post_type', get_post_type());
 
 		?>
 		<div id="templately-gutenberg"></div>
@@ -81,7 +82,7 @@ class Gutenberg extends Platform {
 				</button>
 				<button id="templately-cloud-push" type="button" class="button button-primary button-large">
 					<i class="templately-cloud-icon" aria-hidden="true"></i>
-					<?php echo sprintf( __( 'Save %s in Templately', 'templately' ), get_post_type() ); ?>
+					<?php echo sprintf( __( 'Save %s in Templately', 'templately' ), $post_type ); ?>
 				</button>
 			</div>
 		</script>

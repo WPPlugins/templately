@@ -160,6 +160,7 @@ abstract class API extends Base {
 		$this->utils('options')
 			->remove('user')
 			->remove('favourites')
+			->remove('reviews')
 			->remove('cloud_activity')
 			->remove('api_key');
 

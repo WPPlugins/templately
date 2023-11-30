@@ -15,7 +15,7 @@ class Profile extends API {
 	}
 
 	public function sync() {
-		$query = 'status, message, user{ id, name, first_name, last_name, display_name, email, profile_photo, joined, is_verified, api_key, plan, plan_expire_at, my_cloud{ limit, usages, last_pushed }, favourites{ id, type }, show_notice }';
+		$query = 'status, message, user{ id, name, first_name, last_name, display_name, email, profile_photo, joined, is_verified, api_key, plan, plan_expire_at, my_cloud{ limit, usages, last_pushed }, favourites{ id, type }, show_notice, reviews{ type, type_id, rating } }';
 
 		$funcArgs = [
 			'api_key'  => $this->api_key,
@@ -47,6 +47,22 @@ class Profile extends API {
 
 			unset( $response['user']['favourites'] );
 			$meta['favourites'] = $_favourites;
+		}
+
+		if ( ! empty( $response['user']['reviews'] ) ) {
+			$_reviews = $this->utils( 'helper' )->normalizeReviews( $response['user']['reviews'] );
+			$this->utils( 'options' )->set( 'reviews', $_reviews );
+
+			unset( $response['user']['reviews'] );
+			$meta['reviews'] = $_reviews;
+		}
+
+		if ( ! empty( $response['user']['reviews'] ) ) {
+			$_reviews = $this->utils( 'helper' )->normalizeReviews( $response['user']['reviews'] );
+			$this->utils( 'options' )->set( 'reviews', $_reviews );
+
+			unset( $response['user']['reviews'] );
+			$meta['reviews'] = $_reviews;
 		}
 
 		$this->utils( 'options' )->set( 'user', $response['user'] );

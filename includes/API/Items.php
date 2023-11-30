@@ -12,7 +12,7 @@ class Items extends API {
 		$this->request = $request;
 
 		$_route = $request->get_route();
-		if( $_route === '/templately/v1/items/favourite' ) {
+		if( $_route === '/templately/v1/items/favourite' || $_route === '/templately/v1/items/rating' ) {
 			return parent::permission_check( $request );
 		}
 
@@ -60,6 +60,7 @@ class Items extends API {
 		] );
 
 		$this->post( 'items/favourite', [ $this, 'set_favourite' ] );
+		$this->post( 'items/rating', [ $this, 'set_rating' ] );
 		$this->get( 'items-count', [ $this, 'get_counts' ] );
 		$this->get( 'featured-items', [ $this, 'featured_items' ] );
 	}
@@ -283,6 +284,54 @@ class Items extends API {
 		}
 
 		return $_response;
+	}
+
+	public function set_rating(){
+		$type_id  = $this->get_param( 'type_id', 0, 'intval' );
+		$itemType = $this->get_param( 'itemType', 'pack' );
+		$rating   = $this->get_param( 'rating', 5, 'intval' );
+
+		$query = 'status, message, data';
+
+		$funcArgs = [
+			'api_key' => $this->api_key,
+			'type_id' => $type_id,
+			'type'    => $itemType,
+			'rating'  => $rating,
+		];
+
+		$response = $this->http()->mutation(
+			'review',
+			$query,
+			$funcArgs
+		)->post();
+
+		if( is_wp_error( $response ) ) {
+			return $response;
+		}
+
+		if( empty( $response['data'] ) ) {
+			return $this->error(
+				'invalid_response',
+				__('Something went wrong.', 'templately'),
+				'/items\/rating',
+				'404'
+			);
+		}
+
+		if( ! empty( $response['data'] ) && $response['status'] === 'success' ) {
+			$response['data'] = json_decode( $response['data'], true );
+
+			$_ratings = $this->utils('options')->get('reviews', []);
+			// $_reviews = $this->utils( 'helper' )->normalizeReviews( $response['user']['reviews'] );
+			$_ratings[ $itemType ][ $type_id ] = $rating;
+			$this->utils('options')->set('reviews', $_ratings);
+
+			$_ratings[ $itemType ][ "avg_$type_id" ] = (float) $response['data']['avg_rating'];
+			$response['data']['reviews'] = $_ratings;
+		}
+
+		return $response;
 	}
 
 	public function get_counts(){

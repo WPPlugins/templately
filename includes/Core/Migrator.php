@@ -2,6 +2,7 @@
 
 namespace Templately\Core;
 
+use Templately\API\Profile;
 use Templately\Utils\Base;
 use Templately\Utils\Options;
 
@@ -59,6 +60,13 @@ class Migrator extends Base {
 				$this->options->set('favourites', $_favourites, $user_id );
 			}
         }
+
+		/**
+		 * Migration for v2.2.10 to v2.2.11
+		 */
+        if( TEMPLATELY_VERSION !== $_old_version && \version_compare($_old_version, '2.2.10', '<=') ) {
+			Profile::get_instance()->sync();
+		}
 
 		$this->options->update_option( '_templately_migrate', TEMPLATELY_VERSION );
 	}

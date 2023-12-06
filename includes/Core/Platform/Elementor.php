@@ -38,7 +38,7 @@ class Elementor extends Platform {
 		if ( class_exists( '\Elementor\Plugin' ) ) {
 			add_action( 'elementor/preview/enqueue_styles', [ $this, 'styles' ] );
 			add_action( 'elementor/editor/before_enqueue_styles', [ $this, 'styles' ] );
-			add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'scripts' ] );
+			add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'scripts' ] );
 		}
 	}
 

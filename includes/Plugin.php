@@ -33,7 +33,7 @@ use Templately\Core\Platform\Gutenberg;
 use Templately\Core\Platform\Elementor;
 
 final class Plugin extends Base {
-    public $version = '2.2.11';
+    public $version = '2.2.12';
 
 	public $admin;
     /**

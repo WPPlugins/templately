@@ -10,35 +10,21 @@
 
 namespace Templately;
 
-use Templately\API\Conditions;
-use Templately\API\ThemeBuilderApi;
-use Templately\Builder\ThemeBuilder;
-use Templately\Core\Importer\FullSiteImport;
 use Templately\Utils\Base;
 use Templately\Utils\Enqueue;
 
 use Templately\Core\Admin;
-use Templately\Core\Module;
+use Templately\Core\Platform_Registry;
+use Templately\Core\Modules_Manager;
+use Templately\Core\Capability_Seed;
 
-use Templately\API\Tags;
-use Templately\API\Items;
-use Templately\API\Login;
-use Templately\API\SignUp;
-use Templately\API\Profile;
-use Templately\API\Import;
-use Templately\API\MyClouds;
-use Templately\API\WorkSpaces;
-use Templately\API\Categories;
-use Templately\API\Dependencies;
-use Templately\API\TemplateTypes;
-use Templately\API\SavedTemplates;
+use Templately\API\Sites;
 use Templately\Core\Maintenance;
 use Templately\Core\Migrator;
-use Templately\Core\Platform\Gutenberg;
-use Templately\Core\Platform\Elementor;
+use Templately\Utils\Response\RestEnvelope;
 
 final class Plugin extends Base {
-    public $version = '3.0.4';
+    public $version = '3.9.3';
 
 	public $admin;
 	/**
@@ -48,7 +34,15 @@ final class Plugin extends Base {
 	public $assets;
 
 	/**
-	 * @var ThemeBuilder
+	 * Set by modules/theme-builder/module.php's init_hooks() (during
+	 * Modules_Manager::boot(), inside plugins_loaded()) — NOT here in the
+	 * constructor. ThemeBuilder is now a module-namespaced class
+	 * (Templately\Modules\ThemeBuilder\ThemeBuilder); eagerly instantiating it
+	 * in the constructor (which runs before plugins_loaded even fires) would
+	 * fatal on class-not-found, since Modules_Manager hasn't registered that
+	 * module's autoloader yet.
+	 *
+	 * @var \Templately\Modules\ThemeBuilder\ThemeBuilder
 	 */
 	public $theme_builder;
 
@@ -66,14 +60,21 @@ final class Plugin extends Base {
 
 		$this->assets        = Enqueue::get_instance( TEMPLATELY_URL, TEMPLATELY_PATH, $this->version );
 		$this->admin         = Admin::get_instance();
-		$this->theme_builder = ThemeBuilder::get_instance();
 
 		add_action( 'plugins_loaded', [ $this, 'plugins_loaded' ] );
 		add_action( 'rest_api_init', [ $this, 'register_routes' ] );
+
+		// 043 — the single response envelope, applied on rest_post_dispatch so
+		// every route in the namespace is covered by construction rather than by
+		// each endpoint remembering to opt in.
+		RestEnvelope::init();
+
+
 		/**
 		 * Initialize.
 		 */
 		do_action( 'templately_init' );
+
 	}
 
 	/**
@@ -82,7 +83,7 @@ final class Plugin extends Base {
 	 * @since 2.0
 	 */
 	public function __clone() {
-		_doing_it_wrong( __FUNCTION__, __( 'Cloning is forbidden.', 'templately' ), '2.0' );
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'Cloning is forbidden.', 'templately' ), '2.0' );
 	}
 
 	/**
@@ -91,7 +92,7 @@ final class Plugin extends Base {
 	 * @since 2.0
 	 */
 	public function __wakeup() {
-		_doing_it_wrong( __FUNCTION__, __( 'Un-serializing instances of this class is forbidden.', 'templately' ), '2.0' );
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'Un-serializing instances of this class is forbidden.', 'templately' ), '2.0' );
 	}
 
 	/**
@@ -99,51 +100,52 @@ final class Plugin extends Base {
 	 * @return void
 	 */
 	public function plugins_loaded() {
-		$this->platforms(); // PLATFORMS LOADED
 		$this->apis(); // APIs LOADED
+
+		/**
+		 * Host capability registry (spec 053): the seed set MUST exist before any
+		 * module boots so is_active()/sub-feature gates can consult it. Registration
+		 * is metadata-only — no probe runs here.
+		 */
+		Capability_Seed::register_all();
+
+		/**
+		 * Feature modules (spec 004): auto-discovered from modules/*, booted after the
+		 * legacy API registration so a module may depend on it.
+		 */
+		Modules_Manager::get_instance()->boot();
 
 		/**
 		 * Migrator for Templately
 		 */
 		Migrator::get_instance();
-
-		/**
-		 * Full Site Import
-		 */
-		FullSiteImport::get_instance();
-	}
-
-	/**
-	 * Initialize all platforms
-	 * @return void
-	 */
-	public function platforms() {
-		Gutenberg::get_instance();
-		Elementor::get_instance();
 	}
 
 	/**
 	 * All the API instantiated
 	 *
+	 * Every other legacy API endpoint (ThemeBuilderApi, Tour, Conditions, ...)
+	 * migrated to its own module's register_rest_routes(), booted lazily on
+	 * rest_api_init (Phase 2 extraction, specs 013-037 — see
+	 * docs/modularization-prd.md). Sites is the one REST endpoint with no
+	 * owning feature spec (site-connection migration is cross-cutting
+	 * infrastructure, not a bounded feature) — it stays here as core.
+	 *
+	 * Both Elementor and Gutenberg platform drivers are now self-registered by
+	 * their own module's init_hooks() (modules/elementor-integration/module.php,
+	 * modules/gutenberg-integration/module.php) — the former platforms() method
+	 * that used to run before this one is gone; there is nothing left to boot
+	 * before Modules_Manager::boot() runs.
+	 *
 	 * @return void
 	 */
 	private function apis() {
-		Conditions::get_instance();
-		Categories::get_instance();
-		TemplateTypes::get_instance();
-		Dependencies::get_instance();
-		Tags::get_instance();
-		ThemeBuilderApi::get_instance();
+		Sites::get_instance();
 
-		Items::get_instance();
-		SavedTemplates::get_instance();
+		// Note: DeveloperSettings::get_instance() is called in Developer::init_modules() when developer functionality is available and enabled
 
-		Login::get_instance();
-		SignUp::get_instance();
-		Import::get_instance();
-		Profile::get_instance();
-		MyClouds::get_instance();
-		WorkSpaces::get_instance();
+		// MCP Abilities (specs/041-mcp-abilities) now boots via modules/mcp-abilities/
+		// module.php (Modules_Manager auto-discovery, spec 004) — see Plugin::plugins_loaded().
 	}
 
 	/**
@@ -151,8 +153,15 @@ final class Plugin extends Base {
 	 * @return void
 	 */
 	public function register_routes() {
-		if ( ! empty( $modules = Module::get_instance()->get( 'API' ) ) ) {
+		if ( ! empty( $modules = Platform_Registry::get_instance()->get( 'API' ) ) ) {
 			foreach ( $modules as $module ) {
+				// Module-owned endpoints (Templately\Modules\*) register explicitly via
+				// Modules_Manager::boot_rest_routes (constitution §VIII). They can still
+				// land in this legacy registry through the shared API base constructor if
+				// something instantiates them early — skip them so routes register once.
+				if ( 0 === strpos( get_class( $module->object ), 'Templately\\Modules\\' ) ) {
+					continue;
+				}
 				$module->object->register_routes();
 			}
 		}
@@ -205,4 +214,5 @@ final class Plugin extends Base {
 	public function load_textdomain() {
 		load_plugin_textdomain( 'templately', false, dirname( TEMPLATELY_PLUGIN_BASENAME ) . '/languages' );
 	}
+
 }

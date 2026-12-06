@@ -1,7 +1,10 @@
 <?php
 namespace Templately\Utils;
 
-use Templately\API\Login;
+use Templately\Modules\Auth\REST\Login;
+use Templately\Utils\Response\ErrorCode;
+use Templately\Utils\Response\ResponseNormalizer;
+use Templately\Utils\Response\RetryPolicy;
 use WP_Error;
 
 class Http extends Base {
@@ -32,7 +35,7 @@ class Http extends Base {
      * Setting the development mode.
      */
     public function __construct() {
-        $this->dev_mode = defined( 'TEMPLATELY_DEV' ) && TEMPLATELY_DEV;
+        $this->dev_mode = Helper::is_dev_api();
     }
 
     /**
@@ -41,24 +44,84 @@ class Http extends Base {
      * @return string
      */
     public function url() {
-        if ( $this->dev_mode ) {
+        if ( Helper::is_dev_api() ) {
             $this->url = 'https://app.templately.dev/api/plugin';
         }
+
+        /**
+         * Filter the API endpoint URL
+         *
+         * @since 3.5.0
+         * @param string $url The endpoint URL
+         */
+        $this->url = apply_filters('templately_dev_api_endpoint_url', $this->url);
+
         return $this->url;
     }
 
     /**
-     * Preparing query arguments.
-     * Unknown.
-     *
-     * @return string
-     */
-    public static function prepare( $query, ...$args ) {
-        return sprintf( $query, ...$args );
+ * Generate Google OAuth authentication URL
+ *
+ * @param string $redirect_to Optional redirect path after authentication
+ * @return string The Google auth URL with query parameters
+ */
+public function google_auth_url($redirect_to = '', $current_url = '') {
+    $base_url = $this->url();
+    // Replace /api/plugin with /api/auth/plugin/google
+    $auth_url = str_replace('/api/plugin', '/api/auth/plugin/google', $base_url);
+
+    // Get the referer to return to the exact same page we initiated login from securely
+    if ( ! empty( $current_url ) ) {
+        $referer = esc_url_raw( $current_url );
+    } else {
+        $referer = isset( $_SERVER['HTTP_REFERER'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : '';
     }
 
-    /**
-     * Preparing query arguments
+    $return_url = wp_validate_redirect( $referer, '' );
+
+    if ( empty( $return_url ) ) {
+        $return_url = admin_url( 'admin.php?page=templately' );
+    }
+
+    // Unique random state — doubles as cache busting and as the CSRF token the
+    // callback validates. Only minted into a transient for a logged-in user:
+    // this endpoint is public, and an anonymous caller could otherwise flood
+    // wp_options with tokens that can never authorize anything.
+    $state       = wp_generate_password( 32, false );
+    $state_owner = get_current_user_id();
+
+    if ( $state_owner > 0 ) {
+        Database::set_transient( 'google_state_' . $state, $state_owner, 15 * MINUTE_IN_SECONDS );
+    }
+
+    $return_params = [
+        'templately_google_login' => '1',
+        'templately_state'        => $state,
+    ];
+
+    // Add redirect-to parameter if provided
+    if (!empty($redirect_to)) {
+        $return_params['redirect-to'] = $redirect_to;
+    }
+
+    $site_url_with_params = add_query_arg($return_params, $return_url);
+
+    $query_params = [
+        'site_url' => urlencode($site_url_with_params),
+        'site_ip' => Helper::get_ip(),
+        'state' => $state,
+    ];
+
+    return add_query_arg($query_params, $auth_url);
+}
+
+/**
+     * Builds the GraphQL argument list.
+     *
+     * A real PHP bool goes out as a BooleanValue (`true`/`false`) and a real PHP
+     * int as an IntValue. Everything else, every string included (even the text
+     * "true"), is a quoted StringValue escaped by Helper::esc_json_string().
+     * A caller that means a GraphQL Boolean passes a PHP bool.
      *
      * @param  array $args
      * @return string
@@ -67,13 +130,14 @@ class Http extends Base {
         $prepareArgs = "";
         foreach ( $args as $key => $value ) {
             switch ( true ) {
-                case is_int( $value ):
                 case is_bool( $value ):
-                case is_string( $value ) && ( $value === 'true' || $value === 'false' ):
+                    $prepareArgs .= "$key:" . ( $value ? 'true' : 'false' ) . ",";
+                    break;
+                case is_int( $value ):
                     $prepareArgs .= "$key:" . $value . ",";
                     break;
                 default:
-                    $prepareArgs .= "$key:" . '"' . $value . '"' . ",";
+                    $prepareArgs .= "$key:" . '"' . Helper::esc_json_string( $value ) . '"' . ",";
                     break;
             }
         }
@@ -139,9 +203,11 @@ class Http extends Base {
         }
 
         $headers = [
-            'Content-Type'     => 'application/json',
-            'x-templately-ip'  => Helper::get_ip(),
-            'x-templately-url' => home_url( '/' )
+            'Content-Type'         => 'application/json',
+            'Accept'               => 'application/json',
+            'x-templately-ip'      => Helper::get_ip(),
+            'x-templately-url'     => home_url( '/' ),
+            'x-templately-version' => TEMPLATELY_VERSION,
         ];
 
         if ( ! empty( $args['headers'] ) ) {
@@ -155,98 +221,95 @@ class Http extends Base {
         }
 
         $_default_args = [
-            'timeout' => $this->dev_mode ? 40 : 30,
+            'timeout' => $this->dev_mode ? 120 : 30,
             'headers' => $headers,
             'body'    => wp_json_encode( [
                 'query' => $query
             ] )
         ];
 
-        $retryCount = 0;
-        $maxRetries = defined('TEMPLATELY_HTTP_RETRY') ? TEMPLATELY_HTTP_RETRY : 3;
-        $args       = wp_parse_args( $args, $_default_args );
-        do {
-            $response = wp_remote_post( $this->url(), $args );
-            $retryCount++;
-        } while ( is_wp_error( $response ) && $retryCount < $maxRetries );
+        $args = wp_parse_args( $args, $_default_args );
+
+        // 043 / PRD PHP-1 — the retry decision moved to RetryPolicy.
+        //
+        // This loop retried on WP_Error only, and with NO DELAY: three requests
+        // within milliseconds at a server that had just failed to answer one. It
+        // also treated every HTTP status as final, so a 502 from a restarting
+        // gateway was never retried at all. RetryPolicy adds the transient
+        // statuses and a jittered backoff.
+        $attempt    = 0;
+        $maxRetries = defined( 'TEMPLATELY_HTTP_RETRY' ) ? (int) TEMPLATELY_HTTP_RETRY : RetryPolicy::MAX_ATTEMPTS;
+
+        // Entry-point marker (engagement telemetry). A URL QUERY PARAM so the cloud's
+        // access logs capture it with zero cloud-side code — never a GraphQL argument
+        // (unknown arguments fail GraphQL validation; a query param on the endpoint
+        // URL is ignored by the resolver). Appended here, NOT in url(): url() also
+        // feeds google_auth_url(), which must stay clean.
+        $request_url = $this->url();
+        if ( '' !== Helper::get_request_source() ) {
+            $request_url = add_query_arg( 'tl_source', Helper::get_request_source(), $request_url );
+        }
+
+        while ( true ) {
+            $response = wp_remote_post( $request_url, $args );
+
+            if ( $attempt + 1 >= $maxRetries || ! RetryPolicy::should_retry( $response, $attempt ) ) {
+                break;
+            }
+
+            RetryPolicy::wait( $attempt );
+            $attempt++;
+        }
+
+        $retryCount = $attempt + 1;
 
         if ( defined( 'TEMPLATELY_DEBUG_LOG' ) && TEMPLATELY_DEBUG_LOG ) {
             Helper::log( 'Retry Count: ' . $retryCount );
-            Helper::log( 'RAW RESPONSE: ' );
-            Helper::log( $response );
-            Helper::log( 'END RAW RESPONSE' );
+            // Helper::log( 'RAW RESPONSE: ' );
+            // Helper::log( $response );
+            // Helper::log( 'END RAW RESPONSE' );
         }
 
         return $this->maybeErrors( $response, $args );
     }
 
     /**
-     * Formating the self::post() response
+     * Formatting the self::post() response
      *
      * @param mixed $response
      * @param array $args
      * @return mixed
      */
     private function maybeErrors( &$response, $args = [] ) {
-        if ( $response instanceof WP_Error ) {
-            return $response; // Return WP_Error, if it is an error.
-        }
+        // 043 FR-003 — every shape the cloud can return is classified in ONE
+        // place now. The hand-rolled cascade this replaced grew a branch per
+        // discovered shape and still disagreed with the equivalent cascade in
+        // `Helper::make_api_request()`; see the 28 captured fixtures in
+        // `specs/043-core-api-response-contract/fixtures/`.
+        $normalized = ResponseNormalizer::normalize( $response, [
+            'endpoint' => $this->endpoint,
+        ] );
 
-        $response_code    = wp_remote_retrieve_response_code( $response );
-        $response_message = wp_remote_retrieve_response_message( $response );
+        if ( $normalized->is_error() ) {
+            $error = $normalized->error();
 
-        /**
-         * Retrive Data from Response Body.
-         */
-        $response = json_decode( wp_remote_retrieve_body( $response ), true );
-        /**
-         * If the graphql hit with any error.
-         */
-        if ( ! empty( $response['errors'] ) ) {
             if ( defined( 'TEMPLATELY_DEBUG_LOG' ) && TEMPLATELY_DEBUG_LOG ) {
-                Helper::log( 'ERROR: ' );
-                Helper::log( $response['errors'] );
-                Helper::log( 'END ERROR' );
+                Helper::log( 'ERROR: ' . $error->code() . ' - ' . $error->message() );
             }
-            if ( is_array( $response['errors'] ) ) {
-                $wp_error = new WP_Error;
-                array_walk( $response['errors'], function ( $error ) use ( &$wp_error ) {
-                    if ( isset( $error['message'] ) ) {
-                        if ( $error['message'] === 'validation' ) {
-                            array_walk( $error['extensions'], function ( $_error, $_error_key ) use ( &$wp_error ) {
-                                if ( $_error_key == 'validation' ) {
-                                    array_walk( $_error, function ( $v_error, $key ) use ( &$wp_error ) {
-                                        $wp_error->add( "{$key}_error", $v_error[0] );
-                                    } );
-                                }
-                            } );
-                        } else {
-                            if ( isset( $error['debugMessage'] ) ) {
-                                $wp_error->add( 'templately_graphql_error', $error['debugMessage'] );
-                            } else {
-                                $wp_error->add( 'templately_graphql_error', $error['message'] );
-                            }
-                        }
-                    }
-                } );
 
-                if( $wp_error->get_error_code() === 'templately_graphql_error' ) {
-                    if( $wp_error->get_error_message() == 'Unauthorized' ) {
-                        $global_user = Login::get_instance()->delete();
-
-                        return [
-                            'redirect' => true,
-                            'url' => 'sign-in',
-                            'user' => $global_user,
-                        ];
-                    }
-                }
-
-                return $wp_error;
+            // An expired session still tears down the stored login — but it now
+            // ALSO returns a real error. It used to return a plain array
+            // (`['redirect' => true, …]`), which every `is_wp_error()` caller
+            // read as SUCCESS and happily passed on as a payload. That is the
+            // INV-2 class of bug this contract exists to remove.
+            if ( ErrorCode::AUTH_EXPIRED === $error->code() || ErrorCode::INVALID_API_KEY === $error->code() ) {
+                Login::get_instance()->delete();
             }
+
+            return $error;
         }
 
-        $_response = isset( $response['data'][$this->endpoint] ) ? $response['data'][$this->endpoint] : [];
+        $_response = $normalized->payload();
 
         if ( defined( 'TEMPLATELY_DEBUG_LOG' ) && TEMPLATELY_DEBUG_LOG ) {
             Helper::log( 'RESPONSE: ' );
@@ -256,4 +319,5 @@ class Http extends Base {
 
         return $_response;
     }
+
 }

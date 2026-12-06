@@ -4,12 +4,14 @@
 			/**
 			 * @var array $template_types
 			 */
+			$__type = isset($_GET['type']) ? sanitize_key(wp_unslash($_GET['type'])) : 'all';
 			foreach ( $template_types as $typename => $type ) {
-				echo wp_kses( sprintf( '<li class="nav-tab %1$s"><a href="%2$s">%3$s</a></li>', esc_attr( $typename ), esc_url( $type['url'] ), $type['label'] ), 'post' );
+				$classes = esc_attr( $typename );
+				$classes .= $__type === $typename ? ' active' : '';
+				echo wp_kses( sprintf( '<li class="nav-tab %1$s"><a href="%2$s">%3$s</a></li>', $classes, esc_url( $type['url'] ), $type['label'] ), 'post' );
 			}
 		?>
 	</ul>
-
 	<ul class="subsubsub">
 		<?php
 			/**

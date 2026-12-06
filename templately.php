@@ -1,11 +1,14 @@
 <?php
+
 /**
  * Plugin Name: Templately
- * Description: The Best Templates Cloud for Elementor & Gutenberg. Get access to stunning templates, WorkSpace, Cloud Library & many more.
+ * Description: The Best Templates Cloud for Elementor & Gutenberg. Get access to stunning templates, Workspace, Cloud Library & many more.
  * Plugin URI: https://templately.com
  * Author: Templately
- * Version: 3.0.4
+ * Version: 3.9.3
  * Author URI: https://templately.com/
+ * Requires at least: 5.0
+ * Requires PHP: 7.2
  * Text Domain: templately
  * Domain Path: /languages
  */

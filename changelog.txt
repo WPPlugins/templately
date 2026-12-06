@@ -1,3 +1,417 @@
+== Changelog ==
+= 3.9.3 - 06-12-2026 =
+Added: Images in Edit with AI: change, generate and reuse images on the page.
+Improved: The block pattern library refreshes weekly from the dashboard and sends far fewer requests.
+Improved: Full site import brings in more images, keeps menu links, repairs broken font styles and uses the pack's logo.
+Improved: Inserting a page or pattern now tells you when some images could not be downloaded and were replaced with placeholders.
+Improved: The Edit with AI panel reopens after a page reload, and a restored chat shows what happened before the reload.
+Improved: The debug log no longer records API keys, passwords or AI chat content; old chat lines are removed on update.
+Fixed: Edit with AI could show the previous WordPress user's chat in the same browser.
+Fixed: The first Edit with AI section insert in Elementor failed with "Please try again we enabled container".
+Fixed: A section that needs an inactive Pro plugin was inserted with no warning.
+Fixed: The Elementor Structure panel could cover the Edit with AI panel, and the editor was cut off on narrow screens.
+Fixed: The AI preview of a template pack could stay on loading for inner pages or skipped pages.
+Fixed: Dismissing a notice could hide it for far longer than intended.
+Fixed: Two Black Friday notices could open at once with Essential Addons or EasyJobs active.
+Fixed: Save to cloud did not list shared workspaces unless you also owned one.
+Fixed: Some search terms, such as "true" or names with a backslash, broke the search.
+Fixed: The library search term stayed after a page reload.
+Fixed: With Elementor active, the block editor's Publish button could be pushed off screen.
+Fixed: Pattern images whose address contains parentheses were not copied to the site.
+Fixed: Signing in failed when the password contained a double quote.
+Fixed: Signing out left account data and the pattern library behind.
+Fixed: Colours, site title, tagline, logo and typography chosen in the full site import customizer were not applied to the imported site.
+Fixed: Settings > Typography could show no font settings for Gutenberg when opened directly.
+Few minor bug fixes and improvements
+
+= 3.9.2 - 26-11-2026 =
+Added: Rename templates saved in My Cloud right from the plugin.
+Fixed: The sign-in screen background and some My Cloud menu icons were missing since 3.8.0.
+Fixed: The loading logo in the Templately AI panel was too large and not centred.
+Fixed: On narrow screens, the Templately buttons in the block editor pushed the Publish button off screen.
+Fixed: The save to cloud screen kept re-rendering and filled the browser console with errors.
+Fixed: Opening My Cloud while signed out sent requests that failed before the sign-in screen showed.
+Few minor bug fixes and improvements
+
+= 3.9.1 - 16-11-2026 =
+Improved: The promotion bar at the bottom of the template library is easier to tell apart from the templates above it.
+Fixed: The template library showed only the first page of Blocks, Pages and Packs, with no way to see more.
+Fixed: Going to page 2 of search results did not load new templates.
+Fixed: The last row of templates touched the bar at the bottom of the library.
+Fixed: The Templately menu and the "Edit with Templately AI" button could disappear from the block editor toolbar, or flash and vanish after "Show Templately Buttons".
+Fixed: When Edit with AI could not make a change, its message showed technical details and could suggest rephrasing when that would not help.
+Few minor bug fixes and improvements
+
+= 3.9.0 - 05-11-2026 =
+Added: Edit with AI (Alpha) in the Elementor and Gutenberg editors. Describe a change in the chat panel and Templately AI edits the page for you.
+Added: Free AI credits for new users to try Edit with AI.
+Improved: When you come back to the AI content chat for a template pack, you can reuse the business details you shared before or start fresh.
+Improved: Full site import now continues automatically when the server stops it for reaching its time or memory limit.
+Updated: Templately and Save page in Templately are now grouped in one Templately dropdown in the editor top bar.
+Fixed: My Favourites did not load.
+Fixed: Full site import went back to the first step when the browser window was resized.
+Fixed: Full site import stopped at "Downloading Template Pack" on some hosts.
+Fixed: Full site import could stall after retrying a slow step.
+Fixed: Signing in could take you straight back to the sign-in screen.
+Fixed: Browser autofill put your WordPress login into the library search box and the API key field.
+Fixed: Show/Hide Templately buttons option did not apply to every Templately button in the Gutenberg editor.
+Fixed: Elementor page import now saves the page as a draft, as the dialog says.
+Fixed: Saving a page with Templately patterns created duplicate copies of images already in your Media Library.
+Few minor bug fixes and improvements
+
+= 3.8.1 - 19-10-2026 =
+Added: "Included plugins" section on the Subscription page, where bundle subscribers download the Pro plugins their plan includes.
+Improved: Pro plugins are no longer installed automatically during import. The dependency step now points you to the Subscription page to download Essential Addons Pro or Essential Blocks Pro and install it yourself.
+Improved: When Essential Addons Pro or Essential Blocks Pro is installed but not active, the import dependency step now asks you to activate it before importing.
+Improved: The Subscription page now explains why a Pro plugin download failed (download limit reached, connection problem or service error) and lets you try again.
+Fixed: Subscription page could show an outdated plan catalog (missing bundle plans, old prices).
+Fixed: The import dependency dialog said "Install & Proceed to Import" even when every required plugin was already installed.
+Fixed: MCP Adapter is only installed from WordPress.org; the GitHub download fallback was removed.
+Few minor bug fixes and improvements
+
+= 3.8.0 - 23-09-2026 =
+Added: Browse and insert Templately designs from the block inserter and new-page pattern chooser.
+Added: View required plugins on the canvas and install and activate them with one click.
+Added: Auto-install Essential Addons Pro and Essential Blocks Pro during import when included in your subscription.
+Improved: Rebuilt plugin architecture for faster loading and more reliable imports in both editors.
+Improved: Faster template browsing, filtering and search, with selections kept across navigation.
+Improved: Faster imports by downloading multiple images at once.
+Fixed: “Attempt recovery” notices on imported blocks from different plugin versions.
+Fixed: Navigation menus not being assigned correctly after import.
+Fixed: Duplicate navigation items after import.
+Fixed: Overlapping headings after Gutenberg imports by keeping the pack’s typography.
+Fixed: Multiple imports running at the same time in one session.
+Few minor bug fixes and improvements.
+
+= 3.7.6 - 31-08-2026 =
+Fixed: Elementor installation issue during template import.
+Few minor bug fixes and improvements
+
+= 3.7.5 - 25-08-2026 =
+Improved: Template import using AI.
+Few minor bug fixes and improvements
+
+= 3.7.4 - 20-08-2026 =
+Fixed: Plugins screen showing stray red and orange marks in every plugin row.
+Few minor bug fixes and improvements
+
+= 3.7.3 - 19-08-2026 =
+Added: My AI Sites - view and re-import the websites you generated with AI.
+Improved: Redesigned My Cloud, WorkSpace, My Favourites, My Downloads, Purchased Items and Subscription screens to match templately.com.
+Fixed: Renewal date and the free plan column missing from the Subscription screen.
+Fixed: Searching inside My Cloud or a WorkSpace switching over to a global template search.
+Fixed: WorkSpace file search not clearing when leaving or switching WorkSpace.
+Fixed: Header menu items overlapping on smaller screens.
+Fixed: Credit cost shown when re-importing a site that was already generated.
+Fixed: Plugin dependency filter opening off-screen near the bottom of the list.
+Few minor bug fixes and improvements.
+
+= 3.7.2 - 06-08-2026 =
+Fixed: Arbitrary file upload during template import - Reported by Wordfence.
+Fixed: Unauthenticated overwrite of administrator cloud connection - Reported by Patchstack.
+Improved: Enhanced security and reliability across template imports, plugin installation, and editor features.
+Few minor bug fixes and improvements.
+
+= 3.7.1 - 27-07-2026 =
+Fixed: "Build with AI" not resuming conversations after importing from the app.
+Fixed: Unauthenticated overwrite of the administrator cloud connection. Reported by WPScan (Shivamani Vastrala).
+Improved: Clearer plugin installation notice during pack import.
+A few minor bugs and improved overall stability.
+
+= 3.7.0 - 23-07-2026 =
+Added: Support for AI-generated full website import from the Templately app to WordPress.
+Added: AI content generation in 15 languages for AI Full Site Import.
+Fixed: Global settings not applying when inserting a single template in Gutenberg.
+Fixed: EA WooCommerce widgets showing placeholder content in Templately Theme Builder.
+Improved: Performance, stability, and minor bug fixes.
+
+= 3.6.8 - 07-07-2026 =
+Improved: Security and overall stability
+Fixed: WooCommerce widgets rendering empty in the Elementor editor
+Few minor bug fixes and improvements
+
+= 3.6.7 - 05-07-2026 =
+Added: Site-wide Custom CSS import for template packs
+Added: Business information detection during Frontend/Agent template imports
+Fixed: Custom URLs not updating after importing a template pack
+Fixed: Shared Workspace permission issue when moving or deleting templates
+Fixed: Single template import failure when Elementor Pro was not installed
+Few minor bug fixes and improvements
+
+= 3.6.6 - 16-06-2026 =
+Improved: Smoother template purchase and checkout experience.
+Improved: Automatic account verification after re-login for unverified users.
+Improved: Build Website and template import experience from Templately website.
+Improved: UI and usability of all popup modals.
+Improved: Logout handling for expired authentication tokens.
+Few minor bug fixes and improvements.
+
+= 3.6.5 - 24-05-2026 =
+Fixed: Previous AI conversation was appearing above the resumed Templately site chat history.
+Few minor bug fixes and improvements.
+
+= 3.6.4 - 24-05-2026 =
+Improved: Templately AI now carries full site conversations into the plugin with selected template.
+Few minor bug fixes and improvements.
+
+= 3.6.3 - 04-05-2026 =
+Improved: Templately AI now skips the greeting step and starts directly at the business name step when user comes from Templately site
+Few minor bug fixes and improvements.
+
+= 3.6.2 - 23-04-2026 =
+Fixed: Security enhancements (reported by Patchstack).
+Few minor bug fixes and improvements.
+
+= 3.6.1 - 19-04-2026 =
+Fixed: Section importing was failing in Elementor.
+Few minor bug fixes and improvements.
+
+= 3.6.0 - 15-04-2026 =
+Revamped: Entire Template Library experience
+Few minor bug fixes and improvements
+
+= 3.5.3 - 08-04-2026 =
+Fixed: Logo width changing unexpectedly after import.
+Fixed: Header displaying incorrectly after import.
+Fixed: Single page designs not applying properly after import.
+Fixed: Templately library not loading in the Gutenberg Editor when the Gutenberg plugin is active.
+Fixed: Design inconsistencies occurring during site migration.
+Improved: Single template import process for a smoother experience.
+Few minor bug fixes and improvements.
+
+= 3.5.2 - 25-02-2026 =
+Improved: AI logo generation experience.
+Fixed: Header menu not assigned properly after pack import.
+Fixed: Slider not working correctly after importing a pack or page.
+Few minor bug fixes and improvements.
+
+= 3.5.1 - 19-02-2026 =
+Added: Google social login.
+Added: Site Logo Generate using AI.
+Fixed: Header menu breaking issue when previewing templates.
+Fixed: Platform switch resetting on page refresh in Templately Cloud.
+Few minor bug fixes and improvements.
+
+= 3.5.0 - 15-01-2026 =
+Added: Responsive mode controller in Live Demo page with a top bar.
+Improved: Template pack details page UI.
+Few minor bug fixes and improvements.
+
+= 3.4.9 - 23-12-2025 =
+Fixed: Template import issue from the template details page.
+Fixed: Security enhancements (reported by Wordfence).
+Improved: Template details page UI for a better user experience.
+Few minor bug fixes & improvements.
+
+= 3.4.8 - 11-12-2025 =
+Fixed: Incorrect image URL mapping in template import
+Few minor bug fixes and improvements
+
+= 3.4.7 - 08-12-2025 =
+Fixed: Template import issue with older Elementor version.
+Few minor bug fixes and improvements
+
+= 3.4.6 - 04-12-2025 =
+Fixed: Header footer css loading issue.
+Fixed: Fatal error: conflict with Event ticket plugin.
+Few minor bug fixes and improvements.
+
+= 3.4.5 - 19-11-2025 =
+Fixed: Site logo preview wasn't working while importing a pack.
+Improved: Templately pack import workflow.
+Fixed: Templately Feedback feature wasn't working.
+Few minor bug fixes and improvements.
+
+= 3.4.4 - 09-11-2025 =
+Fixed: Template import issue on Multisite.
+Few minor bug fixes and improvements.
+
+= 3.4.3 - 06-11-2025 =
+Added: Filter image replacement in Templately AI.
+Added: Automated email verification in the plugin.
+Fixed: Elementor “Class not found” error.
+Fixed: PHP import error in Templately Core Importer.
+Fixed: LearnDash Archive page CSS loading issue.
+Improved: Pack Details page UI.
+Few minor bug fixes and improvements.
+
+= 3.4.2 - 23-10-2025 =
+Added: FluentCart Template import support.
+Fixed: Design broken issue for single Doc page while importing.
+Few minor bug fixes & improvements.
+
+= 3.4.1 - 29-09-2025 =
+Fixed: Pages and blocks were not saving in MyCloud.
+Fixed: UI issues in Pack details page.
+Few minor bug fixes and improvements.
+
+= 3.4.0 - 23-09-2025 =
+Added: Image replacement support in Templately AI.
+Revamped: User interface for Pack Details page.
+Few minor bug fixes and improvements
+
+= 3.3.3 - 01-09-2025 =
+Added: Build with Templately AI option in pack details page.
+Few minor bug fixes and improvements
+
+= 3.3.2 - 13-08-2025 =
+Added: ‘Save to Templately’ option to the Elementor Editor top bar.
+Improved: user authentication after signup.
+Improved: Disabled template kit download and push to Cloud options.
+Few minor bug fixes and improvements
+
+= 3.3.1 - 6-08-2025 =
+Added: Local sites support in AI import.
+Few minor bug fixes & improvements
+
+= 3.3.0 – 31-07-2025 =
+Added: New Feature | Build websites with Templately AI
+Improved: Better error handling during template import
+Improved: Overall template import experience
+Few minor bugs fixes & improvements
+
+= 3.2.8 – 12-07-2025 =
+Fixed: Saved templates can’t delete from Templately cloud workspace.
+Improved: Security enhancements (Reported by Patchstack).
+Few minor bug fixes & improvements
+
+= 3.2.7 – 30-06-2025 =
+Improved: Optimized attachment image import process using FSI.
+Fixed: Templately settings page was not loading correctly.
+Few minor bug fixes & improvements
+
+= 3.2.6 – 25-05-2025 =
+Added: Templately Settings page.
+Fixed: Button hiding issue on older WordPress versions.
+Few minor bug fixes & improvements.
+
+= 3.2.5 – 16-04-2025 =
+Fixed: Text domain issue.
+Fixed: Fatal error when previewing pages built with Templately Builder without Elementor installed.
+Improved: Image import process for Elementor templates
+Few minor bug fixes & improvements
+
+= 3.2.4 – 11-03-2025 =
+Improved: Full pack import process using FSI.
+Fixed: Pagination issue on Templately Cloud.
+Added: Option to hide Templately and “Save Post in Templately” from the Gutenberg editor.
+Fixed: Duplicate viewport issue in Gutenberg-based themes.
+Few minor bug fixes and overall improvements.
+
+= 3.2.3 – 27-02-2025 =
+Fixed: PHP warnings on the Templately dashboard.
+Few minor bug fixes and improvements.
+
+= 3.2.2 – 13-02-2025 =
+Fixed: Issue with syncing saved templates to Templately Cloud.
+Fixed: Single Page templates were not working properly on pages.
+Fixed: PHP warning when trying to read property “ID” during import.
+Fixed: Template import issue when Elementor Container was disabled.
+Few minor bug fixes and improvements.
+
+= 3.2.1 – 31-12-2024 =
+Improved: Optimized import process for faster full-site importing.
+Few minor bug fix and Improvements.
+
+= 3.2.0 – 31-12-2024 =
+Added: Global Typography control for Full site import.
+Few minor bug fix & improvements.
+
+= 3.1.11 - 22/12/2024 =
+Fixed: Template importing was getting stuck on some servers.
+Few minor bug fix & improvements.
+
+= 3.1.10 – 04-12-2024 =
+Fixed: Sync issues for saved templates on Templately Cloud.
+Fixed: Archive page links were not updating in menus.
+Few minor bug fixes & improvements
+
+= 3.1.9 – 20-11-2024 =
+Fixed: Issues with importing Gutenberg template images.
+Fixed: FSI progress counter accuracy during template imports.
+Few minor bug fixes & improvements
+
+= 3.1.8 – 14-11-2024 =
+Added: WordPress 6.7 compatibility.
+Fixed: FSI revert functionality was not working properly.
+Fixed: Issues with Essential Blocks asset generation for Gutenberg templates.
+Few minor bug fixes & improvements
+
+= 3.1.7 – 27-10-2024 =
+Added: option to set specific Headers and Footers for Pages or Posts.
+Fixed: resolved a fatal error when creating Single Product templates.
+Fixed: site-wide Header and Footer preview issues.
+Improved: Optimized FSI import for LiteSpeed servers.
+Improved: Feedback form submission process.
+Few minor bug fixes & improvements
+
+= 3.1.6 – 08-10-2024 =
+Fixed: Template import issue on Lightspeed server.
+Fixed: Broken Gutenberg header and footer on Single Post pages.
+Enhanced: Security improvements (reported by Patchstack).
+Improved: Template import feature.
+Few minor bug fixes & improvements
+
+= 3.1.5 – 03-09-2024 =
+Fixed: Header/Footer issues with Gutenberg templates in Templately Theme Builder.
+Fixed: FSI revert functionality when Elementor is deactivated.
+Fixed: Saved Templates not syncing to Cloud without Elementor.
+Other: Minor bug fixes and improvements.
+
+= 3.1.4 – 22-08-2024 =
+Enhanced: Security improvements reported by Patchstack
+Few minor bug fixes & improvements.
+
+= 3.1.3 – 20-08-2024 =
+Added: Option to revert Full Site Import (FSI).
+Fixed: Header and footer issues with Gutenberg templates after full site import.
+Few minor bug fixes and improvements.
+
+= 3.1.2 – 31-07-2024 =
+Fixed: Conflict with Elementor during full site import.
+Fixed: Missing validation messages for workspace.
+Improved: Workspace name validation added on MyCloud.
+Few minor bug fixes & improvements.
+
+= 3.1.1 – 15-07-2024 =
+Added: WordPress 6.6 compatibility.
+Fixed: WPML compatibility issue.
+Few minor bug fixes & improvements
+
+= 3.1.0 – 10-07-2024 =
+Added: Global color control for FSI
+Added: Live logo adding control for FSI
+Fixed: Template import issues in Multisite.
+Few minor bug fixes & improvements
+
+= 3.0.9 – 13-06-2024 =
+Improved: Added Name (32 chars max) and Password (64 chars max) validation.
+Improved: Plugin dependency in single template import.
+Minor bug fixes and improvements.
+
+= 3.0.8 – 30-05-2024 =
+Fixed: Dependent plugin installation error.
+Few minor bug fixes & improvements
+
+= 3.0.7 – 30-05-2024 =
+Fixed: Templately theme builder type error.
+Fixed: Swiper JS loading issue for Single Product page.
+Few minor bug fixes & improvements
+
+= 3.0.6 – 09-05-2024 =
+Fixed: CSS loading issue for Gutenberg templates.
+Fixed: Full Site Import issue on LiteSpeed server
+Fixed: Navigation wasn’t working for Gutenberg packs.
+Fixed: Theme builder template was saving as post type instead of template.
+Improved: Navigation for FSI modal.
+Few minor bug fixes & improvements
+
+= 3.0.5 – 25-04-2024 =
+Fixed: Header Footer style was blinking after a hard reload.
+Fixed: Template unzipping issue for specific server.
+Fixed: Full site import count issue after a failed import.
+Few minor bug fixes & improvements
+
 = 3.0.4 – 21-03-2024 =
 Added: WordPress 6.5 compatibility.
 Fixed: Template import issues in LiteSpeed Server.
@@ -338,4 +752,3 @@ Few minor bug fix and improvements
 = 0.0.1 - 02-03-2020 =
 
 * Initial release
-
